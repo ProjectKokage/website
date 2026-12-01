@@ -147,26 +147,47 @@ function assertPage(
     /<nav class="site-nav"[\s\S]*?<\/nav>/,
   )?.[0];
   assert.ok(primaryNavigation);
-  assert.equal((primaryNavigation.match(/<a /g) ?? []).length, 4);
-  assert.doesNotMatch(primaryNavigation, /href="#status"/);
+  assert.equal((primaryNavigation.match(/<a /g) ?? []).length, 2);
+  assert.match(html, /data-theme-toggle/);
 
-  assert.match(html, /<ol class="turn-flow" role="list">/);
-  assert.match(html, /<ul class="feature-list" role="list">/);
-  assert.match(
-    html,
-    /<div class="brand-stage__icon"><img src="\/brand\/kokage-app-icon\.png"/,
-  );
+  assert.match(html, /class="device-frame"/);
+  assert.doesNotMatch(html, /class="vrm-stage"/);
+  assert.doesNotMatch(html, /class="chapter-stage"/);
+  assert.doesNotMatch(html, /data-sky-stage/);
+  assert.doesNotMatch(html, /kokochan-/);
   assert.doesNotMatch(html, /\/_image\//);
+  for (const shot of [
+    "chat-day.webp",
+    "chat-night.webp",
+    "photo.webp",
+    "personality.webp",
+    "characters.webp",
+    "voice.webp",
+    "newlook.webp",
+  ]) {
+    assert.match(
+      html,
+      new RegExp(`src="/screenshots/${locale}/${shot}"`),
+      `${locale} ${shot}`,
+    );
+  }
+  assert.match(html, /poster="\/media\/cloud-motion-poster\.webp"/);
+  assert.match(html, /src="\/media\/cloud-motion\.mp4" type="video\/mp4"/);
+  assert.match(html, /src="\/media\/cloud-motion\.webm" type="video\/webm"/);
+  assert.doesNotMatch(html, /<video[^>]*\bautoplay\b/);
+  assert.match(html, /data-motion-toggle/);
+  assert.match(html, /role="tablist"/);
+  assert.match(html, /role="tab"/);
+  assert.match(html, /role="tabpanel"/);
   assert.ok(html.indexOf('id="features"') < html.indexOf('id="cloud"'));
-  assert.ok(html.indexOf('id="cloud"') < html.indexOf('id="how"'));
-  assert.match(html, /<ul class="cloud-grid" role="list">/);
-  assert.match(html, /<aside class="leaf-note" aria-labelledby="leaf-note-title">/);
+  assert.ok(html.indexOf('id="cloud"') < html.indexOf('id="privacy"'));
+  assert.match(html, /<ul class="editorial-list" role="list">/);
+  assert.match(html, /<ul class="privacy-points" role="list">/);
   for (const link of storeLinks) {
     assert.equal((html.match(new RegExp(link, "g")) ?? []).length, 2);
   }
 
-  for (const id of ["how", "features", "cloud", "privacy", "status"]) {
-    assert.match(html, new RegExp(`href="#${id}"`));
+  for (const id of ["features", "cloud", "privacy", "status"]) {
     assert.match(html, new RegExp(`id="${id}"`));
   }
 }
@@ -193,7 +214,7 @@ test("English and Japanese pages emit localized metadata and complete navigation
     canonical: `${siteOrigin}/ja/`,
     title: "こかげ | 3DのAIキャラクターと話せるアプリ",
     description:
-      "こかげは、iPhone、iPad、Androidで3DのAIキャラクターと会話できるアプリです。端末の中で無料で話せるほか、Kokage Cloud を使って、キャラクターの声や3Dアバター、自然な動きを作れます。",
+      "こかげは、iPhone、iPad、Androidで3DのAIキャラクターと会話できるアプリです。ローカルで無料で話せるほか、Kokage Cloud を使って、キャラクターの声や3Dアバター、自然な動きを作れます。",
   });
 
   assert.match(english, /Talk with a 3D AI character/);
@@ -206,7 +227,7 @@ test("English and Japanese pages emit localized metadata and complete navigation
   );
   assert.match(
     japanese.replaceAll(/<[^>]+>/g, ""),
-    /3DのAIキャラクターと話す。端末でも、クラウドでも。/,
+    /3DのAIキャラクターと、話そう。/,
   );
   assert.match(japanese, /App Storeからダウンロード/);
   assert.match(japanese, /Google Playからダウンロード/);
@@ -224,11 +245,11 @@ test("English and Japanese pages emit localized metadata and complete navigation
   assert.doesNotMatch(english, /reach testers|distributed to testers/);
   assert.doesNotMatch(japanese, /テスト配信を始め|テスターに配信しています/);
   assert.match(english, /Japanese, English, or Chinese/);
-  assert.match(english, /public Hugging Face model/);
-  assert.match(english, /import character cards/);
-  assert.match(japanese, /日本語、英語、中国語（簡体字・繁体字）/);
-  assert.match(japanese, /公開されているHugging Faceのモデル/);
-  assert.match(japanese, /キャラクターカードをファイルやリンクから読み込んだり/);
+  assert.match(english, /Hugging Face/);
+  assert.match(english, /VRM/);
+  assert.match(japanese, /日本語・英語・中国語/);
+  assert.match(japanese, /Hugging Face/);
+  assert.match(japanese, /VRM/);
   assert.doesNotMatch(
     `${english}\n${japanese}`,
     /current dependency graph|ONNX Runtime|API 36|署名済み配布|sherpa_onnx|Silero|SenseVoice|fllamer|flvtterm|misakid|fonix|Irodori-TTS|VoxCPM2|NVIDIA ARDY|TRELLIS|FLUX/,
@@ -242,41 +263,25 @@ test("English and Japanese pages emit localized metadata and complete navigation
   assert.doesNotMatch(japanese, /音声入力はこのリリースでは利用できません/);
 
   for (const name of ["Cloud chat", "Cloud voices", "Create a new look", "Cloud Motion"]) {
-    assert.match(english, new RegExp(`<p class="cloud-label">${name}</p>`));
+    assert.match(english, new RegExp(`<h3>${name}</h3>`));
   }
-  assert.match(english, /Kokage Cloud features use Leaf/);
+  assert.match(english, /Optional pay-as-you-go Leaf/);
+  assert.match(english, /href="https:\/\/kokage\.cloud\/" rel="external"/);
   assert.doesNotMatch(english, /does not include Kokage Cloud/);
-  assert.match(
-    english,
-    /plus voice input and speech, photo sharing, daily greetings, and 3D VRM characters/,
-  );
-  assert.match(english, /A place of its own/);
-  assert.match(english, /automatically switches to on-device replies/);
-  assert.match(english, /explains what is sent beforehand/);
-  assert.match(english, /no advertising and records no screens, taps, or feature counts/);
-  assert.match(
-    english,
-    /Crash reports, with one short record per launch, are sent only if you choose to send them/,
-  );
-  assert.doesNotMatch(english, /does not measure how you use/);
-  assert.doesNotMatch(english, /analytics/);
+  assert.match(english, /Local chats stay on your device/);
+  assert.match(english, /No ads or tracking/);
   assert.doesNotMatch(
     english,
     /remote inference|telemetry|unavailable in this release|persistent history|remains unavailable|Conversation processing stays on your device/,
   );
-  for (const name of ["クラウドで会話する", "クラウドの声", "新しい見た目を作る", "クラウドモーション"]) {
-    assert.match(japanese, new RegExp(`<p class="cloud-label">${name}</p>`));
+  for (const name of ["クラウド会話", "クラウドの声", "新しい見た目を作る", "クラウドモーション"]) {
+    assert.match(japanese, new RegExp(`<h3>${name}</h3>`));
   }
-  assert.match(japanese, /Kokage Cloud の機能は、アプリ内の「言の葉」を使って/);
+  assert.match(japanese, /使う分だけの言の葉/);
+  assert.match(japanese, /href="https:\/\/kokage\.cloud\/ja\/" rel="external"/);
   assert.doesNotMatch(japanese, /Kokage Cloud は含まれません/);
-  assert.match(japanese, /写真の共有、チャットへのお誘い、3DのVRMキャラクターとのおしゃべりに対応しています/);
-  assert.match(japanese, /キャラクターだけの場所/);
-  assert.match(japanese, /言の葉がなくなったときも自動で端末内の返事に切り替わります/);
-  assert.match(japanese, /何が送信されるかを事前にわかりやすく案内し/);
-  assert.match(japanese, /アプリに広告はなく、画面の表示、タップ、機能の利用回数は記録しません/);
-  assert.match(japanese, /クラッシュレポートと起動ごとの短い記録は、送ると答えた場合にだけ送ります/);
-  assert.doesNotMatch(japanese, /アプリの使い方も計測しません/);
-  assert.doesNotMatch(japanese, /アクセス解析/);
+  assert.match(japanese, /ローカルモデルでの会話は外へ送信されません/);
+  assert.match(japanese, /広告もアクセス解析もありません/);
   assert.doesNotMatch(
     japanese,
     /外部推論|テレメトリー|このリリースでは利用できません|端末内だけに残り|会話履歴にも残しません|報告機能は利用できません|会話の処理は端末の中で/,
@@ -312,7 +317,7 @@ test("privacy policy pages are localized, indexable, and linked across languages
       heading:
         "What Kokage keeps on your device and what its cloud features send",
       siteName: "Kokage",
-      date: "November 26, 2026",
+      date: "November 27, 2026",
       homePath: "/",
     },
     {
@@ -322,10 +327,10 @@ test("privacy policy pages are localized, indexable, and linked across languages
       canonical: `${siteOrigin}/ja/privacy/`,
       title: "プライバシーポリシー | こかげ",
       description:
-        "こかげにおける端末内の会話とクラウド会話、Kokage Cloud のモーション、声、読み上げ、アバター、会話の保存、記憶、報告、クラッシュレポート、フィードバック、アカウント、ダウンロード、ウェブサイトのデータの扱いを説明します。",
+        "こかげにおけるローカルモデルでの会話とクラウド会話、Kokage Cloud のモーション、声、読み上げ、アバター、会話の保存、記憶、報告、クラッシュレポート、フィードバック、アカウント、ダウンロード、ウェブサイトのデータの扱いを説明します。",
       heading: "こかげが端末に保存するデータと、クラウド機能が送信するデータ",
       siteName: "こかげ",
-      date: "2026年11月26日",
+      date: "2026年11月27日",
       homePath: "/ja/",
     },
   ];
@@ -358,7 +363,7 @@ test("privacy policy pages are localized, indexable, and linked across languages
     assert.match(
       html,
       new RegExp(
-        `<time datetime="2026-11-26">${escapeRegExp(policy.date)}</time>`,
+        `<time datetime="2026-11-27">${escapeRegExp(policy.date)}</time>`,
       ),
     );
     assert.match(html, /"@type":"WebPage"/);
@@ -409,6 +414,8 @@ test("privacy policy pages are localized, indexable, and linked across languages
     assert.match(html, /href="https:\/\/openrouter\.ai\/privacy"/);
     assert.match(html, /href="https:\/\/www\.revenuecat\.com\/privacy"/);
     assert.match(html, /href="https:\/\/sentry\.io\/privacy\/"/);
+    assert.match(html, /kokage-language/);
+    assert.match(html, /kokage-theme/);
     assert.match(html, /user_support@orcalogy\.com/);
     assert.match(html, /Orcalogy LLC/);
     assert.doesNotMatch(html, /Lorem ipsum|TODO|placeholder|\[insert/i);
@@ -441,7 +448,7 @@ test("privacy policy pages are localized, indexable, and linked across languages
   assert.match(english, /have no fixed deletion date/);
   assert.match(english, /there is no fixed retention period/);
   assert.match(japanese, /対応バージョンでのクラウド会話を選べます/);
-  assert.match(japanese, /端末内のモデルで会話するとき、やり取りは端末の外へ送信されません/);
+  assert.match(japanese, /ローカルモデルで会話するとき、やり取りは端末の外へ送信されません/);
   assert.match(
     japanese,
     /Kokage Cloud はOrcalogy LLCがGoogle Cloud上で運用しています/,
@@ -465,7 +472,7 @@ test("privacy policy pages are localized, indexable, and linked across languages
     english,
     /Microphone audio and in-progress transcription drafts are discarded immediately/,
   );
-  assert.match(japanese, /音声認識は端末内で行います/);
+  assert.match(japanese, /音声認識はお使いの端末で行います/);
   assert.match(japanese, /その場限りで破棄され、保存・ログ記録・アップロードは一切行いません/);
 
   // The report reference and the permission prompts are named as the app
@@ -578,7 +585,8 @@ test("support pages are bilingual, indexable, and privacy-conscious", async () =
         `<meta name="description" content="${escapeRegExp(support.description)}">`,
       ),
     );
-    assert.match(html, /<main id="main" class="policy-page support-page">/);
+    assert.match(html, /<main id="main" class="support-page">/);
+    assert.match(html, /<details class="support-faq"/);
     assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1);
     assert.match(
       html,
@@ -624,7 +632,7 @@ test("support pages are bilingual, indexable, and privacy-conscious", async () =
   assert.doesNotMatch(english, /remains unavailable/);
   assert.match(
     japanese,
-    /クラウド機能は、プライバシーポリシーに記載したデータだけを送信します/,
+    /クラウド機能はプライバシーポリシーに記載したデータだけを送信します/,
   );
   assert.match(japanese, /アプリ内の報告ボタンからお知らせいただけます/);
   assert.doesNotMatch(japanese, /有効にするまで利用できません|\bKokage\b(?!%20support| Cloud)/);
@@ -632,11 +640,11 @@ test("support pages are bilingual, indexable, and privacy-conscious", async () =
   assert.match(japanese, /個別の返信時期についてはお約束しておりません/);
   assert.match(
     english,
-    /the Google Play version for Android include free on-device chat and the optional Kokage Cloud features/,
+    /the Google Play version for Android include free on-device chat and optional Kokage Cloud features/,
   );
   assert.doesNotMatch(english, /transfer code/);
   assert.match(english, /Delete Kokage Cloud account/);
-  assert.match(japanese, /Android向けのGoogle Play版のどちらでも、無料の端末内での会話に加えて/);
+  assert.match(japanese, /Android向けのGoogle Play版のどちらでも、無料のオフライン会話に加えて Kokage Cloud/);
   assert.match(japanese, /設定の「Kokage Cloud のアカウントを削除」から/);
   assert.match(english, /microphone access before voice input/);
   assert.match(english, /Retry voice input or check that microphone/);
@@ -662,10 +670,6 @@ test("Chinese pages are complete, script-consistent, and free of retired terms",
       prefix: "/zh-hans",
       // Characters that only appear in the other script.
       otherScript: /[這為們說時會發應頁設備帳戶隱關對話聲雲記憶]/,
-      homeClaims: [
-        /也不记录你打开了哪些界面、点了什么或各功能用了多少次/,
-        /才会发送崩溃报告和每次启动的一条简短记录/,
-      ],
       policyClaims: [
         /要把崩溃报告发送给 Sentry 吗？/,
         /反馈不带安装 ID 或账户标识符/,
@@ -676,10 +680,6 @@ test("Chinese pages are complete, script-consistent, and free of retired terms",
       lang: "zh-Hant",
       prefix: "/zh-hant",
       otherScript: /[这为们说时会发应页设备账户隐关对话声云记忆]/,
-      homeClaims: [
-        /也不記錄你開啟了哪些畫面、點了什麼或各功能用了多少次/,
-        /才會傳送當機報告和每次啟動的一筆簡短紀錄/,
-      ],
       policyClaims: [
         /要把當機報告傳送給 Sentry 嗎？/,
         /意見回饋不帶安裝 ID 或帳戶識別碼/,
@@ -693,7 +693,6 @@ test("Chinese pages are complete, script-consistent, and free of retired terms",
     lang,
     prefix,
     otherScript,
-    homeClaims,
     policyClaims,
   } of chineseLocales) {
     for (const page of ["", "privacy", "support"]) {
@@ -744,19 +743,43 @@ test("Chinese pages are complete, script-consistent, and free of retired terms",
     }
 
     const home = await read(`dist${localizedPath(prefix)}index.html`);
-    for (const id of ["how", "features", "cloud", "privacy", "status"]) {
-      assert.match(home, new RegExp(`href="#${id}"`));
+    for (const id of ["features", "cloud", "privacy", "status"]) {
       assert.match(home, new RegExp(`id="${id}"`));
     }
-    for (const claim of homeClaims) {
-      assert.match(home, claim);
+    for (const shot of [
+      "chat-day.webp",
+      "chat-night.webp",
+      "photo.webp",
+      "personality.webp",
+      "characters.webp",
+      "voice.webp",
+      "newlook.webp",
+    ]) {
+      assert.match(
+        home,
+        new RegExp(`src="/screenshots/${locale}/${shot}"`),
+        `${locale} ${shot}`,
+      );
     }
-    assert.doesNotMatch(
+    assert.match(home, /poster="\/media\/cloud-motion-poster\.webp"/);
+    assert.match(home, /src="\/media\/cloud-motion\.mp4" type="video\/mp4"/);
+    assert.match(home, /src="\/media\/cloud-motion\.webm" type="video\/webm"/);
+    assert.doesNotMatch(home, /<video[^>]*\bautoplay\b/);
+    assert.match(home, /data-motion-toggle/);
+    assert.match(home, /role="tablist"/);
+    assert.match(home, /role="tab"/);
+    assert.match(home, /role="tabpanel"/);
+    assert.doesNotMatch(home, /kokochan-/);
+    const expectedCloudUrl =
+      locale === "zh-hant"
+        ? "https://kokage.cloud/zh-hant/"
+        : "https://kokage.cloud/zh/";
+    assert.match(
       home,
-      /广告或分析|廣告或分析工具|不统计你如何使用|不統計你如何使用/,
+      new RegExp(`href="${escapeRegExp(expectedCloudUrl)}" rel="external"`),
     );
     const privacy = await read(`dist${localizedPath(prefix, "privacy")}index.html`);
-    assert.match(privacy, /<time datetime="2026-11-26">2026年11月26日<\/time>/);
+    assert.match(privacy, /<time datetime="2026-11-27">2026年11月27日<\/time>/);
     for (const id of ["crash-reports", "feedback"]) {
       assert.match(privacy, new RegExp(`href="#${id}"`));
       assert.match(privacy, new RegExp(`id="${id}"`));
@@ -796,6 +819,8 @@ test("Chinese pages are complete, script-consistent, and free of retired terms",
       privacy,
       /自动崩溃报告|自動當機回報|广告、分析或|廣告、分析工具或|不统计你如何使用|不統計你如何使用/,
     );
+    assert.match(privacy, /kokage-language/);
+    assert.match(privacy, /kokage-theme/);
     assert.match(privacy, /user_support@orcalogy\.com/);
     assert.doesNotMatch(privacy, /contact@orcalogy\.com/);
     assert.match(privacy, /Orcalogy LLC/);
