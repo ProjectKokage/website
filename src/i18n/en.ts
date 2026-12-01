@@ -118,7 +118,7 @@ export const en = {
       "When replies are made on your device, your conversation stays on your device",
       "When you use Kokage Cloud, it sends only the data described in this policy, and the app explains cloud chat before you start using it",
       "Speech recognition runs on your device; conversation audio is never logged or uploaded",
-      "The app includes no advertising and records no screens, taps, or feature counts; crash reports, with one short record per launch, are sent only if you choose to send them",
+      "The app includes no advertising and records no screen views, taps, or feature counts; crash reports, with one short record per launch, are sent only if you choose to send them",
     ],
     contentsLabel: "On this page",
     sections: [
@@ -167,7 +167,7 @@ export const en = {
         items: [
           {
             title: "Voice design",
-            body: "Voice design sends your text description and chosen language to Kokage Cloud in Singapore and creates three previewable candidates. The price shown on screen indicates when your account's first design is free. A designed voice may happen to sound like a real person, but describing someone's voice does not count as their consent, and impersonation is prohibited. You can report voice misuse from the voice creation screen; the report carries a fixed subject line, your chosen reason, and a note you write, with no voice, audio, or account ID, and is sent as 'Reporting inappropriate replies or misuse' describes.",
+            body: "Voice design sends your text description and chosen language to Kokage Cloud in Singapore and creates three previewable candidates. The price shown on screen indicates when your account's first design is free. A designed voice may happen to sound like a real person, but describing someone's voice does not count as their consent, and impersonation is prohibited. You can report voice misuse from the voice creation screen; the report carries a fixed subject line, your chosen reason, and a note you write, with no voice audio, voice description, or account ID, and is sent as 'Reporting inappropriate replies or misuse' describes.",
           },
           {
             title: "Voice cloning",
@@ -340,7 +340,7 @@ export const en = {
         title: "Model downloads and external connections",
         paragraphs: [
           "When you download a model or check a public model, the download host receives the requested file path and standard connection information such as your IP address, with no conversation or media content. Canceling a download deletes any partial files.",
-          "The app includes no advertising and records no screens, taps, or feature counts. Reports, crash reports, and feedback go to Sentry only as the sections below describe.",
+          "The app includes no advertising and records no screen views, taps, or feature counts. Reports, crash reports, and feedback go to Sentry only as the sections below describe.",
         ],
         items: [
           {
@@ -369,7 +369,8 @@ export const en = {
         id: "reports",
         title: "Reporting inappropriate replies or misuse",
         paragraphs: [
-          "In versions that ask about crash reports, you can report an offensive AI reply by holding it, or report voice misuse from the voice creation screen, whatever you answered about crash reports. You review what will be sent, choose a reason, add a note (optional for a reply, required for voice misuse), and confirm sending it to Sentry, the service that also receives crash reports. Sentry stores the report in the European Union for Orcalogy LLC and passes the reported text alone, without the other details, to AI models that mark spam, give the report a title and label its topic. When we read reports in Sentry, it may pass recent reports and feedback together to an AI model to sum them up and group them. These models may run outside the European Union. Sentry says it does not use the text to train generative AI models unless we allow it, and we have not.",
+          "In versions that ask about crash reports, you can report an offensive AI reply by holding it, or report voice misuse from the voice creation screen, whatever you answered about crash reports. You review what will be sent, choose a reason, add a note (optional for a reply, required for voice misuse), and confirm.",
+          "Kokage then sends the report to Sentry, the service that also receives crash reports; Sentry stores it in the European Union for Orcalogy LLC and passes the reported text, without the other details, to AI models that mark spam, give the report a title and label its topic. When we read reports in Sentry, it may pass recent reports and feedback together to an AI model to sum them up and group them. These models may run outside the European Union. Sentry says it does not use the text to train generative AI models unless we allow it, and we have not.",
           "A report sends only the reply as it was shown (or, for voice misuse, a fixed subject line), your chosen reason, your note, the catalog model or template ID, the app version, a format version, and a random Reference ID made for that report. The Reference ID identifies the report itself, not your device or account. No prompts, chat history, audio, images, installation ID, or account ID are attached, and the reported reply is the only chat text Kokage sends to Sentry, though that reply may itself contain details from your conversation. Like any server, Sentry sees the IP address the report comes from.",
         ],
         items: [
@@ -417,7 +418,7 @@ export const en = {
           },
           {
             title: "Changing your answer",
-            body: "You can change your answer at any time with 'Crash reports' in Settings, under App. Turning it off stops reporting and deletes the unsent reports and the installation ID from your device; turning it on later makes a new ID. Reports already sent stay with Sentry, which deletes them after 30 days. To ask for your crash reports to be deleted sooner, email user_support@orcalogy.com. The app shows no ID for a crash report, so we can act only if you can tell us something that identifies your reports, such as the device model and roughly when the app stopped. Sentry's retention page lists no period for the per-launch records.",
+            body: "You can change your answer at any time with 'Crash reports' in Settings, under App. Turning it off stops reporting and deletes the unsent reports and the installation ID from your device; turning it on later makes a new ID. Reports already sent stay with Sentry, which deletes them after 30 days. A summary Sentry makes of a report is kept for up to seven days from when it is made, even if the report itself is deleted first. To ask for your crash reports to be deleted sooner, email user_support@orcalogy.com. The app shows no ID for a crash report, so we can act only if you can tell us something that identifies your reports, such as the device model and roughly when the app stopped. Sentry's retention page lists no period for the per-launch records.",
             link: {
               href: "https://sentry.io/privacy/",
               label: "Sentry privacy policy",
@@ -430,7 +431,7 @@ export const en = {
         title: "Sending feedback",
         paragraphs: [
           "In the same versions, Settings has 'Send feedback', whatever you answered about crash reports. Nothing is sent until you write a message and tap 'Send'.",
-          "Kokage then sends one item to Sentry, which stores it in the European Union for Orcalogy LLC and passes your message alone, without the other facts below, to AI models that mark spam, give the message a title and label its topic. When we read feedback in Sentry, it may also pass recent messages together to an AI model to sum them up and group them. These models may run outside the European Union. Sentry says it does not use your message to train generative AI models unless we allow it, and we have not.",
+          "Kokage then sends one item to Sentry, which stores it in the European Union for Orcalogy LLC and passes your message, without the other facts below, to AI models that mark spam, give the message a title and label its topic. When we read feedback in Sentry, it may also pass recent messages together to an AI model to sum them up and group them. These models may run outside the European Union. Sentry says it does not use your message to train generative AI models unless we allow it, and we have not.",
         ],
         items: [
           {
