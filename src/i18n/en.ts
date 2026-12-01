@@ -111,8 +111,8 @@ export const en = {
     title: "What Kokage keeps on your device and what its cloud features send",
     lede: "This page explains what the Kokage app saves on your device, what it sends to Kokage Cloud and external services, when that happens, and how you can manage or delete your data.",
     updatedLabel: "Last updated",
-    updatedDate: "2026-11-27",
-    updatedDateDisplay: "November 27, 2026",
+    updatedDate: "2026-12-01",
+    updatedDateDisplay: "December 1, 2026",
     highlightsLabel: "Policy summary",
     highlights: [
       "When replies are made on your device, your conversation stays on your device",
@@ -126,9 +126,9 @@ export const en = {
         id: "scope",
         title: "Scope",
         paragraphs: [
-          "This policy describes how data is handled by the Kokage app, Kokage Cloud, and this website as of November 27, 2026.",
+          "This policy describes how data is handled by the Kokage app, Kokage Cloud, and this website as of December 1, 2026.",
           "The sections about Kokage Cloud apply to versions of the app that include Kokage Cloud: the App Store version for iPhone and iPad and the Google Play version for Android.",
-          "The sections about crash reports and feedback apply to versions of the app that include them.",
+          "The sections about crash reports, feedback, and reporting replies describe the versions of the app that ask 'Send crash reports to Sentry?'. Earlier versions have no crash reports or feedback and send reports through Formspark, as the reporting section says.",
           "External websites and download hosts that you connect to from the app handle requests under their own privacy policies.",
         ],
       },
@@ -167,7 +167,7 @@ export const en = {
         items: [
           {
             title: "Voice design",
-            body: "Voice design sends your text description and chosen language to Kokage Cloud in Singapore and creates three previewable candidates. The price shown on screen indicates when your account's first design is free. A designed voice may happen to sound like a real person, but describing someone's voice does not count as their consent, and impersonation is prohibited. You can report voice misuse from the voice creation screen; a report sends only a fixed subject line, your chosen reason, and an optional short note, with no voice, audio, or account ID.",
+            body: "Voice design sends your text description and chosen language to Kokage Cloud in Singapore and creates three previewable candidates. The price shown on screen indicates when your account's first design is free. A designed voice may happen to sound like a real person, but describing someone's voice does not count as their consent, and impersonation is prohibited. You can report voice misuse from the voice creation screen; the report carries a fixed subject line, your chosen reason, and a note you write, with no voice, audio, or account ID, and is sent as 'Reporting inappropriate replies or misuse' describes.",
           },
           {
             title: "Voice cloning",
@@ -332,7 +332,7 @@ export const en = {
           "After account deletion, Kokage Cloud retains only administrative records that contain no conversation, voice, or image content: the closed account ID, Leaf balance and usage history, store purchase records, voice consent records, safety-check records for refused or failed avatar requests, and audit logs. These are kept for accounting, fraud prevention, and legal obligations and have no fixed deletion date.",
           "If you signed in with Apple or Google, Kokage Cloud also keeps a one-way code made from your ID at Apple or Google, recording that this Apple or Google account has had the Welcome Leaf given at first sign-in. It contains neither the ID itself nor your email address. Because it is kept after deletion, signing in again with the same Apple or Google account starts a new account without Welcome Leaf.",
           "If you signed in with Apple or Google, Kokage Cloud also keeps a record of each day your account received daily free Leaf and the time of that day's first request. So that daily free Leaf is given only once a day, it also keeps a one-way code made from your Apple or Google ID until that day ends.",
-          "Data held by AI model providers, the App Store, Google Play, and RevenueCat follows each service's own retention rules, as do submitted reports and the crash reports and feedback sent to Sentry.",
+          "Data held by AI model providers, the App Store, Google Play, and RevenueCat follows each service's own retention rules. How long reports, crash reports, and feedback are kept is described in their own sections below.",
         ],
       },
       {
@@ -340,7 +340,7 @@ export const en = {
         title: "Model downloads and external connections",
         paragraphs: [
           "When you download a model or check a public model, the download host receives the requested file path and standard connection information such as your IP address, with no conversation or media content. Canceling a download deletes any partial files.",
-          "The app includes no advertising and records no screens, taps, or feature counts. Crash reports and feedback go to Sentry only as the 'Crash reports (optional)' and 'Sending feedback' sections describe.",
+          "The app includes no advertising and records no screens, taps, or feature counts. Reports, crash reports, and feedback go to Sentry only as the sections below describe.",
         ],
         items: [
           {
@@ -369,13 +369,21 @@ export const en = {
         id: "reports",
         title: "Reporting inappropriate replies or misuse",
         paragraphs: [
-          "Using the in-app Report option, you can report an offensive AI reply or voice misuse on the voice creation screen after reviewing what will be sent, choosing a reason, and optionally adding a short note. Reports are submitted through Formspark.",
-          "A report sends only the catalog model or template ID, app version, format version, a random Reference ID generated for that report, your chosen reason, the selected reply (or a fixed subject line for voice misuse), and your optional note. The Reference ID identifies the report itself—not your device or account—and no prompts, chat history, audio, or images are attached (though the reported reply text itself may contain details from your conversation).",
+          "In versions that ask about crash reports, you can report an offensive AI reply by holding it, or report voice misuse from the voice creation screen, whatever you answered about crash reports. You review what will be sent, choose a reason, add a note (optional for a reply, required for voice misuse), and confirm sending it to Sentry, the service that also receives crash reports. Sentry stores the report in the European Union for Orcalogy LLC and passes the reported text alone, without the other details, to AI models that mark spam, give the report a title and label its topic. When we read reports in Sentry, it may pass recent reports and feedback together to an AI model to sum them up and group them. These models may run outside the European Union. Sentry says it does not use the text to train generative AI models unless we allow it, and we have not.",
+          "A report sends only the reply as it was shown (or, for voice misuse, a fixed subject line), your chosen reason, your note, the catalog model or template ID, the app version, a format version, and a random Reference ID made for that report. The Reference ID identifies the report itself, not your device or account. No prompts, chat history, audio, images, installation ID, or account ID are attached, and the reported reply is the only chat text Kokage sends to Sentry, though that reply may itself contain details from your conversation. Like any server, Sentry sees the IP address the report comes from.",
         ],
         items: [
           {
             title: "Report storage and deletion requests",
-            body: "Submitted reports are kept in Formspark and our support mailbox until we delete them; there is no fixed retention period, and uninstalling the app does not remove a submitted report. To request deletion, email user_support@orcalogy.com with the Reference ID shown in the app, and we will delete the report from Formspark and our mailbox (copies in provider backups follow each provider's backup schedule).",
+            body: "Sentry keeps a report for 30 days; uninstalling the app or clearing its data does not delete it. To have it deleted sooner, email user_support@orcalogy.com with the Reference ID shown in the app, and we will delete the report at Sentry. A summary or grouping that Sentry already made from it can remain for up to two days.",
+            link: {
+              href: "https://sentry.io/privacy/",
+              label: "Sentry privacy policy",
+            },
+          },
+          {
+            title: "Reports from earlier versions",
+            body: "Earlier versions of the app send reports through Formspark instead; their Reference IDs begin with report_. Those reports are kept in Formspark and our support mailbox until we delete them; there is no fixed retention period. To request deletion, email user_support@orcalogy.com with that Reference ID, and we will delete the report from Formspark and our mailbox (copies in provider backups follow each provider's backup schedule).",
             link: {
               href: "https://formspark.io/legal/privacy-policy/",
               label: "Formspark privacy policy",
@@ -421,7 +429,8 @@ export const en = {
         id: "feedback",
         title: "Sending feedback",
         paragraphs: [
-          "In the same versions, Settings has 'Send feedback', whatever you answered about crash reports. Nothing is sent until you write a message and tap 'Send'. Kokage then sends one item to Sentry, which processes it for Orcalogy LLC.",
+          "In the same versions, Settings has 'Send feedback', whatever you answered about crash reports. Nothing is sent until you write a message and tap 'Send'.",
+          "Kokage then sends one item to Sentry, which stores it in the European Union for Orcalogy LLC and passes your message alone, without the other facts below, to AI models that mark spam, give the message a title and label its topic. When we read feedback in Sentry, it may also pass recent messages together to an AI model to sum them up and group them. These models may run outside the European Union. Sentry says it does not use your message to train generative AI models unless we allow it, and we have not.",
         ],
         items: [
           {
@@ -437,12 +446,8 @@ export const en = {
             body: "Feedback carries no installation ID or account identifier, and none of your chats, memories, notes, voice, or pictures. The message is not saved on your device, and a send that fails is not retried automatically. Leaving the page while it sends stops the app waiting; if the feedback already reached Sentry, it stays there. Like any server, Sentry sees the IP address the feedback comes from.",
           },
           {
-            title: "AI at Sentry",
-            body: "Sentry passes your message, without the other facts, to AI models that mark spam, give the message a title and label its topic. When we read feedback in Sentry, it may also pass recent messages together to an AI model to sum them up and group them. These models may run outside the European Union. Sentry says it does not use your message to train generative AI models unless we allow it, and we have not.",
-          },
-          {
             title: "Reference ID and deletion",
-            body: "The app shows a Reference ID for each item sent. To have an item deleted, email user_support@orcalogy.com with its Reference ID, and we will delete it at Sentry. Otherwise Sentry deletes feedback, with the layout sent with it, after 30 days.",
+            body: "The app shows a Reference ID for each item sent. To have an item deleted, email user_support@orcalogy.com with its Reference ID, and we will delete it at Sentry. A summary or grouping that Sentry already made from it can remain for up to two days. Otherwise Sentry deletes feedback, with the layout sent with it, after 30 days.",
             link: {
               href: "https://sentry.io/privacy/",
               label: "Sentry privacy policy",
@@ -589,7 +594,7 @@ export const en = {
         title: "Contact us",
         paragraphs: [
           "Email user_support@orcalogy.com with your device, OS version, app version, and a brief summary (from Settings → Show details). Do not attach private chats, audio, photos, or VRM files; we cannot promise a specific response time.",
-          "To report an offensive reply or voice misuse, use the in-app Report option. To delete a report later, email user_support@orcalogy.com with its Reference ID.",
+          "To report an offensive reply or voice misuse, use the in-app Report option. To delete a report, or feedback you sent from Settings, email user_support@orcalogy.com with its Reference ID.",
         ],
       },
     ],

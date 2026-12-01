@@ -81,7 +81,7 @@ Keep wording parallel across paired elements and consistent within each locale
   - On-device character card setting: `「端末内のみ」` (`on-device only`,
     `仅限设备端` / `僅限裝置端`); do not mix with `端末内推論のみ`
     (`on-device inference only`, `仅限设备端推理` / `僅限裝置端推論`).
-  - Report identifier: `受付ID` in Japanese and `Reference ID` in English
+  - Report identifier: `受付 ID` in Japanese and `Reference ID` in English
     (`参考编号` / `參考編號` in Chinese).
   - Privacy policy link label: `プライバシーポリシーを読む` /
     `Read the privacy policy` / `阅读隐私政策` / `閱讀隱私權政策`.

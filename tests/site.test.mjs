@@ -281,7 +281,8 @@ test("English and Japanese pages emit localized metadata and complete navigation
   assert.match(japanese, /href="https:\/\/kokage\.cloud\/ja\/" rel="external"/);
   assert.doesNotMatch(japanese, /Kokage Cloud は含まれません/);
   assert.match(japanese, /ローカルモデルでの会話は外へ送信されません/);
-  assert.match(japanese, /広告もアクセス解析もありません/);
+  assert.match(japanese, /広告もトラッキングもありません/);
+  assert.doesNotMatch(japanese, /アクセス解析/);
   assert.doesNotMatch(
     japanese,
     /外部推論|テレメトリー|このリリースでは利用できません|端末内だけに残り|会話履歴にも残しません|報告機能は利用できません|会話の処理は端末の中で/,
@@ -317,7 +318,7 @@ test("privacy policy pages are localized, indexable, and linked across languages
       heading:
         "What Kokage keeps on your device and what its cloud features send",
       siteName: "Kokage",
-      date: "November 27, 2026",
+      date: "December 1, 2026",
       homePath: "/",
     },
     {
@@ -330,7 +331,7 @@ test("privacy policy pages are localized, indexable, and linked across languages
         "こかげにおけるローカルモデルでの会話とクラウド会話、Kokage Cloud のモーション、声、読み上げ、アバター、会話の保存、記憶、報告、クラッシュレポート、フィードバック、アカウント、ダウンロード、ウェブサイトのデータの扱いを説明します。",
       heading: "こかげが端末に保存するデータと、クラウド機能が送信するデータ",
       siteName: "こかげ",
-      date: "2026年11月27日",
+      date: "2026年12月1日",
       homePath: "/ja/",
     },
   ];
@@ -363,7 +364,7 @@ test("privacy policy pages are localized, indexable, and linked across languages
     assert.match(
       html,
       new RegExp(
-        `<time datetime="2026-11-27">${escapeRegExp(policy.date)}</time>`,
+        `<time datetime="2026-12-01">${escapeRegExp(policy.date)}</time>`,
       ),
     );
     assert.match(html, /"@type":"WebPage"/);
@@ -480,9 +481,9 @@ test("privacy policy pages are localized, indexable, and linked across languages
   assert.match(english, /a random Reference ID/);
   assert.match(english, /with the Reference ID shown in the app/);
   assert.doesNotMatch(english, /report reference/);
-  assert.match(japanese, /ランダムな受付ID/);
-  assert.match(japanese, /アプリに表示された受付IDを添えて/);
-  assert.doesNotMatch(japanese, /参照ID|報告番号/);
+  assert.match(japanese, /ランダムな受付 ID/);
+  assert.match(japanese, /アプリに表示された受付 ID を添えて/);
+  assert.doesNotMatch(japanese, /参照ID|報告番号|受付ID/);
   assert.match(english, /when you take a photo for a message or a new avatar/);
   assert.match(english, /Kokage reads only the photo you pick/);
   assert.match(english, /before voice input or voice-clone recording/);
@@ -498,27 +499,49 @@ test("privacy policy pages are localized, indexable, and linked across languages
   assert.match(english, /with Kokage Cloud, which of its presets makes them/);
   assert.match(english, /A model or Kokage Cloud preset you added yourself appears only as a fixed word/);
   assert.match(japanese, /（Kokage Cloud の場合は使っているプリセット）/);
-  assert.match(english, /Sentry passes your message, without the other facts, to AI models that mark spam, give the message a title and label its topic\./);
+  assert.match(english, /Kokage then sends one item to Sentry, which stores it in the European Union for Orcalogy LLC and passes your message alone, without the other facts below, to AI models that mark spam, give the message a title and label its topic\./);
   assert.match(english, /When we read feedback in Sentry, it may also pass recent messages together to an AI model to sum them up and group them\. These models may run outside the European Union\./);
   assert.match(english, /Sentry says it does not use your message to train generative AI models unless we allow it, and we have not\./);
   assert.match(english, /When a report arrives, or when we look into it in Sentry, Sentry may pass it to AI models to group it with similar crashes, sum it up and look for its cause\. These models may run outside the European Union\./);
-  assert.match(japanese, /Sentryはメッセージだけを、ほかの情報を付けずにAIモデルに渡し、迷惑な投稿かどうかの判定、件名づけ、話題ごとの分類を行います。/);
-  assert.match(japanese, /最近のメッセージをまとめてAIモデルに渡し、要約やグループ分けをすることもあります。これらのAIモデルはEUの外で動く場合があります。/);
-  assert.match(japanese, /運営が許可しない限りメッセージを生成AIモデルの学習に使わないとしており、運営は許可していません。/);
-  assert.match(japanese, /レポートが届いたときや、運営がSentryでレポートを調べるときに、SentryがレポートをAIモデルに渡し、似たクラッシュとのまとめ、要約、原因の調査を行う場合があります。これらのAIモデルはEUの外で動く場合があります。/);
+  assert.match(japanese, /Sentry は Orcalogy LLC に代わってこれを EU 内に保管し、メッセージだけをほかの情報を付けずに AI モデルに渡して、迷惑な投稿かどうかの判定、件名づけ、話題ごとの分類を行います。/);
+  assert.match(japanese, /最近のメッセージをまとめて AI モデルに渡し、要約やグループ分けをすることもあります。これらの AI モデルは EU の外で動く場合があります。/);
+  assert.match(japanese, /運営が許可しない限りメッセージを生成 AI モデルの学習に使わないとしており、運営は許可していません。/);
+  assert.match(japanese, /レポートが届いたときや、運営が Sentry でレポートを調べるときに、Sentry がレポートを AI モデルに渡し、似たクラッシュとのまとめ、要約、原因の調査を行う場合があります。これらの AI モデルは EU の外で動く場合があります。/);
   assert.doesNotMatch(
     english,
     /automatic crash reporting|no advertising, analytics|does not measure how you use/,
   );
   assert.match(japanese, /クラッシュレポートを Sentry に送りますか？/);
-  assert.match(japanese, /受付IDを添えて user_support@orcalogy\.com までメール/);
-  assert.match(japanese, /レポートはEU内に保存されます/);
+  assert.match(japanese, /受付 ID を添えて user_support@orcalogy\.com までメール/);
+  assert.match(japanese, /レポートは EU 内に保存されます/);
   assert.match(japanese, /30日後に削除されます/);
   assert.match(japanese, /レポートを特定できる情報をお知らせいただいた場合に限り対応できます/);
-  assert.match(japanese, /起動ごとの記録の保存期間は、Sentryの保存期間のページに記載がありません/);
+  assert.match(japanese, /起動ごとの記録の保存期間は、Sentry の保存期間のページに記載がありません/);
   assert.doesNotMatch(japanese, /まだ決まっていません/);
-  assert.match(japanese, /フィードバックにはインストールIDもアカウントの識別子も付かず/);
+  assert.match(japanese, /フィードバックにはインストール ID もアカウントの識別子も付かず/);
   assert.doesNotMatch(japanese, /クラッシュ情報の自動送信機能|アプリの使い方も計測しません/);
+  assert.match(english, /describe the versions of the app that ask/);
+  assert.match(english, /confirm sending it to Sentry, the service that also receives crash reports\. Sentry stores the report in the European Union for Orcalogy LLC and passes the reported text alone, without the other details, to AI models that mark spam, give the report a title and label its topic\./);
+  assert.match(english, /When we read reports in Sentry, it may pass recent reports and feedback together to an AI model to sum them up and group them\. These models may run outside the European Union\./);
+  assert.match(english, /Sentry says it does not use the text to train generative AI models unless we allow it, and we have not\./);
+  assert.match(english, /add a note \(optional for a reply, required for voice misuse\)/);
+  assert.match(english, /the reported reply is the only chat text Kokage sends to Sentry/);
+  assert.match(english, /Sentry keeps a report for 30 days/);
+  assert.match(english, /Earlier versions of the app send reports through Formspark instead; their Reference IDs begin with report_\./);
+  assert.equal(
+    english.match(/A summary or grouping that Sentry already made from it can remain for up to two days\./g)?.length,
+    2,
+  );
+  assert.doesNotMatch(english, /Reports are submitted through Formspark|optional short note|as do submitted reports/);
+  assert.match(japanese, /とたずねるバージョンのアプリに適用されます/);
+  assert.match(japanese, /報告はクラッシュレポートの送り先でもある Sentry に届きます。Sentry は Orcalogy LLC に代わって報告を EU 内に保管し、報告した文章だけをほかの情報を付けずに AI モデルに渡して、迷惑な投稿かどうかの判定、件名づけ、話題ごとの分類を行います。/);
+  assert.match(japanese, /運営が Sentry で報告を読むときには、最近の報告やフィードバックをまとめて AI モデルに渡し、要約やグループ分けをすることもあります。/);
+  assert.match(japanese, /運営が許可しない限り文章を生成 AI モデルの学習に使わないとしており、運営は許可していません。/);
+  assert.match(japanese, /返答の報告では任意、声の報告では必須/);
+  assert.match(japanese, /Sentry は報告を30日間保管します/);
+  assert.match(japanese, /以前のバージョンのアプリは、報告を Formspark に送ります。その受付 ID は report_ で始まります。/);
+  assert.equal(japanese.match(/最長2日間残ることがあります/g)?.length, 2);
+  assert.doesNotMatch(japanese, /Formspark経由で運営へ報告|任意の短いメモ/);
   assert.match(japanese, /アバター作成用の写真を撮るときにカメラの許可/);
   assert.match(japanese, /声の複製のための録音を始める前にマイクの許可/);
 
@@ -594,6 +617,10 @@ test("support pages are bilingual, indexable, and privacy-conscious", async () =
     );
     assert.match(html, /"@type":"WebPage"/);
     assert.match(html, new RegExp(`class="brand" href="${support.homePath}"`));
+    assert.match(
+      html,
+      /To delete a report, or feedback you sent from Settings, email user_support@orcalogy\.com with its Reference ID\.|報告や、設定から送ったフィードバックの削除は、受付 ID を添えて上記メールへご連絡ください。/,
+    );
     assert.match(
       html,
       new RegExp(`href="${support.privacyPath}">[^<]*(?:privacy|プライバシー)`),
@@ -779,7 +806,7 @@ test("Chinese pages are complete, script-consistent, and free of retired terms",
       new RegExp(`href="${escapeRegExp(expectedCloudUrl)}" rel="external"`),
     );
     const privacy = await read(`dist${localizedPath(prefix, "privacy")}index.html`);
-    assert.match(privacy, /<time datetime="2026-11-27">2026年11月27日<\/time>/);
+    assert.match(privacy, /<time datetime="2026-12-01">2026年12月1日<\/time>/);
     for (const id of ["crash-reports", "feedback"]) {
       assert.match(privacy, new RegExp(`href="#${id}"`));
       assert.match(privacy, new RegExp(`id="${id}"`));
@@ -792,13 +819,23 @@ test("Chinese pages are complete, script-consistent, and free of retired terms",
     assert.match(privacy, /存储在欧盟境内|儲存在歐盟境內/);
     const aiClaims = locale === "zh-hans"
       ? [
-          /Sentry 只会把你的消息（不含其他信息）交给 AI 模型，用来判断是否为垃圾信息、为消息生成标题并按话题分类。/,
+          /Sentry 代 Orcalogy LLC 将其存储在欧盟境内，并只把你的消息（不含其他信息）交给 AI 模型，用来判断是否为垃圾信息、为消息生成标题并按话题分类。/,
+          /举报会发送到 Kokage 用来接收崩溃报告的 Sentry。Sentry 代 Orcalogy LLC 将举报存储在欧盟境内，并只把被举报的文字（不含其他信息）交给 AI 模型，用来判断是否为垃圾信息、生成标题并按话题分类。/,
+          /我们在 Sentry 中查看举报时，它还可能把近期的举报和反馈一起交给 AI 模型进行汇总和分组。/,
+          /举报回复时可选，举报声音滥用时必填/,
+          /Sentry 会将举报保存 30 天/,
+          /更早版本的应用会通过 Formspark 提交举报，其参考编号以 report_ 开头。/,
           /它还可能把近期的多条消息一起交给 AI 模型进行汇总和分组。这些模型可能在欧盟以外运行。/,
           /除非我们允许，它不会用你的消息训练生成式 AI 模型，而我们没有允许。/,
           /报告到达时，或我们在 Sentry 中查看报告时，Sentry 可能会把报告交给 AI 模型，用来与类似的崩溃归为一组、进行汇总并查找原因。这些模型可能在欧盟以外运行。/,
         ]
       : [
-          /Sentry 只會把你的訊息（不含其他資訊）交給 AI 模型，用來判斷是否為垃圾訊息、為訊息產生標題並依話題分類。/,
+          /Sentry 代 Orcalogy LLC 將其儲存在歐盟境內，並只把你的訊息（不含其他資訊）交給 AI 模型，用來判斷是否為垃圾訊息、為訊息產生標題並依話題分類。/,
+          /檢舉會傳送到 Kokage 用來接收當機報告的 Sentry。Sentry 代 Orcalogy LLC 將檢舉儲存在歐盟境內，並只把被檢舉的文字（不含其他資訊）交給 AI 模型，用來判斷是否為垃圾訊息、產生標題並依話題分類。/,
+          /我們在 Sentry 中查看檢舉時，它也可能把近期的檢舉和意見回饋一起交給 AI 模型進行彙整和分組。/,
+          /檢舉回覆時選填，檢舉聲音濫用時必填/,
+          /Sentry 會將檢舉保存 30 天/,
+          /較早版本的 App 會透過 Formspark 送出檢舉，其參考編號以 report_ 開頭。/,
           /它也可能把近期的多筆訊息一起交給 AI 模型進行彙整和分組。這些模型可能在歐盟以外執行。/,
           /除非我們允許，否則不會用你的訊息訓練生成式 AI 模型，而我們沒有允許。/,
           /報告送達時，或我們在 Sentry 中查看報告時，Sentry 可能會把報告交給 AI 模型，用來與類似的當機歸為一組、進行彙整並查找原因。這些模型可能在歐盟以外執行。/,
@@ -812,8 +849,13 @@ test("Chinese pages are complete, script-consistent, and free of retired terms",
     assert.match(privacy, /30 天后删除|30 天後刪除/);
     assert.match(privacy, /更早删除你的崩溃报告|更早刪除你的當機報告/);
     assert.match(privacy, /数据保留期限页面没有列出|資料保留期限頁面沒有列出/);
+    assert.equal(privacy.match(/最多可能保留两天|最多可能保留兩天/g)?.length, 2, locale);
+    assert.doesNotMatch(privacy, /举报通过 Formspark 提交|檢舉會透過 Formspark 送出|可选的简短备注|選填的簡短備註/);
+    assert.match(home, locale === "zh-hans" ? /无广告，无追踪。/ : /無廣告，無追蹤。/);
+    assert.doesNotMatch(home, /无分析|無分析/);
     const support = await read(`dist${localizedPath(prefix, "support")}index.html`);
     assert.match(support, /user_support@orcalogy\.com/);
+    assert.match(support, /如需删除举报或你在“设置”中发送的反馈|如需刪除檢舉或你在「設定」中傳送的意見回饋/);
     assert.doesNotMatch(privacy, /尚未确定|尚未確定/);
     assert.doesNotMatch(
       privacy,
