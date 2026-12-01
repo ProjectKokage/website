@@ -499,7 +499,7 @@ test("privacy policy pages are localized, indexable, and linked across languages
   assert.match(english, /with Kokage Cloud, which of its presets makes them/);
   assert.match(english, /A model or Kokage Cloud preset you added yourself appears only as a fixed word/);
   assert.match(japanese, /（Kokage Cloud の場合は使っているプリセット）/);
-  assert.match(english, /Kokage then sends one item to Sentry, which stores it in the European Union for Orcalogy LLC and passes your message, without the other facts below, to AI models that mark spam, give the message a title and label its topic\./);
+  assert.match(english, /Kokage then sends one item to Sentry, which stores it in the European Union for Orcalogy LLC and passes your message, without the other facts below, to AI models that mark spam, give the message a title and label its topic; a sample is checked for spam a second time together with its Reference ID\./);
   assert.match(english, /When we read feedback in Sentry, it may also pass recent messages together to an AI model to sum them up and group them\. These models may run outside the European Union\./);
   assert.match(english, /Sentry says it does not use your message to train generative AI models unless we allow it, and we have not\./);
   assert.match(english, /When a report arrives, or when we look into it in Sentry, Sentry may pass it to AI models to group it with similar crashes, sum it up and look for its cause\. These models may run outside the European Union\./);
@@ -523,18 +523,26 @@ test("privacy policy pages are localized, indexable, and linked across languages
   assert.match(english, /describe the versions of the app that ask/);
   assert.match(english, /The app includes no advertising and records no screen views, taps, or feature counts; crash reports, with one short record per launch, are sent only if you choose to send them/);
   assert.match(english, /The app includes no advertising and records no screen views, taps, or feature counts\. Reports, crash reports, and feedback go to Sentry only as the sections below describe\./);
-  assert.match(english, /A summary Sentry makes of a report can remain for up to seven days from when it is made, even if the report is deleted sooner\./);
-  assert.match(english, /Screens that show the daily free Leaf, such as Kokage Cloud in Settings, ask for it again in the same way, also without an account\./);
+  assert.match(english, /A summary Sentry makes of a report can remain for up to seven days from when it is made, even if the report is deleted before then\./);
+  assert.match(english, /Other screens that show free Leaf, such as Kokage Cloud in Settings and the chat(?:'|&#39;)s message when Leaf runs out, ask for it the same way, also without an account\./);
+  assert.match(english, /Versions before 1\.3\.1 turn it on by default when Kokage Cloud is available\./);
+  assert.equal(english.match(/a sample is checked for spam a second time together with its Reference ID\./g)?.length, 2);
   assert.doesNotMatch(english, /Cloud Motion is on by default/);
   assert.match(japanese, /アプリに広告はなく、画面の表示、タップ、機能の利用回数は記録しません。クラッシュレポートと起動ごとの短い記録は、送ると答えた場合にだけ送ります/);
   assert.match(japanese, /報告、クラッシュレポート、フィードバックは、以下の項目に記載した場合にだけ Sentry へ送ります。/);
   assert.match(japanese, /Sentry がレポートから作った要約は、作られてから最長7日間保持され/);
-  assert.match(japanese, /最初の設定ページを開くたびに、「返事の作り方」を選ぶ前に/);
-  assert.match(japanese, /毎日の無料の言の葉を表示する画面も、同じようにアカウントなしでこの量を問い合わせます。/);
+  assert.match(japanese, /最初の設定ページが開くと、「返事の作り方」を選ぶ前に/);
+  assert.match(japanese, /問い合わせはアプリを起動するたびに1回です。/);
+  assert.doesNotMatch(japanese, /設定ページを開くたびに/);
+  assert.match(japanese, /言の葉がなくなったときのチャットの案内など、無料の言の葉を表示するほかの画面も、同じようにアカウントなしで問い合わせます。/);
+  assert.match(japanese, /1\.3\.1 より前のバージョンでは、Kokage Cloud が使える環境で初期状態からオンになっています。/);
+  assert.match(japanese, /一部の報告は、受付 ID を付けて、迷惑な投稿かどうかをもう一度判定されます。/);
+  assert.match(japanese, /一部のメッセージは、受付 ID を付けて、迷惑な投稿かどうかをもう一度判定されます。/);
   assert.doesNotMatch(japanese, /Kokage Cloud が使える環境では初期状態でオン/);
-  assert.match(english, /Kokage then sends the report to Sentry, the service that also receives crash reports; Sentry stores it in the European Union for Orcalogy LLC and passes the reported text, without your reason, note, or the model ID, to AI models that mark spam, give the report a title and label its topic\./);
+  assert.match(english, /Kokage then sends the report to Sentry, the service that also receives crash reports; Sentry stores it in the European Union for Orcalogy LLC and passes the reported text, without the other details below, to AI models that mark spam, give the report a title and label its topic; a sample is checked for spam a second time together with its Reference ID\./);
   assert.match(english, /the first time you use one of its features, such as cloud chat, a cloud voice, Cloud Motion, or the Leaf wallet/);
-  assert.match(english, /Each time the first-run setup page opens, before you choose how replies are made, the app asks Kokage Cloud how much free Leaf a signed-in account gets each day and what Cloud Motion costs per second\. These requests carry no account, device identifier, or conversation content/);
+  assert.match(english, /When the first-run setup page opens, before you choose how replies are made, the app asks Kokage Cloud how much free Leaf a signed-in account gets each day and what Cloud Motion costs per second, once each time the app starts\. These requests carry no account, device identifier, or conversation content/);
+  assert.doesNotMatch(english, /Each time the first-run setup page opens/);
   assert.match(english, /opening Settings or chatting only on your device creates none/);
   assert.match(english, /Kokage Cloud receives only standard connection information such as your IP address\. Because they come before your choice, they are sent even if you then chat only on your device\./);
   assert.doesNotMatch(english, /asks Kokage Cloud once/);
@@ -552,7 +560,7 @@ test("privacy policy pages are localized, indexable, and linked across languages
   );
   assert.doesNotMatch(english, /Reports are submitted through Formspark|optional short note|as do submitted reports/);
   assert.match(japanese, /とたずねるバージョンのアプリに適用されます/);
-  assert.match(japanese, /報告は、クラッシュレポートの送り先でもある Sentry に届きます。Sentry は Orcalogy LLC に代わって報告を EU 内に保管し、報告した文章を、理由や追記、モデルの ID を付けずに AI モデルに渡して、迷惑な投稿かどうかの判定、件名の作成、話題ごとの分類を行います。/);
+  assert.match(japanese, /報告は、クラッシュレポートの送り先でもある Sentry に届きます。Sentry は Orcalogy LLC に代わって報告を EU 内に保管し、報告した文章を、下に挙げるほかの情報を付けずに AI モデルに渡して、迷惑な投稿かどうかの判定、件名の作成、話題ごとの分類を行います。/);
   assert.match(japanese, /声の作成画面の「声の悪用を報告」から/);
   assert.match(japanese, /声の音声、声のイメージ説明、アカウント ID は含まれません/);
   assert.match(japanese, /Kokage Cloud の機能をはじめて使ったときに、端末に紐づくかたちで作られます/);
@@ -847,16 +855,19 @@ test("Chinese pages are complete, script-consistent, and free of retired terms",
     assert.match(privacy, zs ? /存储在欧盟境内/ : /儲存在歐盟境內/);
     const aiClaims = locale === "zh-hans"
       ? [
-          /Sentry 代 Orcalogy LLC 将其存储在欧盟境内，并把你的消息（不含其他信息）交给 AI 模型，用来判断是否为垃圾信息、为消息生成标题并按话题分类。/,
-          /举报会发送到 Kokage 用来接收崩溃报告的 Sentry。Sentry 代 Orcalogy LLC 将举报存储在欧盟境内，并把被举报的文字（不含原因、备注和模型 ID）交给 AI 模型，用来判断是否为垃圾信息、生成标题并按话题分类。/,
+          /Sentry 代 Orcalogy LLC 将其存储在欧盟境内，并把你的消息（不含其他信息）交给 AI 模型，用来判断是否为垃圾信息、为消息生成标题并按话题分类；/,
+          /举报会发送到 Kokage 用来接收崩溃报告的 Sentry。Sentry 代 Orcalogy LLC 将举报存储在欧盟境内，并把被举报的文字（不含下文所列的其他信息）交给 AI 模型，用来判断是否为垃圾信息、生成标题并按话题分类；/,
           /不包含声音音频、声音描述或账户 ID/,
           /应用不包含任何广告，也不记录你打开了哪些界面、点了什么或各功能用了多少次；只有在你选择发送时，才会发送崩溃报告和每次启动的一条简短记录/,
           /举报、崩溃报告和反馈只会按下文各节所述发送给 Sentry。/,
           /Sentry 根据报告生成的汇总，从生成起最多可能保留七天，即使报告已被提前删除。/,
           /在你选择 Kokage Cloud 或在设置中开启之前，云端动作保持关闭/,
-          /显示每日免费言の葉的界面，也会以同样的方式、在不带账户的情况下查询这一数量。/,
+          /言の葉用完时聊天中的提示等显示免费言の葉的其他界面，也会以同样的方式、在不带账户的情况下进行查询。/,
+          /1\.3\.1 之前的版本在 Kokage Cloud 可用时会默认开启云端动作。/,
+          /其中一部分举报会连同参考编号再做一次垃圾信息判断。/,
+          /其中一部分消息会连同参考编号再做一次垃圾信息判断。/,
           /你首次使用 Kokage Cloud 的功能（例如云端对话、云端声音、云端动作或言の葉钱包）时，Kokage Cloud 会创建与你的设备绑定的账户/,
-          /每次打开首次设置页面时，在你选择“回复的生成方式”之前，应用都会向 Kokage Cloud 查询：已登录的账户每天可获得多少免费言の葉，以及云端动作每秒的价格。这些请求不包含账户、设备标识符或对话内容/,
+          /首次设置页面打开时，在你选择“回复的生成方式”之前，应用会向 Kokage Cloud 查询：已登录的账户每天可获得多少免费言の葉，以及云端动作每秒的价格；每次启动应用，只会查询一次。这些请求不包含账户、设备标识符或对话内容/,
           /只是打开“设置”或只用本地模型对话，不会创建账户。/,
           /Kokage Cloud 只会收到 IP 地址等常规连接信息。由于查询发生在这一选择之前，即使你之后只用本地模型对话，也会发送这些请求。/,
           /我们在 Sentry 中查看举报时，它还可能把近期的举报和反馈一起交给 AI 模型进行汇总和分组。/,
@@ -868,16 +879,19 @@ test("Chinese pages are complete, script-consistent, and free of retired terms",
           /报告到达时，或我们在 Sentry 中查看报告时，Sentry 可能会把报告交给 AI 模型，用来与类似的崩溃归为一组、进行汇总并查找原因。这些模型可能在欧盟以外运行。/,
         ]
       : [
-          /Sentry 代 Orcalogy LLC 將其儲存在歐盟境內，並把你的訊息（不含其他資訊）交給 AI 模型，用來判斷是否為垃圾訊息、為訊息產生標題並依話題分類。/,
-          /檢舉會傳送到 Kokage 用來接收當機報告的 Sentry。Sentry 代 Orcalogy LLC 將檢舉儲存在歐盟境內，並把被檢舉的文字（不含原因、備註和模型 ID）交給 AI 模型，用來判斷是否為垃圾訊息、產生標題並依話題分類。/,
+          /Sentry 代 Orcalogy LLC 將其儲存在歐盟境內，並把你的訊息（不含其他資訊）交給 AI 模型，用來判斷是否為垃圾訊息、為訊息產生標題並依話題分類；/,
+          /檢舉會傳送到 Kokage 用來接收當機報告的 Sentry。Sentry 代 Orcalogy LLC 將檢舉儲存在歐盟境內，並把被檢舉的文字（不含下文所列的其他資訊）交給 AI 模型，用來判斷是否為垃圾訊息、產生標題並依話題分類；/,
           /不包含聲音音訊、聲音描述或帳戶 ID/,
           /App 不包含任何廣告，也不記錄你開啟了哪些畫面、點了什麼或各功能用了多少次；只有在你選擇傳送時，才會傳送當機報告和每次啟動的一筆簡短紀錄/,
           /檢舉、當機報告和意見回饋只會依下文各節所述傳送給 Sentry。/,
           /Sentry 根據報告產生的彙整，從產生起最多可能保留七天，即使報告已被提前刪除。/,
           /在你選擇 Kokage Cloud 或在設定中開啟之前，雲端動作會保持關閉/,
-          /顯示每日免費言の葉的畫面，也會以同樣的方式、在不帶帳戶的情況下查詢這個數量。/,
+          /言の葉用完時聊天中的提示等顯示免費言の葉的其他畫面，也會以同樣的方式、在不帶帳戶的情況下進行查詢。/,
+          /1\.3\.1 之前的版本，在 Kokage Cloud 可以使用時會預設開啟雲端動作。/,
+          /其中一部分檢舉會連同參考編號再做一次垃圾訊息判斷。/,
+          /其中一部分訊息會連同參考編號再做一次垃圾訊息判斷。/,
           /你第一次使用 Kokage Cloud 的功能（例如雲端對話、雲端聲音、雲端動作或言の葉錢包）時，Kokage Cloud 會建立與你的裝置綁定的帳戶/,
-          /每次開啟首次設定頁面時，在你選擇「回覆的產生方式」之前，App 都會向 Kokage Cloud 查詢：已登入的帳戶每天可獲得多少免費言の葉，以及雲端動作每秒的價格。這些請求不包含帳戶、裝置識別碼或對話內容/,
+          /首次設定頁面開啟時，在你選擇「回覆的產生方式」之前，App 會向 Kokage Cloud 查詢：已登入的帳戶每天可獲得多少免費言の葉，以及雲端動作每秒的價格；每次啟動 App，只會查詢一次。這些請求不包含帳戶、裝置識別碼或對話內容/,
           /只是開啟「設定」或只用本機模型對話，不會建立帳戶。/,
           /Kokage Cloud 只會收到 IP 位址等一般連線資訊。由於查詢發生在這個選擇之前，即使你之後只用本機模型對話，也會傳送這些請求。/,
           /我們在 Sentry 中查看檢舉時，它也可能把近期的檢舉和意見回饋一起交給 AI 模型進行彙整和分組。/,
@@ -898,7 +912,7 @@ test("Chinese pages are complete, script-consistent, and free of retired terms",
     assert.match(privacy, zs ? /更早删除你的崩溃报告/ : /更早刪除你的當機報告/);
     assert.match(privacy, zs ? /数据保留期限页面没有列出/ : /資料保留期限頁面沒有列出/);
     assert.equal(privacy.match(zs ? /最多可能保留两天/g : /最多可能保留兩天/g)?.length, 2, locale);
-    assert.doesNotMatch(privacy, /查询一次|查詢一次/);
+    assert.doesNotMatch(privacy, /查询一次：|查詢一次：|每次打开首次设置页面|每次開啟首次設定頁面/);
     assert.doesNotMatch(privacy, /举报通过 Formspark 提交|檢舉會透過 Formspark 送出|可选的简短备注|選填的簡短備註/);
     assert.match(home, locale === "zh-hans" ? /无广告，无追踪。/ : /無廣告，無追蹤。/);
     assert.doesNotMatch(home, /无分析|無分析/);
