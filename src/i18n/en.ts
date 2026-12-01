@@ -293,7 +293,8 @@ export const en = {
         id: "cloud-account",
         title: "Kokage Cloud account, providers, and purchases",
         paragraphs: [
-          "Kokage Cloud creates an account tied to your device automatically, without requiring an email address or password. Opening the Leaf wallet or cloud settings may connect to your account before you start cloud chat.",
+          "Kokage Cloud creates an account tied to your device the first time you use one of its features, such as cloud chat, a cloud voice, Cloud Motion, or the Leaf wallet, without requiring an email address or password; opening Settings or chatting only on your device creates none. Opening the Leaf wallet or cloud settings may connect to your account before you start cloud chat.",
+          "On first run, before you choose how replies are made, the app asks Kokage Cloud once how much free Leaf a signed-in account gets each day and what Cloud Motion costs per second. These requests carry no account, device identifier, or conversation content, and Kokage Cloud receives only standard connection information such as your IP address. Because they come before your choice, they are sent even if you then chat only on your device.",
           "Signing in is optional. The first time you choose Kokage Cloud, the app asks whether to sign in, and you can also sign in later from Settings → Kokage Cloud. Signing in with Apple (on iPhone and iPad) or Google lets you use the same account, with its Leaf, saved voices, and created avatars, on your other devices. Kokage Cloud then keeps the sign-in service's ID for your account and, if you share it, your email address. An account that never signs in stays on its device and cannot be recovered if that device is lost.",
         ],
         items: [

@@ -528,8 +528,10 @@ test("privacy policy pages are localized, indexable, and linked across languages
   assert.match(japanese, /報告、クラッシュレポート、フィードバックは、以下の項目に記載した場合にだけ Sentry へ送ります。/);
   assert.match(japanese, /Sentry がレポートから作った要約は、作られてから最長7日間保持され/);
   assert.match(english, /Kokage then sends the report to Sentry, the service that also receives crash reports; Sentry stores it in the European Union for Orcalogy LLC and passes the reported text, without the other details, to AI models that mark spam, give the report a title and label its topic\./);
+  assert.match(english, /the first time you use one of its features, such as cloud chat, a cloud voice, Cloud Motion, or the Leaf wallet/);
+  assert.match(english, /the app asks Kokage Cloud once how much free Leaf a signed-in account gets each day and what Cloud Motion costs per second\. These requests carry no account, device identifier, or conversation content/);
   assert.match(english, /with no voice audio, voice description, or account ID/);
-  assert.doesNotMatch(english, /text alone|message alone/);
+  assert.doesNotMatch(english, /creates an account tied to your device automatically|text alone|message alone/);
   assert.match(english, /When we read reports in Sentry, it may pass recent reports and feedback together to an AI model to sum them up and group them\. These models may run outside the European Union\./);
   assert.match(english, /Sentry says it does not use the text to train generative AI models unless we allow it, and we have not\./);
   assert.match(english, /add a note \(optional for a reply, required for voice misuse\)/);
@@ -545,7 +547,9 @@ test("privacy policy pages are localized, indexable, and linked across languages
   assert.match(japanese, /報告は、クラッシュレポートの送り先でもある Sentry に届きます。Sentry は Orcalogy LLC に代わって報告を EU 内に保管し、報告した文章を、ほかの情報を付けずに AI モデルに渡して、迷惑な投稿かどうかの判定、件名の作成、話題ごとの分類を行います。/);
   assert.match(japanese, /声の作成画面の「声の悪用を報告」から/);
   assert.match(japanese, /声の音声、声のイメージ説明、アカウント ID は含まれません/);
-  assert.doesNotMatch(japanese, /件名づけ/);
+  assert.match(japanese, /Kokage Cloud の機能をはじめて使ったときに、端末に紐づくかたちで作られます/);
+  assert.match(japanese, /サインインしたアカウントが毎日もらえる無料の言の葉の量と、クラウドモーションの1秒あたりの料金を、アプリが Kokage Cloud に一度だけ問い合わせます。/);
+  assert.doesNotMatch(japanese, /件名づけ|端末に紐づくアカウントが自動で作られます/);
   assert.match(japanese, /運営が Sentry で報告を読むときには、最近の報告やフィードバックをまとめて AI モデルに渡し、要約やグループ分けをすることもあります。/);
   assert.match(japanese, /運営が許可しない限り文章を生成 AI モデルの学習に使わないとしており、運営は許可していません。/);
   assert.match(japanese, /返答の報告では任意、声の報告では必須/);
@@ -837,6 +841,8 @@ test("Chinese pages are complete, script-consistent, and free of retired terms",
           /应用不包含任何广告，也不记录你打开了哪些界面、点了什么或各功能用了多少次；只有在你选择发送时，才会发送崩溃报告和每次启动的一条简短记录/,
           /举报、崩溃报告和反馈只会按下文各节所述发送给 Sentry。/,
           /Sentry 根据报告生成的汇总，会从生成起最多保留七天/,
+          /你首次使用 Kokage Cloud 的功能（例如云端对话、云端声音、云端动作或言の葉钱包）时，Kokage Cloud 会创建与你的设备绑定的账户/,
+          /应用会向 Kokage Cloud 查询一次：登录的账户每天可获得多少免费言の葉，以及云端动作每秒的价格。这些请求不包含账户、设备标识符或对话内容/,
           /我们在 Sentry 中查看举报时，它还可能把近期的举报和反馈一起交给 AI 模型进行汇总和分组。/,
           /举报回复时可选，举报声音滥用时必填/,
           /Sentry 会将举报保存 30 天/,
@@ -852,6 +858,8 @@ test("Chinese pages are complete, script-consistent, and free of retired terms",
           /App 不包含任何廣告，也不記錄你開啟了哪些畫面、點了什麼或各功能用了多少次；只有在你選擇傳送時，才會傳送當機報告和每次啟動的一筆簡短紀錄/,
           /檢舉、當機報告和意見回饋只會依下文各節所述傳送給 Sentry。/,
           /Sentry 根據報告產生的彙整，會從產生起最多保留七天/,
+          /你第一次使用 Kokage Cloud 的功能（例如雲端對話、雲端聲音、雲端動作或言の葉錢包）時，Kokage Cloud 會建立與你的裝置綁定的帳戶/,
+          /App 會向 Kokage Cloud 查詢一次：登入的帳戶每天可獲得多少免費言の葉，以及雲端動作每秒的價格。這些請求不包含帳戶、裝置識別碼或對話內容/,
           /我們在 Sentry 中查看檢舉時，它也可能把近期的檢舉和意見回饋一起交給 AI 模型進行彙整和分組。/,
           /檢舉回覆時選填，檢舉聲音濫用時必填/,
           /Sentry 會將檢舉保存 30 天/,
@@ -873,7 +881,7 @@ test("Chinese pages are complete, script-consistent, and free of retired terms",
     assert.doesNotMatch(privacy, /举报通过 Formspark 提交|檢舉會透過 Formspark 送出|可选的简短备注|選填的簡短備註/);
     assert.match(home, locale === "zh-hans" ? /无广告，无追踪。/ : /無廣告，無追蹤。/);
     assert.doesNotMatch(home, /无分析|無分析/);
-    assert.doesNotMatch(privacy, /并只把|並只把/);
+    assert.doesNotMatch(privacy, /会自动创建与你的设备绑定的账户|會自動建立與你的裝置綁定的帳戶|并只把|並只把/);
     const support = await read(`dist${localizedPath(prefix, "support")}index.html`);
     assert.match(
       support,
