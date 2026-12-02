@@ -130,10 +130,19 @@ Branch names must not begin with `codex` (case-insensitive), including
 pushing; use a descriptive name such as `docs-agent-guides`. Base every PR on
 `main`.
 
-Follow [docs/pr-review.md](docs/pr-review.md): run `mise run verify` (or
-`mise run verify:docs` for prose-only guides) and both review passes on
-`git diff origin/main...HEAD`, then push only the task files on the task branch
-and open a draft PR. Mark it ready for review once verify passes and no blocker
-is open. Merging and publishing each happen when the owner asks for them; a PR
-that needs a product, privacy or release-policy change says so instead of
-making it. Update the owning documentation for lasting behavior changes.
+Follow [docs/pr-review.md](docs/pr-review.md): when the task's own checks pass,
+push only the task files on the task branch and open a draft PR; then run
+`mise run verify` (or `mise run verify:docs` for prose-only guides) and both
+review passes on `git diff origin/main...HEAD` at the same time. Mark the PR
+ready for review once verify passes on its head and no blocker is open.
+
+Carry a request to the end point it names or implies (a diagnosis, a ready
+PR, a merge) in one go. Ask when the answers lead to different products or
+the work would grow materially beyond the request; otherwise decide, and keep
+working on what does not depend on an open answer. The guide lists
+[the cases](docs/pr-review.md#carry-a-request-to-its-end-point).
+
+Merging and publishing each happen when the owner asks for them; the ask for
+a merge may come with the request ("merge when green"). A PR that needs a
+product, privacy or release-policy change says so instead of making it.
+Update the owning documentation for lasting behavior changes.
