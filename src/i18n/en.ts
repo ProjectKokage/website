@@ -105,20 +105,20 @@ export const en = {
     meta: {
       title: "Privacy Policy | Kokage",
       description:
-        "How Kokage handles on-device and cloud chat, Kokage Cloud motion, voices, speech and avatars, saved conversations, memory, reports, accounts, downloads, and website data.",
+        "How Kokage handles on-device and cloud chat, Kokage Cloud motion, voices, speech and avatars, saved conversations, memory, reports, crash reports, feedback, accounts, downloads, and website data.",
     },
     eyebrow: "Kokage privacy policy",
     title: "What Kokage keeps on your device and what its cloud features send",
     lede: "This page explains what the Kokage app saves on your device, what it sends to Kokage Cloud and external services, when that happens, and how you can manage or delete your data.",
     updatedLabel: "Last updated",
-    updatedDate: "2026-11-27",
-    updatedDateDisplay: "November 27, 2026",
+    updatedDate: "2026-12-01",
+    updatedDateDisplay: "December 1, 2026",
     highlightsLabel: "Policy summary",
     highlights: [
       "When replies are made on your device, your conversation stays on your device",
       "When you use Kokage Cloud, it sends only the data described in this policy, and the app explains cloud chat before you start using it",
       "Speech recognition runs on your device; conversation audio is never logged or uploaded",
-      "The app includes no advertising, analytics, or automatic crash reporting",
+      "The app includes no advertising and records no screen views, taps, or feature counts; crash reports, with one short record per launch, are sent only if you choose to send them",
     ],
     contentsLabel: "On this page",
     sections: [
@@ -126,8 +126,9 @@ export const en = {
         id: "scope",
         title: "Scope",
         paragraphs: [
-          "This policy describes how data is handled by the Kokage app, Kokage Cloud, and this website as of November 27, 2026.",
+          "This policy describes how data is handled by the Kokage app, Kokage Cloud, and this website as of December 1, 2026.",
           "The sections about Kokage Cloud apply to versions of the app that include Kokage Cloud: the App Store version for iPhone and iPad and the Google Play version for Android.",
+          "The sections about crash reports, feedback, and reporting replies describe the versions of the app that ask 'Send crash reports to Sentry?'. Earlier versions have no crash reports or feedback and send reports through Formspark, as the reporting section says.",
           "External websites and download hosts that you connect to from the app handle requests under their own privacy policies.",
         ],
       },
@@ -151,9 +152,9 @@ export const en = {
         id: "cloud-motion",
         title: "Cloud Motion",
         paragraphs: [
-          "Cloud Motion is on by default when Kokage Cloud is available, including when replies are made on your device. When a reply includes a generated action, the app sends only a short action description, duration, and movement bounds to Kokage Cloud in Singapore; it never sends your conversation history or avatar. The action description and generated motion are processed temporarily in memory and are not stored.",
+          "Cloud Motion is off until you choose Kokage Cloud or turn it on in Settings; once on, it also works when replies are made on your device. Versions before 1.3.1 turn it on by default when Kokage Cloud is available. When a reply includes a generated action, the app sends only a short action description, duration, and movement bounds to Kokage Cloud in Singapore; it never sends your conversation history or avatar. The action description and generated motion are processed temporarily in memory and are not stored.",
           "Built-in animations and preset gestures are free. Generated motion uses Leaf and, once movement begins, charges for the motion duration sent by the server (which can include buffered motion if stopped early). Motion that never starts costs no Leaf.",
-          "You can turn Cloud Motion off in Settings at any time, which cancels any active or queued generated movement. Character cards set to on-device only never use Cloud Motion.",
+          "You can turn Cloud Motion on or off in Settings at any time; turning it off cancels any active or queued generated movement. Character cards set to on-device only never use Cloud Motion.",
           "While a chat is open in the foreground with Cloud Motion enabled, the app keeps a connection to Kokage Cloud ready so movement can start quickly. This standby connection sends no conversation content, action text, or avatar data, and closes two minutes after your last activity or when you leave the chat.",
         ],
       },
@@ -166,7 +167,7 @@ export const en = {
         items: [
           {
             title: "Voice design",
-            body: "Voice design sends your text description and chosen language to Kokage Cloud in Singapore and creates three previewable candidates. The price shown on screen indicates when your account's first design is free. A designed voice may happen to sound like a real person, but describing someone's voice does not count as their consent, and impersonation is prohibited. You can report voice misuse from the voice creation screen; a report sends only a fixed subject line, your chosen reason, and an optional short note, with no voice, audio, or account ID.",
+            body: "Voice design sends your text description and chosen language to Kokage Cloud in Singapore and creates three previewable candidates. The price shown on screen indicates when your account's first design is free. A designed voice may happen to sound like a real person, but describing someone's voice does not count as their consent, and impersonation is prohibited. You can report voice misuse from the voice creation screen; the report carries a fixed subject line, your chosen reason, and a note you write, with no voice audio, voice description, or account ID, and is sent as 'Reporting inappropriate replies or misuse' describes.",
           },
           {
             title: "Voice cloning",
@@ -292,7 +293,8 @@ export const en = {
         id: "cloud-account",
         title: "Kokage Cloud account, providers, and purchases",
         paragraphs: [
-          "Kokage Cloud creates an account tied to your device automatically, without requiring an email address or password. Opening the Leaf wallet or cloud settings may connect to your account before you start cloud chat.",
+          "Kokage Cloud creates an account tied to your device the first time you use one of its features, such as cloud chat, a cloud voice, Cloud Motion, or the Leaf wallet, without requiring an email address or password; opening Settings or chatting only on your device creates none. Opening the Leaf wallet or cloud settings may connect to your account before you start cloud chat.",
+          "When the first-run setup page opens, before you choose how replies are made, the app asks Kokage Cloud how much free Leaf a signed-in account gets each day and what Cloud Motion costs per second, once each time the app starts. These requests carry no account, device identifier, or conversation content, and Kokage Cloud receives only standard connection information such as your IP address. Because they come before your choice, they are sent even if you then chat only on your device. Other screens that show free Leaf, such as Kokage Cloud in Settings and the chat's message when Leaf runs out, ask for it the same way, also without an account.",
           "Signing in is optional. The first time you choose Kokage Cloud, the app asks whether to sign in, and you can also sign in later from Settings → Kokage Cloud. Signing in with Apple (on iPhone and iPad) or Google lets you use the same account, with its Leaf, saved voices, and created avatars, on your other devices. Kokage Cloud then keeps the sign-in service's ID for your account and, if you share it, your email address. An account that never signs in stays on its device and cannot be recovered if that device is lost.",
         ],
         items: [
@@ -331,7 +333,7 @@ export const en = {
           "After account deletion, Kokage Cloud retains only administrative records that contain no conversation, voice, or image content: the closed account ID, Leaf balance and usage history, store purchase records, voice consent records, safety-check records for refused or failed avatar requests, and audit logs. These are kept for accounting, fraud prevention, and legal obligations and have no fixed deletion date.",
           "If you signed in with Apple or Google, Kokage Cloud also keeps a one-way code made from your ID at Apple or Google, recording that this Apple or Google account has had the Welcome Leaf given at first sign-in. It contains neither the ID itself nor your email address. Because it is kept after deletion, signing in again with the same Apple or Google account starts a new account without Welcome Leaf.",
           "If you signed in with Apple or Google, Kokage Cloud also keeps a record of each day your account received daily free Leaf and the time of that day's first request. So that daily free Leaf is given only once a day, it also keeps a one-way code made from your Apple or Google ID until that day ends.",
-          "Data held by AI model providers, the App Store, Google Play, RevenueCat, and submitted reports follows each service's own retention rules.",
+          "Data held by AI model providers, the App Store, Google Play, and RevenueCat follows each service's own retention rules. How long reports, crash reports, and feedback are kept is described in their own sections below.",
         ],
       },
       {
@@ -339,7 +341,7 @@ export const en = {
         title: "Model downloads and external connections",
         paragraphs: [
           "When you download a model or check a public model, the download host receives the requested file path and standard connection information such as your IP address, with no conversation or media content. Canceling a download deletes any partial files.",
-          "The app includes no advertising, analytics, or automatic crash reporting.",
+          "The app includes no advertising and records no screen views, taps, or feature counts. Reports, crash reports, and feedback go to Sentry only as the sections below describe.",
         ],
         items: [
           {
@@ -368,16 +370,89 @@ export const en = {
         id: "reports",
         title: "Reporting inappropriate replies or misuse",
         paragraphs: [
-          "Using the in-app Report option, you can report an offensive AI reply or voice misuse on the voice creation screen after reviewing what will be sent, choosing a reason, and optionally adding a short note. Reports are submitted through Formspark.",
-          "A report sends only the catalog model or template ID, app version, format version, a random Reference ID generated for that report, your chosen reason, the selected reply (or a fixed subject line for voice misuse), and your optional note. The Reference ID identifies the report itself—not your device or account—and no prompts, chat history, audio, or images are attached (though the reported reply text itself may contain details from your conversation).",
+          "In versions that ask about crash reports, you can report an offensive AI reply by holding it, or report voice misuse from the voice creation screen, whatever you answered about crash reports. You review what will be sent, choose a reason, add a note (optional for a reply, required for voice misuse), and confirm.",
+          "Kokage then sends the report to Sentry, the service that also receives crash reports; Sentry stores it in the European Union for Orcalogy LLC and passes the reported text, without the other details below, to AI models that mark spam, give the report a title and label its topic; a sample is checked for spam a second time together with its Reference ID. When we read reports in Sentry, it may pass recent reports and feedback together to an AI model to sum them up and group them. These models may run outside the European Union. Sentry says it does not use the text to train generative AI models unless we allow it, and we have not.",
+          "A report sends only the reply as it was shown (or, for voice misuse, a fixed subject line), your chosen reason, your note, the catalog model or template ID, the app version, a format version, and a random Reference ID made for that report. The Reference ID identifies the report itself, not your device or account. No prompts, chat history, audio, images, installation ID, or account ID are attached, and the reported reply is the only chat text Kokage sends to Sentry, though that reply may itself contain details from your conversation. Like any server, Sentry sees the IP address the report comes from.",
         ],
         items: [
           {
             title: "Report storage and deletion requests",
-            body: "Submitted reports are kept in Formspark and our support mailbox until we delete them; there is no fixed retention period, and uninstalling the app does not remove a submitted report. To request deletion, email user_support@orcalogy.com with the Reference ID shown in the app, and we will delete the report from Formspark and our mailbox (copies in provider backups follow each provider's backup schedule).",
+            body: "Sentry keeps a report for 30 days; uninstalling the app or clearing its data does not delete it. To have it deleted sooner, email user_support@orcalogy.com with the Reference ID shown in the app, and we will delete the report at Sentry. A summary or grouping that Sentry already made from it can remain for up to two days.",
+            link: {
+              href: "https://sentry.io/privacy/",
+              label: "Sentry privacy policy",
+            },
+          },
+          {
+            title: "Reports from earlier versions",
+            body: "Earlier versions of the app send reports through Formspark instead; their Reference IDs begin with report_. Those reports are kept in Formspark and our support mailbox until we delete them; there is no fixed retention period. To request deletion, email user_support@orcalogy.com with that Reference ID, and we will delete the report from Formspark and our mailbox (copies in provider backups follow each provider's backup schedule).",
             link: {
               href: "https://formspark.io/legal/privacy-policy/",
               label: "Formspark privacy policy",
+            },
+          },
+        ],
+      },
+      {
+        id: "crash-reports",
+        title: "Crash reports (optional)",
+        paragraphs: [
+          "In versions of the app that include crash reports, Kokage asks 'Send crash reports to Sentry?' on first run, or at the start of a launch if you already have the app. The two answers, 'Send crash reports' and 'Don't send', are shown as equals and neither is chosen for you. Until you choose 'Send crash reports', nothing is sent and the reporting software is not started.",
+          "Sentry is a hosted error-reporting service that processes these reports for Orcalogy LLC and stores them in the European Union. When a report arrives, or when we look into it in Sentry, Sentry may pass it to AI models to group it with similar crashes, sum it up and look for its cause. These models may run outside the European Union. Nothing sent includes your chats, memories, notes, voice, pictures, file paths, URLs, or account identifier.",
+        ],
+        items: [
+          {
+            title: "What a report holds",
+            body: "If you say yes, a crash or an error the app could not handle sends a report that says where in the app's code it stopped. It holds the error's type and the list of functions involved, the app's code modules by file name, the app version, the operating system and its version, the device model, whether replies were being made on your device or by Kokage Cloud, the chat model's catalog ID, and what the model was running on (Metal, Vulkan, or CPU). A model you added yourself appears only as a fixed word for a custom model, never by its name. The text of an error message is never sent, only its type.",
+          },
+          {
+            title: "Technical details needed to read a report",
+            body: "A report also carries the technical details needed to read it: which signal or exception stopped the app, the memory addresses of the code involved, the reporting software's name and version, and the name of the build's environment. On Apple devices the system adds its language list to every request.",
+          },
+          {
+            title: "The record sent at each launch",
+            body: "Each launch also sends one short record: when the launch started, how long it ran, whether it ended in a crash, a count of errors, and the app version. It lets crashes be counted per version, and it shows how often and how long the app ran on an install that said yes.",
+          },
+          {
+            title: "Installation ID",
+            body: "That record carries an installation ID, a random value made on your device once for this install. A report is sent with or right beside such a record, so Sentry can tell which install a report came from. The ID is not tied to your Kokage Cloud account or to any other identifier. Like any server, Sentry sees the IP address a report comes from; the app adds no IP address to the report.",
+          },
+          {
+            title: "Changing your answer",
+            body: "You can change your answer at any time with 'Crash reports' in Settings, under App. Turning it off stops reporting and deletes the unsent reports and the installation ID from your device; turning it on later makes a new ID. Reports already sent stay with Sentry, which deletes them after 30 days. A summary Sentry makes of a report can remain for up to seven days from when it is made, even if the report is deleted before then. To ask for your crash reports to be deleted sooner, email user_support@orcalogy.com. The app shows no ID for a crash report, so we can act only if you can tell us something that identifies your reports, such as the device model and roughly when the app stopped. Sentry's retention page lists no period for the per-launch records.",
+            link: {
+              href: "https://sentry.io/privacy/",
+              label: "Sentry privacy policy",
+            },
+          },
+        ],
+      },
+      {
+        id: "feedback",
+        title: "Sending feedback",
+        paragraphs: [
+          "In the same versions, Settings has 'Send feedback', whatever you answered about crash reports. Nothing is sent until you write a message and tap 'Send'.",
+          "Kokage then sends one item to Sentry, which stores it in the European Union for Orcalogy LLC and passes your message, without the other facts below, to AI models that mark spam, give the message a title and label its topic; a sample is checked for spam a second time together with its Reference ID. When we read feedback in Sentry, it may also pass recent messages together to an AI model to sum them up and group them. These models may run outside the European Union. Sentry says it does not use your message to train generative AI models unless we allow it, and we have not.",
+        ],
+        items: [
+          {
+            title: "What is sent with your message",
+            body: "Your message, an email address only if you typed one for a reply, and facts that help read it: the app version and language, the operating system and its version, the device model, its RAM rounded to whole gigabytes, whether replies are made on your device or by Kokage Cloud and, with Kokage Cloud, which of its presets makes them, the catalog ID of each AI model with whether it is loaded and what it runs on, whether Cloud Motion and 'Show details' are on, whether the character is the one first setup made, and the kind of the last problem the chat showed. A model or Kokage Cloud preset you added yourself appears only as a fixed word. The page shows this list before you send.",
+          },
+          {
+            title: "The layout of the chat screen",
+            body: "Feedback also carries the layout of the chat screen: the names of its parts and where they are, without any text or picture. The sizes in the layout show how long the texts on the screen are, not what they say.",
+          },
+          {
+            title: "What feedback leaves out and does not keep",
+            body: "Feedback carries no installation ID or account identifier, and none of your chats, memories, notes, voice, or pictures. The message is not saved on your device, and a send that fails is not retried automatically. Leaving the page while it sends stops the app waiting; if the feedback already reached Sentry, it stays there. Like any server, Sentry sees the IP address the feedback comes from.",
+          },
+          {
+            title: "Reference ID and deletion",
+            body: "The app shows a Reference ID for each item sent. To have an item deleted, email user_support@orcalogy.com with its Reference ID, and we will delete it at Sentry. A summary or grouping that Sentry already made from it can remain for up to two days. Otherwise Sentry deletes feedback, with the layout sent with it, after 30 days.",
+            link: {
+              href: "https://sentry.io/privacy/",
+              label: "Sentry privacy policy",
             },
           },
         ],
@@ -521,7 +596,7 @@ export const en = {
         title: "Contact us",
         paragraphs: [
           "Email user_support@orcalogy.com with your device, OS version, app version, and a brief summary (from Settings → Show details). Do not attach private chats, audio, photos, or VRM files; we cannot promise a specific response time.",
-          "To report an offensive reply or voice misuse, use the in-app Report option. To delete a report later, email user_support@orcalogy.com with its Reference ID.",
+          "To report an offensive reply or voice misuse, use the in-app Report option. To delete a report, or feedback you sent from Settings, email user_support@orcalogy.com with its Reference ID.",
         ],
       },
     ],
