@@ -33,9 +33,10 @@ that fixes it, and "fix it and merge when green" ends at the merge.
   (the `Workers Builds` check), so treat a merge into `main` as publishing the site. The
   word may come with the request ("merge when green"); it covers that request's PR, not a
   later PR or the next step of a plan. [Publishing](#publishing) gives the conditions.
-- A change to a product, privacy or release-policy claim, and a new screenshot or recording,
-  is named in the PR instead of made ([AGENTS.md](../AGENTS.md#delivery)), also when a
-  reported defect points at it.
+- A change to a product, privacy or release-policy claim is named in the PR instead of made
+  ([AGENTS.md](../AGENTS.md#delivery)), also when a reported defect points at it, unless the
+  request is the owner's decision to change it. A new screenshot or recording waits for the
+  owner's approval ([AGENTS.md](../AGENTS.md#essential-rules)).
 - Work that grows materially beyond the request is described to the owner first and built
   once they agree. For example, a fix that turns out to need a new page.
 
@@ -75,15 +76,15 @@ results, the review results, and anything not checked, such as visual or browser
 Mark the PR ready for review once, for its current head, `mise run verify` has passed
 (`mise run verify:docs` when only prose guides changed), the affected localized routes have
 been inspected when pages or layout changed, and both passes have returned with no open
-blocker. A blocker that needs a product decision keeps the PR a draft, and the description
-names that decision. A push after the PR was marked ready puts it back under these
-conditions.
+blocker and no material edit after them. A blocker that needs a product decision keeps the
+PR a draft, and the description names that decision. A push after the PR was marked ready
+puts it back under these conditions.
 
 Merging and publishing each happen when the owner asks for them. When the owner asked for
 the merge with the request ("merge when green"), merge once the ready conditions hold for
 the PR's current head and the `verify` job of [hosted CI](../.github/workflows/ci.yml) and
-Cloudflare's `Workers Builds` check have succeeded on that same commit; a run still going or
-cancelled is not green. Use a merge commit, as the history on `main` does:
+Cloudflare's `Workers Builds: project-kokage-website` check have both succeeded on that same
+commit; a check that is missing, still going or cancelled is not green. Use a merge commit, as the history on `main` does:
 `gh pr merge --merge --match-head-commit <commit>` refuses the merge if a push arrived in
 between.
 
