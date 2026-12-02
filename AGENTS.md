@@ -107,6 +107,7 @@ All checks run through `mise.toml` (pins Node 24 and `lefthook`):
 
 ```sh
 mise run setup        # npm ci && lefthook install
+mise run check        # astro check, the task's own check before the draft PR
 mise run verify       # whitespace && npm test (astro check, build, static tests)
 mise run verify:docs  # fast gate for prose-only repository guides
 mise run wt:new -- <branch>  # create a fresh worktree from origin/main
@@ -130,10 +131,24 @@ Branch names must not begin with `codex` (case-insensitive), including
 pushing; use a descriptive name such as `docs-agent-guides`. Base every PR on
 `main`.
 
-Follow [docs/pr-review.md](docs/pr-review.md): run `mise run verify` (or
-`mise run verify:docs` for prose-only guides) and both review passes on
-`git diff origin/main...HEAD`, then push only the task files on the task branch
-and open a draft PR. Mark it ready for review once verify passes and no blocker
-is open. Merging and publishing each happen when the owner asks for them; a PR
-that needs a product, privacy or release-policy change says so instead of
-making it. Update the owning documentation for lasting behavior changes.
+Follow [docs/pr-review.md](docs/pr-review.md): when the task's own checks pass,
+push only the task files on the task branch and open a draft PR; then run
+`mise run verify` (or `mise run verify:docs` for prose-only guides) and both
+review passes on `git diff origin/main...HEAD` at the same time. Mark the PR
+ready for review once verify has passed on its current head, the affected
+routes have been inspected there for a page or layout change, and both
+passes have returned with no open blocker.
+
+Carry a request to the end point it names or implies (a diagnosis, a ready
+PR, or a merge when the request asks for one in words) in one go. Ask when
+the answers lead to different products or the work would grow materially
+beyond the request; otherwise decide, and keep working on what does not
+depend on an open answer. The guide lists
+[the cases](docs/pr-review.md#carry-a-request-to-its-end-point).
+
+Merging and publishing each happen when the owner asks for them. The ask for
+a merge, which the guide treats as publishing the site, may come with the
+request ("merge when green"), under
+[the guide's conditions](docs/pr-review.md#publishing). A PR that needs a
+product, privacy or release-policy change says so instead of making it.
+Update the owning documentation for lasting behavior changes.
