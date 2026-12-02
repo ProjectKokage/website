@@ -28,7 +28,7 @@ pre-push:
       run: |
         # File reference for the guard described above: {files}
         # Checks exactly the commits being pushed. The full `mise run verify`
-        # runs before a PR is opened (see AGENTS.md).
+        # runs before a PR is marked ready (see AGENTS.md).
         zero="0000000000000000000000000000000000000000"
         base=""
         if git rev-parse --verify --quiet origin/main >/dev/null; then
