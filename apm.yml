@@ -1,0 +1,13 @@
+name: kokage-website
+version: 0.1.0
+description: APM configuration for kokage_website
+author: orcalogy
+targets:
+  - antigravity
+  - claude
+dependencies:
+  apm:
+    - Leonxlnx/taste-skill
+  mcp: []
+includes: auto
+scripts: {}

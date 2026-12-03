@@ -18,6 +18,7 @@ dist/
 .claude/settings.local.json
 /apm_modules/
 /.apm-local/
+/.taste-skill/
 /.agents/skills/
 /.claude/skills/
 /.claude/worktrees/
