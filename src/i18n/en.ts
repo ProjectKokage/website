@@ -111,8 +111,8 @@ export const en = {
     title: "What Kokage keeps on your device and what its cloud features send",
     lede: "This page explains what the Kokage app saves on your device, what it sends to Kokage Cloud and external services, when that happens, and how you can manage or delete your data.",
     updatedLabel: "Last updated",
-    updatedDate: "2026-11-27",
-    updatedDateDisplay: "November 27, 2026",
+    updatedDate: "2026-12-03",
+    updatedDateDisplay: "December 3, 2026",
     highlightsLabel: "Policy summary",
     highlights: [
       "When replies are made on your device, your conversation stays on your device",
@@ -126,7 +126,7 @@ export const en = {
         id: "scope",
         title: "Scope",
         paragraphs: [
-          "This policy describes how data is handled by the Kokage app, Kokage Cloud, and this website as of November 27, 2026.",
+          "This policy describes how data is handled by the Kokage app, Kokage Cloud, and this website as of December 3, 2026.",
           "The sections about Kokage Cloud apply to versions of the app that include Kokage Cloud: the App Store version for iPhone and iPad and the Google Play version for Android.",
           "External websites and download hosts that you connect to from the app handle requests under their own privacy policies.",
         ],
@@ -161,7 +161,7 @@ export const en = {
         id: "cloud-voices",
         title: "Cloud voices and speech",
         paragraphs: [
-          "On supported versions, you can create private voices in Japanese, English, or Chinese in your Kokage Cloud account and use them to read your character's replies.",
+          "On supported versions, you can create private voices in Japanese, English, or Chinese in your Kokage Cloud account and use them to read your character's replies. Kokage Cloud also provides Kokochan's own voice: when you choose Kokage Cloud for chat, Kokochan, the character the app starts with, is given that voice unless she already has one, and you can change it on her page.",
         ],
         items: [
           {
@@ -178,7 +178,7 @@ export const en = {
           },
           {
             title: "Reading replies with a cloud voice",
-            body: "When you select a cloud voice—even if replies are made on your device—the spoken text (including reading marks), selected voice, speaking speed, and delivery style are sent to Kokage Cloud in Singapore. Conversation history, character settings, and avatars are not sent. The text and generated audio are handled in memory and are not stored as recordings or written to ordinary logs. Cloud speech uses Leaf based on audio length. While a chat is open with a cloud voice selected, the app periodically sends a lightweight keep-ready request naming only the voice, stopping two minutes after your last activity or when you close the chat. You can also turn on a setting to read replies with your on-device voice while a cloud voice is warming up. Character cards set to on-device only never use cloud speech.",
+            body: "When you select a cloud voice, or Kokochan speaks with the voice Kokage Cloud provides—even if replies are made on your device—the spoken text (including reading marks), selected voice, speaking speed, and delivery style are sent to Kokage Cloud in Singapore. Conversation history, character settings, and avatars are not sent. The text and generated audio are handled in memory and are not stored as recordings or written to ordinary logs. Cloud speech uses Leaf based on audio length. While a chat is open with a cloud voice selected, the app periodically sends a lightweight keep-ready request naming only the voice, stopping two minutes after your last activity or when you close the chat. You can also turn on a setting to read replies with your on-device voice while a cloud voice is warming up. Character cards set to on-device only never use cloud speech.",
           },
         ],
       },
