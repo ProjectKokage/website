@@ -139,6 +139,11 @@ export interface SiteCopy {
       link: ExternalLink;
     }>;
   };
+  community: {
+    title: string;
+    discordAction: string;
+    xAction: string;
+  };
   footer: {
     descriptor: string;
     statusLink: string;

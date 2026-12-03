@@ -547,6 +547,11 @@ export const ja = {
       },
     ],
   },
+  community: {
+    title: "コミュニティ",
+    discordAction: "Discordに参加",
+    xAction: "Xをフォロー",
+  },
   footer: {
     descriptor: "3DのAIキャラクターとのおしゃべり",
     statusLink: "対応プラットフォーム",

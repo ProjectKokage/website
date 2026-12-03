@@ -550,6 +550,11 @@ export const en = {
       },
     ],
   },
+  community: {
+    title: "Community",
+    discordAction: "Join Discord",
+    xAction: "Follow on X",
+  },
   footer: {
     descriptor: "3D AI character chat",
     statusLink: "Platforms",

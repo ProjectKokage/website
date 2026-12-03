@@ -40,7 +40,7 @@ export function llmsText(site: URL): string {
       (p) => `- [${p.link.label}](${p.link.href}): ${p.name}.`,
     ),
     "",
-    "## Community",
+    `## ${en.community.title}`,
     "",
     `- [${en.footer.xLink}](${communityLinks.x.href}): ${communityLinks.x.handle}`,
     `- [${en.footer.discordLink}](${communityLinks.discord.href})`,

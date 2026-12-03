@@ -1,11 +1,13 @@
 ---
 import type { SiteCopy } from "../i18n";
 import {
+  communityLinks,
   kokageCloudUrls,
   localizedRoutes,
   storeListings,
 } from "../i18n/routes";
 import SiteLayout from "../layouts/SiteLayout.astro";
+import CommunityIcon from "./CommunityIcon.astro";
 
 interface Props {
   copy: SiteCopy;
@@ -61,6 +63,34 @@ const shotBase = `/screenshots/${copy.locale}`;
               </svg>
               <span>{copy.hero.googlePlayAction}</span>
               <span class="button__arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="hero__community">
+            <a
+              class="community-pill"
+              href={communityLinks.discord.href}
+              rel="external"
+            >
+              <CommunityIcon
+                kind="discord"
+                size={18}
+                class="community-pill__icon"
+              />
+              <span>{copy.community.discordAction}</span>
+              <span class="community-pill__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a
+              class="community-pill"
+              href={communityLinks.x.href}
+              rel="external me"
+            >
+              <CommunityIcon
+                kind="x"
+                size={15}
+                class="community-pill__icon"
+              />
+              <span>{copy.community.xAction}</span>
+              <span class="community-pill__arrow" aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
@@ -470,6 +500,48 @@ const shotBase = `/screenshots/${copy.locale}`;
               </div>
             ))
           }
+        </div>
+
+        <div class="closing__community">
+          <h3 class="closing__community-title">{copy.community.title}</h3>
+          <div class="closing__community-grid">
+            <a
+              class="community-card"
+              href={communityLinks.discord.href}
+              rel="external"
+            >
+              <span class="community-card__icon" aria-hidden="true">
+                <CommunityIcon kind="discord" size={20} />
+              </span>
+              <span class="community-card__body">
+                <span class="community-card__title">
+                  {copy.community.discordAction}
+                </span>{" "}
+                <span class="community-card__meta">
+                  {copy.footer.discordLink}
+                </span>
+              </span>
+              <span class="community-card__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a
+              class="community-card"
+              href={communityLinks.x.href}
+              rel="external me"
+            >
+              <span class="community-card__icon" aria-hidden="true">
+                <CommunityIcon kind="x" size={17} />
+              </span>
+              <span class="community-card__body">
+                <span class="community-card__title">
+                  {copy.community.xAction}
+                </span>{" "}
+                <span class="community-card__meta">
+                  {communityLinks.x.handle}
+                </span>
+              </span>
+              <span class="community-card__arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>

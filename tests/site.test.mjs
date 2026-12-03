@@ -862,28 +862,87 @@ test("schema.org data names the app, its stores and its publisher", async () => 
   }
 });
 
-test("every page's footer links Kokage's X account and Discord server", async () => {
+test("home pages and footers surface Kokage's Discord server and X account", async () => {
   const footerLabels = {
     en: ["Kokage on X", "Kokage Discord server"],
     ja: ["こかげのX", "こかげのDiscordサーバー"],
     "zh-hans": ["Kokage 的 X 账号", "Kokage Discord 服务器"],
     "zh-hant": ["Kokage 的 X 帳號", "Kokage Discord 伺服器"],
   };
+  const homeActions = {
+    en: ["Community", "Join Discord", "Follow on X"],
+    ja: ["コミュニティ", "Discordに参加", "Xをフォロー"],
+    "zh-hans": ["社区", "加入 Discord", "关注 X"],
+    "zh-hant": ["社群", "加入 Discord", "追蹤 X"],
+  };
   for (const { locale, prefix } of localeCodes) {
     const [xLabel, discordLabel] = footerLabels[locale];
+    const [communityHeading, discordAction, xAction] = homeActions[locale];
+
+    const home = await read(`dist${localizedPath(prefix)}index.html`);
+    const heroCommunity =
+      home.match(/<div class="hero__community">[\s\S]*?<\/div>/)?.[0] ?? "";
+    const closingCommunity =
+      home.match(
+        /<div class="closing__community">[\s\S]*?<div class="closing__community-grid">[\s\S]*?<\/div>\s*<\/div>/,
+      )?.[0] ?? "";
+
+    assert.match(
+      heroCommunity,
+      /href="https:\/\/discord\.gg\/srvMM3DyGT" rel="external"/,
+      `${locale} hero Discord`,
+    );
+    assert.match(
+      heroCommunity,
+      /href="https:\/\/x\.com\/KokageApp" rel="external me"/,
+      `${locale} hero X`,
+    );
+    assert.match(heroCommunity, new RegExp(escapeRegExp(discordAction)), locale);
+    assert.match(heroCommunity, new RegExp(escapeRegExp(xAction)), locale);
+
+    assert.match(
+      closingCommunity,
+      new RegExp(`<h3[^>]*>${escapeRegExp(communityHeading)}</h3>`),
+      `${locale} closing community heading`,
+    );
+    assert.match(
+      closingCommunity,
+      /href="https:\/\/discord\.gg\/srvMM3DyGT" rel="external"/,
+      `${locale} closing Discord`,
+    );
+    assert.match(
+      closingCommunity,
+      /href="https:\/\/x\.com\/KokageApp" rel="external me"/,
+      `${locale} closing X`,
+    );
+    assert.match(
+      closingCommunity,
+      new RegExp(escapeRegExp(discordAction)),
+      locale,
+    );
+    assert.match(closingCommunity, new RegExp(escapeRegExp(xAction)), locale);
+    assert.match(
+      closingCommunity,
+      new RegExp(escapeRegExp(discordLabel)),
+      locale,
+    );
+    assert.match(closingCommunity, /@KokageApp/, locale);
+
     for (const page of ["", "privacy", "support"]) {
       const html = await read(`dist${localizedPath(prefix, page)}index.html`);
       const footer = html.match(/<footer[^>]*>[\s\S]*<\/footer>/)?.[0] ?? "";
       assert.match(
         footer,
-        new RegExp(`href="https://x\\.com/KokageApp" rel="external me" aria-label="${xLabel}"`),
+        new RegExp(`href="https://x\\.com/KokageApp" rel="external me" aria-label="${escapeRegExp(xLabel)}"`),
         `${locale}/${page}`,
       );
       assert.match(
         footer,
-        new RegExp(`href="https://discord\\.gg/srvMM3DyGT" rel="external" aria-label="${discordLabel}"`),
+        new RegExp(`href="https://discord\\.gg/srvMM3DyGT" rel="external" aria-label="${escapeRegExp(discordLabel)}"`),
         `${locale}/${page}`,
       );
+      assert.match(footer, />Discord</, `${locale}/${page} visible Discord`);
+      assert.match(footer, />X</, `${locale}/${page} visible X`);
       assert.match(html, /<meta name="twitter:site" content="@KokageApp"/);
     }
   }
