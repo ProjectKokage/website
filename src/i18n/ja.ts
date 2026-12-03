@@ -23,17 +23,19 @@ export const ja = {
   },
   hero: {
     title: "3DのAIキャラクターと、話そう。",
-    lede: "声と動きと3Dアバター。ローカルで無料でも、Kokage Cloud ですぐにでも。",
+    lede: "iPhoneとiPad、Androidに対応。声・文字・写真で3Dアバターと会話でき、ローカルモデルなら無料、Kokage Cloud なら入れてすぐ話せます。",
     appStoreAction: "App Storeからダウンロード",
     googlePlayAction: "Google Playからダウンロード",
+    stageLocalLabel: "ローカル会話・無料",
+    stageCloudLabel: "Kokage Cloud・すぐ開始",
     imageAlt:
       "果実のようなミント色の吹き出しに、2枚の葉を添えたこかげのアプリアイコン",
     chatDayAlt: "昼の背景で3Dキャラクターと会話するこかげのiPhone画面",
     chatNightAlt: "夜空の背景で3Dキャラクターと会話するこかげのiPhone画面",
   },
   features: {
-    title: "自然に話せる、3D体験。",
-    lede: "iPhoneとiPad、Androidで、3Dキャラクターと心地よくおしゃべりできます。",
+    title: "声も表情もそろう、3Dキャラクターとの会話。",
+    lede: "iPhoneとiPad、Androidで、声のやり取りからVRMアバターの読み込みまで1つの画面にまとまります。",
     switcherLabel: "アプリ画面の切り替え",
     photoTab: "写真で会話",
     personalityTab: "人物像",
@@ -44,21 +46,21 @@ export const ja = {
     items: [
       {
         title: "声・文字・写真で話す",
-        body: "日本語・英語・中国語の声でやり取りでき、会話の中で写真も見せられます。",
+        body: "日本語・英語・中国語の音声入力と文字チャットに対応し、会話の中で写真も見せられます。",
       },
       {
-        title: "ローカルでずっと無料",
-        body: "おすすめモデルやHugging Faceの公開モデルを入れて、オフラインでもおしゃべりできます。",
+        title: "ローカルモデルでずっと無料",
+        body: "おすすめモデルやHugging Faceの公開モデルを端末に入れれば、通信なしで無料のまま会話できます。",
       },
       {
         title: "人物像とVRMアバター",
-        body: "口調や雰囲気を自由に調整。複数のキャラクターや手持ちのVRMファイルも使えます。",
+        body: "話し方や性格を細かく設定でき、複数のキャラクター管理や手持ちのVRMファイルの読み込みにも対応しています。",
       },
     ],
   },
   cloud: {
     title: "Kokage Cloud",
-    lede: "使う分だけの言の葉。有効期限なし。",
+    lede: "使う分だけの言の葉で利用でき、有効期限はありません。必要な機能にだけ言の葉を使えます。",
     switcherLabel: "Kokage Cloud の画面切り替え",
     motionTab: "クラウドモーション",
     voiceTab: "クラウドの声",
@@ -72,28 +74,28 @@ export const ja = {
     items: [
       {
         title: "クラウド会話",
-        body: "ダウンロードなしですぐに話せます。",
+        body: "モデルのダウンロードを待たず、アプリを入れてすぐ会話を始められます。",
       },
       {
         title: "クラウドの声",
-        body: "キャラクターに合う声をデザインしたり、複製したりできます。",
+        body: "言葉の説明から声をデザインしたり、録音から自分だけの声を複製したりできます。",
       },
       {
         title: "新しい見た目を作る",
-        body: "言葉や画像から3Dアバターを作れます。",
+        body: "文章や1枚の画像から、そのまま使える3Dアバターを生成します。",
       },
       {
         title: "クラウドモーション",
-        body: "会話の場面に合わせて、自然に動きます。",
+        body: "返答の内容や場面に合わせて、立ち姿や仕草をリアルタイムに動かします。",
       },
     ],
     accountLink: "Kokage Cloud アカウントを管理",
   },
   privacy: {
-    title: "会話は、手元に残る。",
+    title: "手元のデータは、手元に置く設計。",
     points: [
       "ローカルモデルでの会話は外へ送信されません。",
-      "音声認識はオフラインで完結します。",
+      "普段の音声認識はお使いの端末で処理され、会話の声が送信されることはありません。",
       "広告もアクセス解析もありません。",
     ],
     policyLink: "プライバシーポリシーを読む",
@@ -529,7 +531,7 @@ export const ja = {
     backHomeLabel: "こかげのトップへ戻る",
   },
   status: {
-    title: "こかげをはじめる",
+    title: "iPhoneとiPad、Androidでこかげをはじめる",
     platforms: [
       {
         name: "iPhoneとiPad",
@@ -553,7 +555,7 @@ export const ja = {
     xAction: "Xをフォロー",
   },
   footer: {
-    descriptor: "3DのAIキャラクターとのおしゃべり",
+    descriptor: "iPhoneとiPad、Android向けの3D AIキャラクターアプリ",
     statusLink: "対応プラットフォーム",
     cloudLink: "Kokage Cloud",
     privacyLink: "プライバシーポリシー",

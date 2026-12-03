@@ -88,6 +88,8 @@ export interface SiteCopy {
     lede: string;
     appStoreAction: string;
     googlePlayAction: string;
+    stageLocalLabel: string;
+    stageCloudLabel: string;
     imageAlt: string;
     chatDayAlt: string;
     chatNightAlt: string;

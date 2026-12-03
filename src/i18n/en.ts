@@ -22,18 +22,20 @@ export const en = {
     languageLabel: "Language",
   },
   hero: {
-    title: "Talk with a 3D AI character.",
-    lede: "Voice, live motion, and 3D avatars—free on your device or instant with Kokage Cloud.",
+    title: "Talk with a 3D AI character on iPhone, iPad, and Android.",
+    lede: "Speak aloud, type, or share photos with a live 3D avatar. Run models for free on your device, or connect to Kokage Cloud with zero setup.",
     appStoreAction: "Download on the App Store",
     googlePlayAction: "Download on Google Play",
+    stageLocalLabel: "On-device · Free offline",
+    stageCloudLabel: "Kokage Cloud · Instant",
     imageAlt: "Kokage app icon, a mint speech bubble with two leaves",
     chatDayAlt: "Kokage iPhone screenshot of daytime 3D character conversation",
     chatNightAlt:
       "Kokage iPhone screenshot of starry-night 3D character conversation",
   },
   features: {
-    title: "Talk naturally.",
-    lede: "Built for responsive 3D conversation on iPhone, iPad, and Android.",
+    title: "3D conversation, built around your character.",
+    lede: "Voice, text, photos, and VRM avatars work together on iPhone, iPad, and Android.",
     switcherLabel: "App screens",
     photoTab: "Photo chat",
     personalityTab: "Personality",
@@ -46,21 +48,21 @@ export const en = {
     items: [
       {
         title: "Voice, text & photos",
-        body: "Talk aloud in Japanese, English, or Chinese, or share a photo right in chat.",
+        body: "Speak in Japanese, English, or Chinese, switch to text anytime, or drop a photo into the chat.",
       },
       {
         title: "Free on-device chat",
-        body: "Download a recommended or public Hugging Face model to chat privately offline.",
+        body: "Download a recommended model or a public Hugging Face model and talk offline at no cost.",
       },
       {
         title: "Personality & VRM avatars",
-        body: "Shape tone and style, keep multiple characters, or load your own VRM file.",
+        body: "Write each character's voice and habits, keep a full roster, or import your own VRM file.",
       },
     ],
   },
   cloud: {
     title: "Kokage Cloud",
-    lede: "Optional pay-as-you-go Leaf. Packs never expire.",
+    lede: "Optional pay-as-you-go Leaf packs that never expire. Spend Leaf only when you use cloud features.",
     switcherLabel: "Kokage Cloud screens",
     motionTab: "Cloud Motion",
     voiceTab: "Cloud voices",
@@ -75,29 +77,29 @@ export const en = {
     items: [
       {
         title: "Cloud chat",
-        body: "Start right away, no model download needed.",
+        body: "Reply immediately without downloading a model to your phone.",
       },
       {
         title: "Cloud voices",
-        body: "Design or clone expressive voices.",
+        body: "Design a voice from a short description or clone a recording you approve.",
       },
       {
         title: "Create a new look",
-        body: "Generate a 3D VRM from words or a photo.",
+        body: "Turn a prompt or a photo into a rigged 3D VRM avatar.",
       },
       {
         title: "Cloud Motion",
-        body: "Live movement matched to the moment.",
+        body: "Stream body and facial movement matched to each turn of conversation.",
       },
     ],
     accountLink: "Manage Kokage Cloud account",
   },
   privacy: {
-    title: "Private by default.",
+    title: "Your chats stay under your control.",
     points: [
-      "Local chats stay on your device.",
-      "Local speech recognition.",
-      "No ads or tracking.",
+      "Local chats stay on your device and never leave your phone or tablet.",
+      "Speech recognition runs on your device; everyday mic audio is never uploaded.",
+      "No ads or tracking SDKs anywhere in the app or on this website.",
     ],
     policyLink: "Read the privacy policy",
   },
@@ -532,7 +534,7 @@ export const en = {
     backHomeLabel: "Back to Kokage",
   },
   status: {
-    title: "Get Kokage",
+    title: "Download Kokage for iPhone, iPad, and Android",
     platforms: [
       {
         name: "iPhone and iPad",
@@ -556,7 +558,7 @@ export const en = {
     xAction: "Follow on X",
   },
   footer: {
-    descriptor: "3D AI character chat",
+    descriptor: "3D AI character app for iOS and Android",
     statusLink: "Platforms",
     cloudLink: "Kokage Cloud",
     privacyLink: "Privacy policy",

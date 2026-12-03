@@ -22,17 +22,19 @@ export const zhHant = {
     languageLabel: "語言",
   },
   hero: {
-    title: "與 3D AI 角色對話。",
-    lede: "語音、即時動作與 3D 虛擬形象——本機免費使用，或用 Kokage Cloud 立即開聊。",
+    title: "在 iPhone、iPad 與 Android 上與 3D AI 角色對話。",
+    lede: "支援語音、文字與照片互動。下載本機模型即可免費離線聊天，或連接 Kokage Cloud 免設定立即開聊。",
     appStoreAction: "在 App Store 下載",
     googlePlayAction: "在 Google Play 下載",
+    stageLocalLabel: "本機模型 · 免費離線",
+    stageCloudLabel: "Kokage Cloud · 立即開聊",
     imageAlt: "Kokage App 圖示：一個薄荷色的對話框，搭配兩片葉子",
     chatDayAlt: "Kokage 白天場景下的 3D 角色對話 iPhone 截圖",
     chatNightAlt: "Kokage 星空場景下的 3D 角色對話 iPhone 截圖",
   },
   features: {
-    title: "自然對話，栩栩如生。",
-    lede: "在 iPhone、iPad 和 Android 上享受流暢的 3D 角色互動。",
+    title: "圍繞你的 3D 角色展開真實互動。",
+    lede: "在 iPhone 和 iPad 以及 Android 上，整合語音輸入、照片分享與 VRM 虛擬形象。",
     switcherLabel: "App 畫面切換",
     photoTab: "照片對話",
     personalityTab: "人物設定",
@@ -43,21 +45,21 @@ export const zhHant = {
     items: [
       {
         title: "語音、文字與照片",
-        body: "支援日語、英語與中文語音對話，還能在聊天中直接分享照片。",
+        body: "支援日語、英語和中文語音輸入，隨時切換文字聊天，也可直接在聊天中傳送照片。",
       },
       {
-        title: "本機免費聊天",
-        body: "下載推薦模型或 Hugging Face 公開模型，離線也能私密免費暢聊。",
+        title: "本機模型免費暢聊",
+        body: "下載推薦模型或 Hugging Face 公開模型，無需連網即可在裝置上免費私密聊天。",
       },
       {
         title: "人物設定與 VRM 形象",
-        body: "自訂語氣與風格，建立多個角色，或載入自己的 VRM 檔案。",
+        body: "自由自訂語氣與個性，管理多個角色，或直接匯入你自己的 VRM 模型檔案。",
       },
     ],
   },
   cloud: {
     title: "Kokage Cloud",
-    lede: "按用量使用言の葉，禮包永不過期。",
+    lede: "按用量使用言の葉，言の葉禮包永不過期，只為你開啟的雲端功能付費。",
     switcherLabel: "Kokage Cloud 畫面切換",
     motionTab: "雲端動作",
     voiceTab: "雲端聲音",
@@ -70,29 +72,29 @@ export const zhHant = {
     items: [
       {
         title: "雲端對話",
-        body: "免下載模型，安裝即可開聊。",
+        body: "免去模型下載等待，安裝 App 後即可直接開始聊天。",
       },
       {
         title: "雲端聲音",
-        body: "設計或複製富有表現力的聲音。",
+        body: "用文字描述設計專屬聲線，或用經確認的錄音複製聲音。",
       },
       {
         title: "製作新形象",
-        body: "用文字或圖片產生 3D VRM 形象。",
+        body: "輸入文字描述或上傳圖片，產生可直接使用的 3D VRM 虛擬形象。",
       },
       {
         title: "雲端動作",
-        body: "隨對話即時產生的自然動作。",
+        body: "根據每一輪對話內容，即時產生貼合語境的肢體與表情動作。",
       },
     ],
     accountLink: "管理 Kokage Cloud 帳戶",
   },
   privacy: {
-    title: "隱私優先設計。",
+    title: "資料預設留在你的裝置上。",
     points: [
-      "本機對話始終留在你的裝置上。",
-      "語音輸入完全在本機轉寫。",
-      "無廣告，無分析，無追蹤。",
+      "本機對話全程儲存在你的裝置上，不會向外傳送。",
+      "日常語音輸入完全在裝置本機轉寫，不會上傳麥克風錄音。",
+      "App 與網站均不包含廣告、統計分析或追蹤程式碼。",
     ],
     policyLink: "閱讀隱私權政策",
   },
@@ -527,7 +529,7 @@ export const zhHant = {
     backHomeLabel: "返回 Kokage",
   },
   status: {
-    title: "取得 Kokage",
+    title: "在 iPhone 和 iPad 與 Android 上取得 Kokage",
     platforms: [
       {
         name: "iPhone 和 iPad",
@@ -551,7 +553,7 @@ export const zhHant = {
     xAction: "追蹤 X",
   },
   footer: {
-    descriptor: "3D AI 角色聊天",
+    descriptor: "適用於 iOS 與 Android 的 3D AI 角色 App",
     statusLink: "平台",
     cloudLink: "Kokage Cloud",
     privacyLink: "隱私權政策",

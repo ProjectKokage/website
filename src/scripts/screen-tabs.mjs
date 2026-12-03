@@ -3,6 +3,15 @@ export function initializeScreenSwitchers() {
     "(prefers-reduced-motion: reduce)",
   );
   const videoControllers = [];
+  const indicatorUpdaters = [];
+
+  if (!reducedMotionQuery.matches) {
+    requestAnimationFrame(() => {
+      document.documentElement.classList.add("m-enter-ready");
+    });
+  } else {
+    document.documentElement.classList.add("m-enter-done");
+  }
 
   const setupPanelVideo = (panel) => {
     const video =
@@ -71,6 +80,30 @@ export function initializeScreenSwitchers() {
     );
     const controllers = new Map();
 
+    const updateIndicator = () => {
+      if (!(tablist instanceof HTMLElement)) return;
+      const active = tabs.find(
+        (tab) => tab.getAttribute("aria-selected") === "true",
+      );
+      if (!(active instanceof HTMLElement)) return;
+      const listRect = tablist.getBoundingClientRect();
+      const tabRect = active.getBoundingClientRect();
+      if (listRect.width === 0 || tabRect.width === 0) return;
+      tablist.style.setProperty(
+        "--tab-x",
+        `${Math.round(tabRect.left - listRect.left)}px`,
+      );
+      tablist.style.setProperty(
+        "--tab-y",
+        `${Math.round(tabRect.top - listRect.top)}px`,
+      );
+      tablist.style.setProperty("--tab-w", `${Math.round(tabRect.width)}px`);
+      tablist.style.setProperty("--tab-h", `${Math.round(tabRect.height)}px`);
+      tablist.dataset.indicatorReady = "true";
+    };
+
+    indicatorUpdaters.push(updateIndicator);
+
     for (const panel of panels) {
       const isActive = panel.getAttribute("data-active") === "true";
       panel.setAttribute("aria-hidden", String(!isActive));
@@ -99,6 +132,7 @@ export function initializeScreenSwitchers() {
           controller.sync(isMatch);
         }
       }
+      updateIndicator();
       if (moveFocus) {
         tab.focus();
       }
@@ -130,6 +164,22 @@ export function initializeScreenSwitchers() {
         activateTab(tabs[nextIndex], { moveFocus: true });
       });
     }
+
+    updateIndicator();
+  }
+
+  window.addEventListener(
+    "resize",
+    () => {
+      for (const update of indicatorUpdaters) update();
+    },
+    { passive: true },
+  );
+
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(() => {
+      for (const update of indicatorUpdaters) update();
+    });
   }
 
   reducedMotionQuery.addEventListener("change", () => {

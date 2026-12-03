@@ -56,23 +56,24 @@ const schema = jsonLdText(
 >
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="generator" content={Astro.generator} />
     <meta name="color-scheme" content="dark light" />
     <meta
       name="theme-color"
       media="(prefers-color-scheme: dark)"
-      content="#0e1513"
+      content="#0b1410"
     />
     <meta
       name="theme-color"
       media="(prefers-color-scheme: light)"
-      content="#f7f6f1"
+      content="#f6f7f3"
     />
     <meta name="robots" content="index, follow" />
 
     <script is:inline>
       (() => {
+        const root = document.documentElement;
         try {
           const stored = window.localStorage.getItem("kokage-theme");
           const theme =
@@ -81,13 +82,17 @@ const schema = jsonLdText(
               : window.matchMedia("(prefers-color-scheme: light)").matches
                 ? "light"
                 : "dark";
-          document.documentElement.dataset.theme = theme;
+          root.dataset.theme = theme;
         } catch {
-          document.documentElement.dataset.theme = window.matchMedia(
+          root.dataset.theme = window.matchMedia(
             "(prefers-color-scheme: light)",
           ).matches
             ? "light"
             : "dark";
+        }
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          root.classList.add("m-enter");
+          window.setTimeout(() => root.classList.add("m-enter-done"), 700);
         }
       })();
     </script>
@@ -209,84 +214,86 @@ const schema = jsonLdText(
             </a>
             <a href={cloudAccountUrl} rel="external">
               {copy.navigation.cloudLabel}
-              <span aria-hidden="true">↗</span>
+              <span class="nav-ext" aria-hidden="true">↗</span>
             </a>
           </nav>
 
-          <button
-            type="button"
-            class="theme-toggle"
-            data-theme-toggle
-            data-label-light={copy.navigation.themeToggleLight}
-            data-label-dark={copy.navigation.themeToggleDark}
-            aria-label={copy.navigation.themeToggleLight}
-            title={copy.navigation.themeToggleLight}
-          >
-            <svg
-              class="theme-toggle__sun"
-              viewBox="0 0 24 24"
-              width="16"
-              height="16"
-              aria-hidden="true"
+          <div class="header-utilities">
+            <button
+              type="button"
+              class="theme-toggle"
+              data-theme-toggle
+              data-label-light={copy.navigation.themeToggleLight}
+              data-label-dark={copy.navigation.themeToggleDark}
+              aria-label={copy.navigation.themeToggleLight}
+              title={copy.navigation.themeToggleLight}
             >
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
-            </svg>
-            <svg
-              class="theme-toggle__moon"
-              viewBox="0 0 24 24"
-              width="16"
-              height="16"
-              aria-hidden="true"
-            >
-              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
-            </svg>
-          </button>
+              <svg
+                class="theme-toggle__sun"
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" />
+              </svg>
+              <svg
+                class="theme-toggle__moon"
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                aria-hidden="true"
+              >
+                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+              </svg>
+            </button>
 
-          <nav class="language-switch" aria-label={copy.navigation.languageLabel}>
-            <details class="language-menu">
-              <summary class="language-menu__toggle">
-                <svg
-                  class="language-menu__globe"
-                  viewBox="0 0 24 24"
-                  width="15"
-                  height="15"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3Z" />
-                </svg>
-                <span class="visually-hidden">{copy.navigation.languageLabel}: </span>
-                <span class="language-menu__current">{localeNames[copy.locale]}</span>
-                <svg
-                  class="language-menu__chevron"
-                  viewBox="0 0 12 12"
-                  width="10"
-                  height="10"
-                  aria-hidden="true"
-                >
-                  <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
-                </svg>
-              </summary>
-              <ul class="language-menu__list" role="list">
-                {
-                  languages.map(({ locale, name, htmlLang, path }) => (
-                    <li>
-                      <a
-                        href={path}
-                        hreflang={htmlLang}
-                        lang={htmlLang}
-                        data-language-option={locale}
-                        aria-current={copy.locale === locale ? "page" : undefined}
-                      >
-                        {name}
-                      </a>
-                    </li>
-                  ))
-                }
-              </ul>
-            </details>
-          </nav>
+            <nav class="language-switch" aria-label={copy.navigation.languageLabel}>
+              <details class="language-menu">
+                <summary class="language-menu__toggle">
+                  <svg
+                    class="language-menu__globe"
+                    viewBox="0 0 24 24"
+                    width="15"
+                    height="15"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3Z" />
+                  </svg>
+                  <span class="visually-hidden">{copy.navigation.languageLabel}: </span>
+                  <span class="language-menu__current">{localeNames[copy.locale]}</span>
+                  <svg
+                    class="language-menu__chevron"
+                    viewBox="0 0 12 12"
+                    width="10"
+                    height="10"
+                    aria-hidden="true"
+                  >
+                    <path d="m2.5 4.5 3.5 3.5 3.5-3.5" />
+                  </svg>
+                </summary>
+                <ul class="language-menu__list" role="list">
+                  {
+                    languages.map(({ locale, name, htmlLang, path }) => (
+                      <li>
+                        <a
+                          href={path}
+                          hreflang={htmlLang}
+                          lang={htmlLang}
+                          data-language-option={locale}
+                          aria-current={copy.locale === locale ? "page" : undefined}
+                        >
+                          {name}
+                        </a>
+                      </li>
+                    ))
+                  }
+                </ul>
+              </details>
+            </nav>
+          </div>
         </div>
       </div>
     </header>
@@ -295,22 +302,25 @@ const schema = jsonLdText(
 
     <footer class="site-footer">
       <div class="footer-shell">
-        <a
-          class="brand brand--footer"
-          href={homePath}
-          aria-label={`${copy.brandLabel} ${copy.navigation.homeLabel}`}
-        >
-          <img
-            class="brand__mark"
-            src="/brand/kokage-app-icon.svg"
-            alt=""
-            width="32"
-            height="32"
-            loading="lazy"
-          />
-          <span class="brand__name">{copy.brandLabel}</span>
-        </a>
-        <p>{copy.footer.descriptor}</p>
+        <div class="footer-identity">
+          <a
+            class="brand brand--footer"
+            href={homePath}
+            aria-label={`${copy.brandLabel} ${copy.navigation.homeLabel}`}
+          >
+            <img
+              class="brand__mark"
+              src="/brand/kokage-app-icon.svg"
+              alt=""
+              width="32"
+              height="32"
+              loading="lazy"
+            />
+            <span class="brand__name">{copy.brandLabel}</span>
+          </a>
+          <p class="footer-descriptor">{copy.footer.descriptor}</p>
+        </div>
+
         <nav class="footer-nav" aria-label={copy.footer.navigationLabel}>
           <a href={isHomePage ? "#status" : `${homePath}#status`}>
             {copy.footer.statusLink}

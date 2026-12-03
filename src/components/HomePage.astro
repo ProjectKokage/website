@@ -21,8 +21,8 @@ const shotBase = `/screenshots/${copy.locale}`;
 
 <SiteLayout copy={copy}>
   <main id="main">
-    <!-- Act 1: Real-App Split Hero -->
-    <section class="hero" aria-labelledby="hero-title">
+    <!-- Act 1: Split Hero with Lit Stage -->
+    <section class="hero" data-enter aria-labelledby="hero-title">
       <div class="hero__grid page-shell">
         <div class="hero__copy">
           <h1 id="hero-title" class="hero__title">
@@ -48,7 +48,7 @@ const shotBase = `/screenshots/${copy.locale}`;
               <span class="button__arrow" aria-hidden="true">↗</span>
             </a>
             <a
-              class="button button--store"
+              class="button button--secondary"
               href={storeListings.googlePlay}
               rel="external"
             >
@@ -95,96 +95,130 @@ const shotBase = `/screenshots/${copy.locale}`;
           </div>
         </div>
 
-        <div class="showcase-col">
-          <div class="device-frame">
-            <div class="device-frame__screen">
-              <img
-                class="device-screen device-screen--dark"
-                src={`${shotBase}/chat-night.webp`}
-                alt={copy.hero.chatNightAlt}
-                width="600"
-                height="1304"
-                loading="eager"
-                fetchpriority="high"
-              />
-              <img
-                class="device-screen device-screen--light"
-                src={`${shotBase}/chat-day.webp`}
-                alt={copy.hero.chatDayAlt}
-                width="600"
-                height="1304"
-                loading="eager"
-                fetchpriority="high"
-              />
+        <div class="showcase-col showcase-col--hero">
+          <div class="showcase-stage showcase-stage--sage">
+            <div class="device-frame">
+              <div class="device-frame__screen">
+                <img
+                  class="device-screen device-screen--dark"
+                  src={`${shotBase}/chat-night.webp`}
+                  alt={copy.hero.chatNightAlt}
+                  width="600"
+                  height="1304"
+                  loading="eager"
+                  fetchpriority="high"
+                />
+                <img
+                  class="device-screen device-screen--light"
+                  src={`${shotBase}/chat-day.webp`}
+                  alt={copy.hero.chatDayAlt}
+                  width="600"
+                  height="1304"
+                  loading="eager"
+                  fetchpriority="high"
+                />
+              </div>
+            </div>
+            <div class="stage-card" aria-hidden="true">
+              <span class="stage-card__row">
+                <span class="stage-card__dot"></span>
+                <span>{copy.hero.stageLocalLabel}</span>
+              </span>
+              <span class="stage-card__sub">{copy.hero.stageCloudLabel}</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Act 2: Conversation & Personality -->
+    <!-- Act 2: Conversation & Personality (Left Copy, Right Stage) -->
     <section
       id="features"
       class="section section--subtle"
       aria-labelledby="features-title"
     >
       <div class="page-shell split-showcase">
+        <div class="split-showcase__copy">
+          <h2 id="features-title" class="section-title">
+            {copy.features.title}
+          </h2>
+          <p class="section-subtitle">{copy.features.lede}</p>
+
+          <ul class="editorial-list" role="list">
+            {
+              copy.features.items.map((item, idx) => (
+                <li>
+                  <span class="editorial-list__num" aria-hidden="true">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <div class="editorial-list__body">
+                    <h3>{item.title}</h3>
+                    <p>{item.body}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
         <div class="showcase-col" data-screen-switcher>
-          <div class="device-frame">
-            <div class="device-frame__screen">
-              <div
-                id="panel-features-photo"
-                class="device-screen device-screen--switchable"
-                role="tabpanel"
-                aria-labelledby="tab-features-photo"
-                data-screen-panel="photo"
-                data-active="true"
-              >
-                <img
-                  class="device-screen__media"
-                  src={`${shotBase}/photo.webp`}
-                  alt={copy.features.photoAlt}
-                  width="600"
-                  height="1304"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div
-                id="panel-features-personality"
-                class="device-screen device-screen--switchable"
-                role="tabpanel"
-                aria-labelledby="tab-features-personality"
-                data-screen-panel="personality"
-                data-active="false"
-              >
-                <img
-                  class="device-screen__media"
-                  src={`${shotBase}/personality.webp`}
-                  alt={copy.features.personalityAlt}
-                  width="600"
-                  height="1304"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div
-                id="panel-features-characters"
-                class="device-screen device-screen--switchable"
-                role="tabpanel"
-                aria-labelledby="tab-features-characters"
-                data-screen-panel="characters"
-                data-active="false"
-              >
-                <img
-                  class="device-screen__media"
-                  src={`${shotBase}/characters.webp`}
-                  alt={copy.features.charactersAlt}
-                  width="600"
-                  height="1304"
-                  loading="lazy"
-                  decoding="async"
-                />
+          <div class="showcase-stage showcase-stage--mist">
+            <div class="device-frame">
+              <div class="device-frame__screen">
+                <div
+                  id="panel-features-photo"
+                  class="device-screen device-screen--switchable"
+                  role="tabpanel"
+                  aria-labelledby="tab-features-photo"
+                  data-screen-panel="photo"
+                  data-active="true"
+                >
+                  <img
+                    class="device-screen__media"
+                    src={`${shotBase}/photo.webp`}
+                    alt={copy.features.photoAlt}
+                    width="600"
+                    height="1304"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div
+                  id="panel-features-personality"
+                  class="device-screen device-screen--switchable"
+                  role="tabpanel"
+                  aria-labelledby="tab-features-personality"
+                  data-screen-panel="personality"
+                  data-active="false"
+                >
+                  <img
+                    class="device-screen__media"
+                    src={`${shotBase}/personality.webp`}
+                    alt={copy.features.personalityAlt}
+                    width="600"
+                    height="1304"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div
+                  id="panel-features-characters"
+                  class="device-screen device-screen--switchable"
+                  role="tabpanel"
+                  aria-labelledby="tab-features-characters"
+                  data-screen-panel="characters"
+                  data-active="false"
+                >
+                  <img
+                    class="device-screen__media"
+                    src={`${shotBase}/characters.webp`}
+                    alt={copy.features.charactersAlt}
+                    width="600"
+                    height="1304"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -232,44 +266,31 @@ const shotBase = `/screenshots/${copy.locale}`;
             </button>
           </div>
         </div>
-
-        <div class="split-showcase__copy">
-          <h2 id="features-title" class="section-title">
-            {copy.features.title}
-          </h2>
-          <p class="section-subtitle">{copy.features.lede}</p>
-
-          <ul class="editorial-list" role="list">
-            {
-              copy.features.items.map((item) => (
-                <li>
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
       </div>
     </section>
 
-    <!-- Act 3: Kokage Cloud -->
+    <!-- Act 3: Kokage Cloud (Contrasting Dark Band, Left Copy, Right Stage) -->
     <section
       id="cloud"
-      class="section section--base"
+      class="section section--contrast"
       aria-labelledby="cloud-title"
     >
-      <div class="page-shell split-showcase split-showcase--reverse">
+      <div class="page-shell split-showcase">
         <div class="split-showcase__copy">
           <h2 id="cloud-title" class="section-title">{copy.cloud.title}</h2>
           <p class="section-subtitle">{copy.cloud.lede}</p>
 
           <ul class="editorial-list" role="list">
             {
-              copy.cloud.items.map((item) => (
-                <li>
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
+              copy.cloud.items.map((item, idx) => (
+                <li class="editorial-list__tile">
+                  <span class="editorial-list__num" aria-hidden="true">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <div class="editorial-list__body">
+                    <h3>{item.title}</h3>
+                    <p>{item.body}</p>
+                  </div>
                 </li>
               ))
             }
@@ -277,103 +298,105 @@ const shotBase = `/screenshots/${copy.locale}`;
 
           <div class="section-links">
             <a class="inline-link" href={cloudAccountUrl} rel="external">
-              {copy.cloud.accountLink}
-              <span aria-hidden="true">↗</span>
+              <span>{copy.cloud.accountLink}</span>
+              <span class="inline-link__arrow" aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
 
         <div class="showcase-col" data-screen-switcher>
-          <div class="device-frame">
-            <div class="device-frame__screen">
-              <div
-                id="panel-cloud-motion"
-                class="device-screen device-screen--switchable device-screen--motion"
-                role="tabpanel"
-                aria-labelledby="tab-cloud-motion"
-                data-screen-panel="motion"
-                data-active="true"
-              >
-                <video
-                  class="device-screen__video"
-                  loop
-                  muted
-                  playsinline
-                  preload="metadata"
-                  poster="/media/cloud-motion-poster.webp"
-                  width="600"
-                  height="1304"
-                  aria-label={copy.cloud.motionAlt}
+          <div class="showcase-stage showcase-stage--sand">
+            <div class="device-frame">
+              <div class="device-frame__screen">
+                <div
+                  id="panel-cloud-motion"
+                  class="device-screen device-screen--switchable device-screen--motion"
+                  role="tabpanel"
+                  aria-labelledby="tab-cloud-motion"
+                  data-screen-panel="motion"
+                  data-active="true"
                 >
-                  <source src="/media/cloud-motion.mp4" type="video/mp4" />
-                  <source src="/media/cloud-motion.webm" type="video/webm" />
-                </video>
-                <button
-                  type="button"
-                  class="motion-toggle"
-                  data-motion-toggle
-                  data-paused="false"
-                  data-label-pause={copy.cloud.motionPauseLabel}
-                  data-label-play={copy.cloud.motionPlayLabel}
-                  aria-label={copy.cloud.motionPauseLabel}
-                  title={copy.cloud.motionPauseLabel}
+                  <video
+                    class="device-screen__video"
+                    loop
+                    muted
+                    playsinline
+                    preload="metadata"
+                    poster="/media/cloud-motion-poster.webp"
+                    width="600"
+                    height="1304"
+                    aria-label={copy.cloud.motionAlt}
+                  >
+                    <source src="/media/cloud-motion.mp4" type="video/mp4" />
+                    <source src="/media/cloud-motion.webm" type="video/webm" />
+                  </video>
+                  <button
+                    type="button"
+                    class="motion-toggle"
+                    data-motion-toggle
+                    data-paused="false"
+                    data-label-pause={copy.cloud.motionPauseLabel}
+                    data-label-play={copy.cloud.motionPlayLabel}
+                    aria-label={copy.cloud.motionPauseLabel}
+                    title={copy.cloud.motionPauseLabel}
+                  >
+                    <svg
+                      class="motion-toggle__pause"
+                      viewBox="0 0 24 24"
+                      width="14"
+                      height="14"
+                      aria-hidden="true"
+                    >
+                      <rect x="6" y="4" width="4" height="16" rx="1" />
+                      <rect x="14" y="4" width="4" height="16" rx="1" />
+                    </svg>
+                    <svg
+                      class="motion-toggle__play"
+                      viewBox="0 0 24 24"
+                      width="14"
+                      height="14"
+                      aria-hidden="true"
+                    >
+                      <path d="M7 5.2v13.6a1 1 0 0 0 1.52.85l10.6-6.8a1 1 0 0 0 0-1.7L8.52 4.35A1 1 0 0 0 7 5.2Z" />
+                    </svg>
+                  </button>
+                </div>
+                <div
+                  id="panel-cloud-voice"
+                  class="device-screen device-screen--switchable"
+                  role="tabpanel"
+                  aria-labelledby="tab-cloud-voice"
+                  data-screen-panel="voice"
+                  data-active="false"
                 >
-                  <svg
-                    class="motion-toggle__pause"
-                    viewBox="0 0 24 24"
-                    width="14"
-                    height="14"
-                    aria-hidden="true"
-                  >
-                    <rect x="6" y="4" width="4" height="16" rx="1" />
-                    <rect x="14" y="4" width="4" height="16" rx="1" />
-                  </svg>
-                  <svg
-                    class="motion-toggle__play"
-                    viewBox="0 0 24 24"
-                    width="14"
-                    height="14"
-                    aria-hidden="true"
-                  >
-                    <path d="M7 5.2v13.6a1 1 0 0 0 1.52.85l10.6-6.8a1 1 0 0 0 0-1.7L8.52 4.35A1 1 0 0 0 7 5.2Z" />
-                  </svg>
-                </button>
-              </div>
-              <div
-                id="panel-cloud-voice"
-                class="device-screen device-screen--switchable"
-                role="tabpanel"
-                aria-labelledby="tab-cloud-voice"
-                data-screen-panel="voice"
-                data-active="false"
-              >
-                <img
-                  class="device-screen__media"
-                  src={`${shotBase}/voice.webp`}
-                  alt={copy.cloud.voiceAlt}
-                  width="600"
-                  height="1304"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div
-                id="panel-cloud-newlook"
-                class="device-screen device-screen--switchable"
-                role="tabpanel"
-                aria-labelledby="tab-cloud-newlook"
-                data-screen-panel="newlook"
-                data-active="false"
-              >
-                <img
-                  class="device-screen__media"
-                  src={`${shotBase}/newlook.webp`}
-                  alt={copy.cloud.newlookAlt}
-                  width="600"
-                  height="1304"
-                  loading="lazy"
-                  decoding="async"
-                />
+                  <img
+                    class="device-screen__media"
+                    src={`${shotBase}/voice.webp`}
+                    alt={copy.cloud.voiceAlt}
+                    width="600"
+                    height="1304"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div
+                  id="panel-cloud-newlook"
+                  class="device-screen device-screen--switchable"
+                  role="tabpanel"
+                  aria-labelledby="tab-cloud-newlook"
+                  data-screen-panel="newlook"
+                  data-active="false"
+                >
+                  <img
+                    class="device-screen__media"
+                    src={`${shotBase}/newlook.webp`}
+                    alt={copy.cloud.newlookAlt}
+                    width="600"
+                    height="1304"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -424,82 +447,98 @@ const shotBase = `/screenshots/${copy.locale}`;
       </div>
     </section>
 
-    <!-- Act 4: Privacy -->
+    <!-- Act 4: Architectural Privacy Pillars -->
     <section
       id="privacy"
       class="section section--subtle"
       aria-labelledby="privacy-title"
     >
       <div class="page-shell">
-        <h2 id="privacy-title" class="section-title">{copy.privacy.title}</h2>
-
-        <ul class="privacy-points" role="list">
-          {copy.privacy.points.map((point) => <li>{point}</li>)}
-        </ul>
-
-        <div class="section-links">
+        <div class="privacy-head">
+          <h2 id="privacy-title" class="section-title">{copy.privacy.title}</h2>
           <a class="privacy-policy-link" href={privacyPolicyPath}>
-            {copy.privacy.policyLink}
-            <span aria-hidden="true">→</span>
+            <span>{copy.privacy.policyLink}</span>
+            <span class="inline-link__arrow" aria-hidden="true">→</span>
           </a>
         </div>
+
+        <ul class="privacy-points" role="list">
+          {
+            copy.privacy.points.map((point, idx) => (
+              <li>
+                <span class="privacy-points__num" aria-hidden="true">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+                <p>{point}</p>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </section>
 
-    <!-- Act 4: Closing Download Finale -->
+    <!-- Act 5: Left-Aligned Closing Download & Community Finale -->
     <section
       id="status"
       class="section section--base closing"
       aria-labelledby="status-title"
     >
       <div class="page-shell closing__inner">
-        <img
-          class="closing__emblem"
-          src="/brand/kokage-app-icon.svg"
-          alt=""
-          width="52"
-          height="52"
-          loading="lazy"
-          aria-hidden="true"
-        />
-        <h2 id="status-title" class="section-title">{copy.status.title}</h2>
-        <div class="closing__actions">
-          {
-            copy.status.platforms.map((platform, idx) => (
-              <div class="closing__platform">
-                <a
-                  class="button button--store"
-                  href={platform.link.href}
-                  rel="external"
-                >
-                  {idx === 0 ? (
-                    <svg
-                      class="button__icon"
-                      viewBox="0 0 24 24"
-                      width="17"
-                      height="17"
-                      aria-hidden="true"
-                    >
-                      <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43Zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45Z" />
-                    </svg>
-                  ) : (
-                    <svg
-                      class="button__icon"
-                      viewBox="0 0 24 24"
-                      width="16"
-                      height="16"
-                      aria-hidden="true"
-                    >
-                      <path d="M3.609 1.814 13.792 12 3.61 22.186a1.72 1.72 0 0 1-.61-1.318V3.132c0-.517.232-.982.609-1.318Zm11.244 11.244 2.79 2.79-11.2 6.388 8.41-9.178Zm3.748-2.138 2.41 1.374c.99.565.99 1.99 0 2.555l-2.41 1.374-3.04-3.04 3.04-2.263Zm-3.748-1.106-8.41-9.178 11.2 6.388-2.79 2.79Z" />
-                    </svg>
-                  )}
-                  <span>{platform.link.label}</span>
-                  <span class="button__arrow" aria-hidden="true">↗</span>
-                </a>
-                <span class="closing__platform-name">{platform.name}</span>
-              </div>
-            ))
-          }
+        <div class="closing__head">
+          <div class="closing__lead">
+            <img
+              class="closing__emblem"
+              src="/brand/kokage-app-icon.svg"
+              alt=""
+              width="52"
+              height="52"
+              loading="lazy"
+              aria-hidden="true"
+            />
+            <h2 id="status-title" class="section-title">{copy.status.title}</h2>
+          </div>
+
+          <div class="closing__actions">
+            {
+              copy.status.platforms.map((platform, idx) => (
+                <div class="closing__platform">
+                  <a
+                    class:list={[
+                      "button",
+                      idx === 0 ? "button--store" : "button--secondary",
+                    ]}
+                    href={platform.link.href}
+                    rel="external"
+                  >
+                    {idx === 0 ? (
+                      <svg
+                        class="button__icon"
+                        viewBox="0 0 24 24"
+                        width="17"
+                        height="17"
+                        aria-hidden="true"
+                      >
+                        <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43Zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45Z" />
+                      </svg>
+                    ) : (
+                      <svg
+                        class="button__icon"
+                        viewBox="0 0 24 24"
+                        width="16"
+                        height="16"
+                        aria-hidden="true"
+                      >
+                        <path d="M3.609 1.814 13.792 12 3.61 22.186a1.72 1.72 0 0 1-.61-1.318V3.132c0-.517.232-.982.609-1.318Zm11.244 11.244 2.79 2.79-11.2 6.388 8.41-9.178Zm3.748-2.138 2.41 1.374c.99.565.99 1.99 0 2.555l-2.41 1.374-3.04-3.04 3.04-2.263Zm-3.748-1.106-8.41-9.178 11.2 6.388-2.79 2.79Z" />
+                      </svg>
+                    )}
+                    <span>{platform.link.label}</span>
+                    <span class="button__arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <span class="closing__platform-name">{platform.name}</span>
+                </div>
+              ))
+            }
+          </div>
         </div>
 
         <div class="closing__community">
