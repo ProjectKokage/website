@@ -26,8 +26,8 @@ export const ja = {
     lede: "iPhoneとiPad、Androidに対応。声・文字・写真で3Dアバターと会話でき、ローカルモデルなら無料、Kokage Cloud なら入れてすぐ話せます。",
     appStoreAction: "App Storeからダウンロード",
     googlePlayAction: "Google Playからダウンロード",
-    stageLocalLabel: "ローカル会話・無料",
-    stageCloudLabel: "Kokage Cloud・すぐ開始",
+    stageLocalLabel: "ローカルモデル · 無料でオフライン",
+    stageCloudLabel: "Kokage Cloud · すぐ開始",
     imageAlt:
       "果実のようなミント色の吹き出しに、2枚の葉を添えたこかげのアプリアイコン",
     chatDayAlt: "昼の背景で3Dキャラクターと会話するこかげのiPhone画面",
@@ -35,7 +35,7 @@ export const ja = {
   },
   features: {
     title: "声も表情もそろう、3Dキャラクターとの会話。",
-    lede: "iPhoneとiPad、Androidで、声のやり取りからVRMアバターの読み込みまで1つの画面にまとまります。",
+    lede: "iPhoneとiPad、Androidで、声や文字・写真のやり取りとVRMアバターが1つのアプリにまとまります。",
     switcherLabel: "アプリ画面の切り替え",
     photoTab: "写真で会話",
     personalityTab: "人物像",
@@ -78,7 +78,7 @@ export const ja = {
       },
       {
         title: "クラウドの声",
-        body: "言葉の説明から声をデザインしたり、録音から自分だけの声を複製したりできます。",
+        body: "言葉の説明から声をデザインしたり、確認した録音から声を複製したりできます。",
       },
       {
         title: "新しい見た目を作る",
@@ -95,8 +95,8 @@ export const ja = {
     title: "手元のデータは、手元に置く設計。",
     points: [
       "ローカルモデルでの会話は外へ送信されません。",
-      "普段の音声認識はお使いの端末で処理され、会話の声が送信されることはありません。",
-      "広告もアクセス解析もありません。",
+      "音声認識はお使いの端末で処理され、普段の会話の声が送信されることはありません。",
+      "アプリとこのウェブサイトにはトラッキングがなく、広告もアクセス解析もありません。",
     ],
     policyLink: "プライバシーポリシーを読む",
   },

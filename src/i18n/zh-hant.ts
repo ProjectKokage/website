@@ -22,8 +22,8 @@ export const zhHant = {
     languageLabel: "語言",
   },
   hero: {
-    title: "在 iPhone、iPad 與 Android 上與 3D AI 角色對話。",
-    lede: "支援語音、文字與照片互動。下載本機模型即可免費離線聊天，或連接 Kokage Cloud 免設定立即開聊。",
+    title: "與 3D AI 角色對話。",
+    lede: "支援 iPhone 和 iPad 與 Android，可語音、文字或傳照片與 3D 虛擬形象互動。下載本機模型即可免費離線聊天，或連接 Kokage Cloud 免設定立即開聊。",
     appStoreAction: "在 App Store 下載",
     googlePlayAction: "在 Google Play 下載",
     stageLocalLabel: "本機模型 · 免費離線",
@@ -34,7 +34,7 @@ export const zhHant = {
   },
   features: {
     title: "圍繞你的 3D 角色展開真實互動。",
-    lede: "在 iPhone 和 iPad 以及 Android 上，整合語音輸入、照片分享與 VRM 虛擬形象。",
+    lede: "在 iPhone 和 iPad 以及 Android 上，整合語音、文字、照片分享與 VRM 虛擬形象。",
     switcherLabel: "App 畫面切換",
     photoTab: "照片對話",
     personalityTab: "人物設定",
@@ -84,17 +84,17 @@ export const zhHant = {
       },
       {
         title: "雲端動作",
-        body: "根據每一輪對話內容，即時產生貼合語境的肢體與表情動作。",
+        body: "根據回覆內容與對話場景，即時驅動自然的站姿與肢體動作。",
       },
     ],
     accountLink: "管理 Kokage Cloud 帳戶",
   },
   privacy: {
-    title: "資料預設留在你的裝置上。",
+    title: "本機資料留在你的裝置上，由你掌控。",
     points: [
       "本機對話全程儲存在你的裝置上，不會向外傳送。",
       "日常語音輸入完全在裝置本機轉寫，不會上傳麥克風錄音。",
-      "App 與網站均不包含廣告、統計分析或追蹤程式碼。",
+      "App 與本網站均不包含廣告、統計分析或追蹤程式碼。",
     ],
     policyLink: "閱讀隱私權政策",
   },
@@ -553,7 +553,7 @@ export const zhHant = {
     xAction: "追蹤 X",
   },
   footer: {
-    descriptor: "適用於 iOS 與 Android 的 3D AI 角色 App",
+    descriptor: "適用於 iPhone 和 iPad 與 Android 的 3D AI 角色 App",
     statusLink: "平台",
     cloudLink: "Kokage Cloud",
     privacyLink: "隱私權政策",

@@ -22,8 +22,8 @@ export const en = {
     languageLabel: "Language",
   },
   hero: {
-    title: "Talk with a 3D AI character on iPhone, iPad, and Android.",
-    lede: "Speak aloud, type, or share photos with a live 3D avatar. Run models for free on your device, or connect to Kokage Cloud with zero setup.",
+    title: "Talk with a 3D AI character.",
+    lede: "Available on iPhone and iPad, and Android. Speak aloud, type, or share photos with a live 3D avatar—run models for free on your device, or connect to Kokage Cloud with zero setup.",
     appStoreAction: "Download on the App Store",
     googlePlayAction: "Download on Google Play",
     stageLocalLabel: "On-device · Free offline",
@@ -35,7 +35,7 @@ export const en = {
   },
   features: {
     title: "3D conversation, built around your character.",
-    lede: "Voice, text, photos, and VRM avatars work together on iPhone, iPad, and Android.",
+    lede: "Voice, text, photos, and VRM avatars work together on iPhone and iPad, and Android.",
     switcherLabel: "App screens",
     photoTab: "Photo chat",
     personalityTab: "Personality",
@@ -77,7 +77,7 @@ export const en = {
     items: [
       {
         title: "Cloud chat",
-        body: "Reply immediately without downloading a model to your phone.",
+        body: "Start chatting right after installing, without waiting to download a model.",
       },
       {
         title: "Cloud voices",
@@ -89,17 +89,17 @@ export const en = {
       },
       {
         title: "Cloud Motion",
-        body: "Stream body and facial movement matched to each turn of conversation.",
+        body: "Stream posture and gestures in real time to match each reply and scene.",
       },
     ],
     accountLink: "Manage Kokage Cloud account",
   },
   privacy: {
-    title: "Your chats stay under your control.",
+    title: "Your data stays under your control.",
     points: [
       "Local chats stay on your device and never leave your phone or tablet.",
       "Speech recognition runs on your device; everyday mic audio is never uploaded.",
-      "No ads or tracking SDKs anywhere in the app or on this website.",
+      "No ads or tracking, and no analytics in the app or on this website.",
     ],
     policyLink: "Read the privacy policy",
   },
@@ -534,7 +534,7 @@ export const en = {
     backHomeLabel: "Back to Kokage",
   },
   status: {
-    title: "Download Kokage for iPhone, iPad, and Android",
+    title: "Download Kokage for iPhone and iPad, and Android",
     platforms: [
       {
         name: "iPhone and iPad",
@@ -558,7 +558,7 @@ export const en = {
     xAction: "Follow on X",
   },
   footer: {
-    descriptor: "3D AI character app for iOS and Android",
+    descriptor: "3D AI character app for iPhone and iPad, and Android",
     statusLink: "Platforms",
     cloudLink: "Kokage Cloud",
     privacyLink: "Privacy policy",

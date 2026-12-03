@@ -86,19 +86,11 @@ export function initializeScreenSwitchers() {
         (tab) => tab.getAttribute("aria-selected") === "true",
       );
       if (!(active instanceof HTMLElement)) return;
-      const listRect = tablist.getBoundingClientRect();
-      const tabRect = active.getBoundingClientRect();
-      if (listRect.width === 0 || tabRect.width === 0) return;
-      tablist.style.setProperty(
-        "--tab-x",
-        `${Math.round(tabRect.left - listRect.left)}px`,
-      );
-      tablist.style.setProperty(
-        "--tab-y",
-        `${Math.round(tabRect.top - listRect.top)}px`,
-      );
-      tablist.style.setProperty("--tab-w", `${Math.round(tabRect.width)}px`);
-      tablist.style.setProperty("--tab-h", `${Math.round(tabRect.height)}px`);
+      if (active.offsetWidth === 0) return;
+      tablist.style.setProperty("--tab-x", `${active.offsetLeft}px`);
+      tablist.style.setProperty("--tab-y", `${active.offsetTop}px`);
+      tablist.style.setProperty("--tab-w", `${active.offsetWidth}px`);
+      tablist.style.setProperty("--tab-h", `${active.offsetHeight}px`);
       tablist.dataset.indicatorReady = "true";
     };
 
