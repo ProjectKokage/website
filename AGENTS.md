@@ -124,6 +124,27 @@ referenced commands and `mise run verify:docs` (whitespace); rebuilding
 the site is unnecessary. Report the checks run and any missing visual or browser
 evidence.
 
+### Agent skills (`apm.yml`)
+
+With [APM](https://github.com/microsoft/apm) installed, `apm install` (or
+`apm install --frozen`) deploys `design-taste-frontend` (`Leonxlnx/taste-skill`)
+from [`apm.yml`](apm.yml) and [`apm.lock.yaml`](apm.lock.yaml) into git-ignored
+`.agents/skills/` and `.claude/skills/`.
+
+When `design-taste-frontend` is active, this file's rules win over the skill's
+greenfield defaults:
+
+- Keep existing Astro components, `src/styles/` tokens, and `SiteLayout.astro`
+  head/SEO tags; do not copy `<skill>/assets` into `public/assets` or add
+  `starter.html` `page-type` / `site-kind` meta tags.
+- Never use `photos.mjs` stand-in photography, `data-assumed` placeholder facts,
+  coined names, or `.example` contacts. Only real product facts, links from
+  `src/i18n/routes.ts`, and approved captures under `public/screenshots/` and
+  `public/media/` belong on the site.
+- Run the skill's layout/consistency scripts on demand against local builds
+  rather than relying on unreviewed `Stop`-hook waivers; keep `.taste-skill/`
+  uncommitted.
+
 ## Delivery
 
 Branch names must not begin with `codex` (case-insensitive), including
