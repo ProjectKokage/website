@@ -654,7 +654,8 @@
 
   .community-pill__icon {
     flex: none;
-    fill: var(--accent);
+    color: var(--accent);
+    fill: currentcolor;
   }
 
   .community-pill__arrow {
@@ -1672,7 +1673,7 @@
 
   .footer-shell {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto minmax(12rem, 1fr) auto;
     gap: 28px;
     align-items: center;
   }
@@ -1746,7 +1747,8 @@
 
   .footer-nav__social-link svg {
     flex: none;
-    fill: var(--accent);
+    color: var(--accent);
+    fill: currentcolor;
   }
 }
 
@@ -1873,7 +1875,7 @@
     }
 
     .community-pill {
-      flex: 1 1 160px;
+      flex: 1 1 12rem;
     }
 
     .closing__community-grid {

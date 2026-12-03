@@ -884,7 +884,7 @@ test("home pages and footers surface Kokage's Discord server and X account", asy
       home.match(/<div class="hero__community">[\s\S]*?<\/div>/)?.[0] ?? "";
     const closingCommunity =
       home.match(
-        /<div class="closing__community">[\s\S]*?<\/div>\s*<\/div>\s*<\/section>/,
+        /<div class="closing__community">[\s\S]*?<div class="closing__community-grid">[\s\S]*?<\/div>\s*<\/div>/,
       )?.[0] ?? "";
 
     assert.match(
@@ -933,12 +933,12 @@ test("home pages and footers surface Kokage's Discord server and X account", asy
       const footer = html.match(/<footer[^>]*>[\s\S]*<\/footer>/)?.[0] ?? "";
       assert.match(
         footer,
-        new RegExp(`href="https://x\\.com/KokageApp" rel="external me" aria-label="${xLabel}"`),
+        new RegExp(`href="https://x\\.com/KokageApp" rel="external me" aria-label="${escapeRegExp(xLabel)}"`),
         `${locale}/${page}`,
       );
       assert.match(
         footer,
-        new RegExp(`href="https://discord\\.gg/srvMM3DyGT" rel="external" aria-label="${discordLabel}"`),
+        new RegExp(`href="https://discord\\.gg/srvMM3DyGT" rel="external" aria-label="${escapeRegExp(discordLabel)}"`),
         `${locale}/${page}`,
       );
       assert.match(footer, />Discord</, `${locale}/${page} visible Discord`);
