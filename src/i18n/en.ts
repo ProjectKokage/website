@@ -161,7 +161,7 @@ export const en = {
         id: "cloud-voices",
         title: "Cloud voices and speech",
         paragraphs: [
-          "On supported versions, you can create private voices in Japanese, English, or Chinese in your Kokage Cloud account and use them to read your character's replies. Kokage Cloud also provides Kokochan's own voice: when you choose Kokage Cloud for chat, Kokochan, the character the app starts with, is given that voice unless she already has one, and you can change it on her page.",
+          "On supported versions, you can create private voices in Japanese, English, or Chinese in your Kokage Cloud account and use them to read your character's replies. Kokage Cloud also provides Kokochan's own voice. When you choose Kokage Cloud for chat, Kokochan, the character built into the app, speaks with that voice from then on if no voice was chosen for her and no Kokage Cloud voice is chosen for the whole app, as long as she replies in that voice's language. If you agreed to Kokage Cloud chat before its explanation mentioned this, the app asks you once first. You can change her voice on her page.",
         ],
         items: [
           {

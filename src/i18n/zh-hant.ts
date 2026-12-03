@@ -156,7 +156,7 @@ export const zhHant = {
         id: "cloud-voices",
         title: "雲端聲音與語音",
         paragraphs: [
-          "在支援的版本中，你可以在 Kokage Cloud 帳戶中建立日語、英語或中文的私人聲音，並用它們朗讀角色的回覆。Kokage Cloud 也提供可可醬自己的聲音：當你選擇用 Kokage Cloud 對話時，如果 App 一開始就有的角色可可醬還沒有聲音，就會使用這個聲音，你可以在她的頁面變更。",
+          "在支援的版本中，你可以在 Kokage Cloud 帳戶中建立日語、英語或中文的私人聲音，並用它們朗讀角色的回覆。Kokage Cloud 也提供可可醬自己的聲音。當你選擇用 Kokage Cloud 對話時，如果還沒有為 App 內建的角色可可醬選擇聲音，整個 App 也沒有選擇 Kokage Cloud 的聲音，而且她用這個聲音的語言回覆，她就會改用這個聲音。如果你在雲端對話的說明提到這一點之前就已同意，App 會先詢問你一次。你可以在她的頁面變更聲音。",
         ],
         items: [
           {
