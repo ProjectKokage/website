@@ -545,6 +545,11 @@ export const zhHant = {
       },
     ],
   },
+  community: {
+    title: "社群",
+    discordAction: "加入 Discord",
+    xAction: "追蹤 X",
+  },
   footer: {
     descriptor: "3D AI 角色聊天",
     statusLink: "平台",

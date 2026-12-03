@@ -55,7 +55,7 @@ export const kokageCloudUrls = {
   "zh-hant": "https://kokage.cloud/zh-hant/",
 } satisfies Record<SiteLocale, string>;
 
-// Kokage's own accounts, linked from every page's footer.
+// Kokage's own accounts, linked on the home page and in every page's footer.
 export const communityLinks = {
   x: { handle: "@KokageApp", href: "https://x.com/KokageApp" },
   discord: { href: "https://discord.gg/srvMM3DyGT" },
