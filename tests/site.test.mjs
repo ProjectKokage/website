@@ -317,7 +317,7 @@ test("privacy policy pages are localized, indexable, and linked across languages
       heading:
         "What Kokage keeps on your device and what its cloud features send",
       siteName: "Kokage",
-      date: "December 7, 2026",
+      date: "December 8, 2026",
       homePath: "/",
     },
     {
@@ -330,7 +330,7 @@ test("privacy policy pages are localized, indexable, and linked across languages
         "こかげにおけるローカルモデルでの会話とクラウド会話、Kokage Cloud のモーション、声、読み上げ、アバター、会話の保存、記憶、報告、アカウント、ダウンロード、ウェブサイトのデータの扱いを説明します。",
       heading: "こかげが端末に保存するデータと、クラウド機能が送信するデータ",
       siteName: "こかげ",
-      date: "2026年12月7日",
+      date: "2026年12月8日",
       homePath: "/ja/",
     },
   ];
@@ -363,7 +363,7 @@ test("privacy policy pages are localized, indexable, and linked across languages
     assert.match(
       html,
       new RegExp(
-        `<time datetime="2026-12-07">${escapeRegExp(policy.date)}</time>`,
+        `<time datetime="2026-12-08">${escapeRegExp(policy.date)}</time>`,
       ),
     );
     assert.match(html, /"@type":"WebPage"/);
@@ -410,6 +410,7 @@ test("privacy policy pages are localized, indexable, and linked across languages
     );
     assert.match(html, /https:\/\/formspark\.io\/legal\/privacy-policy\//);
     assert.match(html, /href="https:\/\/openrouter\.ai\/privacy"/);
+    assert.match(html, /href="https:\/\/fish\.audio\/privacy\/"/);
     assert.match(html, /href="https:\/\/www\.revenuecat\.com\/privacy"/);
     assert.match(html, /kokage-language/);
     assert.match(html, /kokage-theme/);
@@ -442,9 +443,15 @@ test("privacy policy pages are localized, indexable, and linked across languages
   assert.match(english, /Signing in with Apple \(on iPhone and iPad\) or Google/);
   assert.match(english, /Google Play on Android, together with RevenueCat/);
   assert.match(english, /Removing a character from your library/);
-  assert.match(english, /as of December 7, 2026/);
+  assert.match(english, /as of December 8, 2026/);
   assert.match(english, /Your first voice design is free once per Apple or Google account when you are signed in/);
   assert.match(english, /used your free first voice design, Kokage Cloud also keeps a one-way code/);
+  assert.match(english, /Fish Audio \(Hanabi AI Inc\.\)—Soyokaze and Kodama/);
+  assert.match(english, /Don&#39;t use models that may train on my chats or voice/);
+  assert.match(english, /United States, Tokyo, and Hong Kong/);
+  assert.match(english, /0\.005 Leaf minimum, committed once accepted even if canceled/);
+  assert.match(english, /sends no periodic keep-ready requests/);
+  assert.doesNotMatch(english, /Irodori|VoxCPM2|s3-pro|drama-3|voice-design-1|transcribe-2-pro/);
   assert.match(english, /have no fixed deletion date/);
   assert.match(english, /there is no fixed retention period/);
   assert.match(japanese, /対応バージョンでのクラウド会話を選べます/);
@@ -462,9 +469,15 @@ test("privacy policy pages are localized, indexable, and linked across languages
   assert.doesNotMatch(japanese, /引き継ぎコード/);
   assert.match(japanese, /Apple（iPhoneとiPad）またはGoogleでサインインすると/);
   assert.match(japanese, /「ライブラリから取り除く」と一覧からは外れますが/);
-  assert.match(japanese, /2026年12月7日時点/);
+  assert.match(japanese, /2026年12月8日時点/);
   assert.match(japanese, /最初の声のデザインはAppleまたはGoogleのアカウントごとに1回限り無料です/);
   assert.match(japanese, /初回無料の声のデザインを使った場合は、AppleまたはGoogleでのIDから一方向に変換した値/);
+  assert.match(japanese, /Fish Audio（Hanabi AI Inc\.）の声（そよかぜ・こだま）/);
+  assert.match(japanese, /会話や声を学習に使う可能性があるモデルは使わない/);
+  assert.match(japanese, /米国・東京・香港/);
+  assert.match(japanese, /最小 0\.005/);
+  assert.match(japanese, /定期的な待機リクエストは送りません/);
+  assert.doesNotMatch(japanese, /Irodori|VoxCPM2|s3-pro|drama-3|voice-design-1|transcribe-2-pro/);
   assert.match(japanese, /一定の削除期日は設けていません/);
   assert.match(japanese, /保管期間は定めておらず/);
 
@@ -734,10 +747,14 @@ test("Chinese pages are complete, script-consistent, and free of retired terms",
       new RegExp(`href="${escapeRegExp(expectedCloudUrl)}" rel="external"`),
     );
     const privacy = await read(`dist${localizedPath(prefix, "privacy")}index.html`);
-    assert.match(privacy, /<time datetime="2026-12-07">2026年12月7日<\/time>/);
-    assert.match(privacy, /截至 2026年12月7日/);
+    assert.match(privacy, /<time datetime="2026-12-08">2026年12月8日<\/time>/);
+    assert.match(privacy, /截至 2026年12月8日/);
     assert.match(privacy, /首次声音设计免费|首次聲音設計免費/);
     assert.match(privacy, /首次免费声音设计|首次免費聲音設計/);
+    assert.match(privacy, /href="https:\/\/fish\.audio\/privacy\/"/);
+    assert.match(privacy, /微风和木灵|微風和木靈/);
+    assert.match(privacy, /最低 0\.005/);
+    assert.match(privacy, /不会发送定期保活请求|不會傳送定期保活請求/);
     assert.match(privacy, /kokage-language/);
     assert.match(privacy, /kokage-theme/);
     assert.match(privacy, /user_support@orcalogy\.com/);
