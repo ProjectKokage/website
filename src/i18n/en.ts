@@ -111,8 +111,8 @@ export const en = {
     title: "What Kokage keeps on your device and what its cloud features send",
     lede: "This page explains what the Kokage app saves on your device, what it sends to Kokage Cloud and external services, when that happens, and how you can manage or delete your data.",
     updatedLabel: "Last updated",
-    updatedDate: "2026-12-07",
-    updatedDateDisplay: "December 7, 2026",
+    updatedDate: "2026-12-08",
+    updatedDateDisplay: "December 8, 2026",
     highlightsLabel: "Policy summary",
     highlights: [
       "When replies are made on your device, your conversation stays on your device",
@@ -126,7 +126,7 @@ export const en = {
         id: "scope",
         title: "Scope",
         paragraphs: [
-          "This policy describes how data is handled by the Kokage app, Kokage Cloud, and this website as of December 7, 2026.",
+          "This policy describes how data is handled by the Kokage app, Kokage Cloud, and this website as of December 8, 2026.",
           "The sections about Kokage Cloud apply to versions of the app that include Kokage Cloud: the App Store version for iPhone and iPad and the Google Play version for Android.",
           "External websites and download hosts that you connect to from the app handle requests under their own privacy policies.",
         ],
@@ -161,24 +161,25 @@ export const en = {
         id: "cloud-voices",
         title: "Cloud voices and speech",
         paragraphs: [
-          "On supported versions, you can create private voices in Japanese, English, or Chinese in your Kokage Cloud account and use them to read your character's replies. Kokage Cloud also provides Kokochan's own voice. When you choose Kokage Cloud for chat, Kokochan, the character built into the app, speaks with that voice from then on if no voice was chosen for her and no Kokage Cloud voice is chosen for the whole app, as long as she replies in that voice's language. If you agreed to Kokage Cloud chat before its explanation mentioned this, the app asks you once first. You can change her voice on her page.",
+          "On supported versions, you can create private voices in Japanese, English, or Chinese in your Kokage Cloud account and use them to read your character's replies. When creating a voice, you can choose Kokage's own voice option (run in Singapore) or optional hosted voice options provided by an outside company, Fish Audio (Hanabi AI Inc.)—Soyokaze and Kodama. Because Fish Audio's self-serve terms permit retaining and training on submitted content, hosted options are disabled and blocked by default while 'Don't use models that may train on my chats or voice' is on.",
+          "Kokage Cloud also provides Kokochan's own voice. When you choose Kokage Cloud for chat, Kokochan, the character built into the app, speaks with that voice from then on if no voice was chosen for her and no Kokage Cloud voice is chosen for the whole app, as long as she replies in that voice's language. If you agreed to Kokage Cloud chat before its explanation mentioned this, the app asks you once first. You can change her voice on her page.",
         ],
         items: [
           {
             title: "Voice design",
-            body: "Voice design sends your text description and chosen language to Kokage Cloud in Singapore and creates three previewable candidates. Your first voice design is free once per Apple or Google account when you are signed in; the price shown on screen indicates when it is free. A designed voice may happen to sound like a real person, but describing someone's voice does not count as their consent, and impersonation is prohibited. You can report voice misuse from the voice creation screen; a report sends only a fixed subject line, your chosen reason, and an optional short note, with no voice, audio, or account ID.",
+            body: "For Kokage's own voice option, voice design sends your text description and chosen language to Kokage Cloud in Singapore and creates three previewable candidates. For a Fish Audio option (Soyokaze or Kodama), Kokage Cloud forwards your description and sample readings to Fish Audio (Hanabi AI Inc.) in the United States, Tokyo, or Hong Kong to generate the three candidates; Fish Audio retains submitted content and may train on it under its own terms. Your first voice design is free once per Apple or Google account when you are signed in; the price shown on screen indicates when it is free. A designed voice may happen to sound like a real person, but describing someone's voice does not count as their consent, and impersonation is prohibited. You can report voice misuse from the voice creation screen; a report sends only a fixed subject line, your chosen reason, and an optional short note, with no voice, audio, or account ID.",
           },
           {
             title: "Voice cloning",
-            body: "Voice cloning uploads only the audio files you select or a recording you make on the cloning screen. Files such as M4A or MP3 are converted to WAV on your device first, and everyday conversation audio is never used. A recording made on the cloning screen stays in memory until you confirm the upload and is discarded if you close the screen. Before uploading, you confirm whether the voice is yours or someone who gave permission and choose how the original file should be kept. Kokage Cloud records these choices and processes the audio in Singapore.",
+            body: "Voice cloning uploads only the audio files you select or a recording you make on the cloning screen. Files such as M4A or MP3 are converted to WAV on your device first, and everyday conversation audio is never used. A recording made on the cloning screen stays in memory until you confirm the upload and is discarded if you close the screen. Before uploading, you confirm whether the voice is yours or someone who gave permission and choose how the original file should be kept. Kokage Cloud records these choices and validates the audio in Singapore. For Kokage's own voice option, processing stays in Singapore; for a Fish Audio option (Soyokaze or Kodama), the consent notice names Fish Audio and Kokage Cloud sends the combined audio to Fish Audio (Hanabi AI Inc.) in the United States, Tokyo, or Hong Kong to transcribe it and create a preview, where Fish Audio retains submitted content and may train on it under its own terms.",
           },
           {
             title: "Saving and deleting voices",
-            body: "Voice candidates you do not save and unsubmitted uploads are automatically deleted after 24 hours. When you save a voice, its reference audio, voice data, and preview sample stay in your private account until you delete it (voice data is not anonymous because speech can be generated from it). Saved designed voices also keep their text description. For cloned voices, the original uploaded audio is kept for seven days for recovery, or for as long as the voice stays saved if you chose to keep it for migration. Deleting a saved voice disables it immediately and schedules its audio and data for deletion. Already-issued download links may remain valid for up to 60 seconds, and audio already downloaded to a device cannot be recalled. Purchase and consent records remain with your account.",
+            body: "Voice candidates you do not save and unsubmitted uploads are automatically deleted after 24 hours. When you save a voice, its files stay in your private Kokage Cloud account in Singapore until you delete it: Kokage's own voices keep reference audio, derived voice data (which is not anonymous because speech can be generated from it), and a preview sample, while Fish Audio voices keep reference audio, its reference text (the sample reading for designed voices, or the transcript for cloned voices), and a preview sample. Saved designed voices also keep their text description. For cloned voices, the original uploaded audio is kept for seven days for recovery, or for as long as the voice stays saved if you chose to keep it for migration. Deleting a saved voice disables it immediately and schedules its audio and data on Kokage Cloud for deletion (content already sent to Fish Audio follows Fish Audio's own retention rules). Already-issued download links may remain valid for up to 60 seconds, and audio already downloaded to a device cannot be recalled. Purchase and consent records remain with your account.",
           },
           {
             title: "Reading replies with a cloud voice",
-            body: "When you select a cloud voice, or Kokochan speaks with the voice Kokage Cloud provides—even if replies are made on your device—the spoken text (including reading marks), selected voice, speaking speed, and delivery style are sent to Kokage Cloud in Singapore. Conversation history, character settings, and avatars are not sent. The text and generated audio are handled in memory and are not stored as recordings or written to ordinary logs. Cloud speech uses Leaf based on audio length. While a chat is open with a cloud voice selected, the app periodically sends a lightweight keep-ready request naming only the voice, stopping two minutes after your last activity or when you close the chat. You can also turn on a setting to read replies with your on-device voice while a cloud voice is warming up. Character cards set to on-device only never use cloud speech.",
+            body: "When you select a cloud voice, or Kokochan speaks with the voice Kokage Cloud provides—even if replies are made on your device—the spoken text (including reading marks), selected voice, speaking speed, and delivery style are sent to Kokage Cloud. Conversation history, character settings, and avatars are not sent. For Kokage's own voices and Kokochan's built-in voice, Kokage Cloud processes text and generated audio in memory in Singapore without storing recordings or writing them to ordinary logs, and cloud speech spends Leaf based on audio length; while a chat is open, the app periodically sends a lightweight keep-ready request naming only the voice (stopping two minutes after your last activity or when you close the chat), and you can turn on a setting to read replies with your on-device voice while a cloud voice is warming up. For a Fish Audio voice (Soyokaze or Kodama), Kokage Cloud sends each segment's spoken text, your saved reference audio and reference text, and delivery style to Fish Audio (Hanabi AI Inc.) in the United States, Tokyo, or Hong Kong with no account or device identifier; Fish Audio retains submitted content and may train on it under its own terms. Hosted speech spends Leaf based on the provider's cost per segment (0.005 Leaf minimum, committed once accepted even if canceled mid-sentence; free on refusal, error, or a time or length stop), needs no warm-up, and sends no periodic keep-ready requests. Turning 'Don't use models that may train on my chats or voice' on blocks hosted voices and cancels active hosted speech immediately. Character cards set to on-device only never use cloud speech.",
           },
         ],
       },
@@ -313,6 +314,14 @@ export const en = {
             },
           },
           {
+            title: "Outside voice provider (Fish Audio)",
+            body: "If you choose a Fish Audio voice option (Soyokaze or Kodama), Kokage Cloud sends your voice description or clone recording and transcript at creation, and each spoken segment's text, delivery style, and your saved reference audio and reference text during speech, to Fish Audio (Hanabi AI Inc.), which serves requests from the United States, Tokyo, and Hong Kong. Kokage Cloud sends no account or device identifier to Fish Audio. Fish Audio's self-serve terms permit retaining and training on submitted content, and Fish Audio handles requests under its own terms and privacy policy.",
+            link: {
+              href: "https://fish.audio/privacy/",
+              label: "Fish Audio privacy policy",
+            },
+          },
+          {
             title: "Purchases and offer codes (Apple, Google Play, and RevenueCat)",
             body: "In-app purchases are processed through the App Store on iPhone and iPad or Google Play on Android, together with RevenueCat, under their respective policies. RevenueCat receives purchase records and a random account identifier, never your conversations or media. On iPhone and iPad, tapping 'Redeem a code' in the Leaf wallet opens the App Store offer-code redemption sheet.",
             link: {
@@ -332,7 +341,7 @@ export const en = {
           "If you signed in with Apple or Google, Kokage Cloud also keeps a one-way code made from your ID at Apple or Google, recording that this Apple or Google account has had the Welcome Leaf given at first sign-in. It contains neither the ID itself nor your email address. Because it is kept after deletion, signing in again with the same Apple or Google account starts a new account without Welcome Leaf.",
           "If you signed in with Apple or Google, Kokage Cloud also keeps a record of each day your account received daily free Leaf and the time of that day's first request. So that daily free Leaf is given only once a day, it also keeps a one-way code made from your Apple or Google ID until that day ends.",
           "If you signed in with Apple or Google and used your free first voice design, Kokage Cloud also keeps a one-way code made from your Apple or Google ID and when it was used (plus the active request ID while the design is running, with no account ID, sign-in ID, or email address), with no fixed deletion date. It stays after unlinking, combining accounts, or deleting your account so the same Apple or Google account cannot claim a second free design; if a free design fails or is canceled, the record is removed so you can try again.",
-          "Data held by AI model providers, the App Store, Google Play, RevenueCat, and submitted reports follows each service's own retention rules.",
+          "Data held by AI model providers, outside voice providers (such as Fish Audio), the App Store, Google Play, RevenueCat, and submitted reports follows each service's own retention rules.",
         ],
       },
       {
