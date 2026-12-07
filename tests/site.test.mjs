@@ -317,7 +317,7 @@ test("privacy policy pages are localized, indexable, and linked across languages
       heading:
         "What Kokage keeps on your device and what its cloud features send",
       siteName: "Kokage",
-      date: "December 3, 2026",
+      date: "December 7, 2026",
       homePath: "/",
     },
     {
@@ -330,7 +330,7 @@ test("privacy policy pages are localized, indexable, and linked across languages
         "こかげにおけるローカルモデルでの会話とクラウド会話、Kokage Cloud のモーション、声、読み上げ、アバター、会話の保存、記憶、報告、アカウント、ダウンロード、ウェブサイトのデータの扱いを説明します。",
       heading: "こかげが端末に保存するデータと、クラウド機能が送信するデータ",
       siteName: "こかげ",
-      date: "2026年12月3日",
+      date: "2026年12月7日",
       homePath: "/ja/",
     },
   ];
@@ -363,7 +363,7 @@ test("privacy policy pages are localized, indexable, and linked across languages
     assert.match(
       html,
       new RegExp(
-        `<time datetime="2026-12-03">${escapeRegExp(policy.date)}</time>`,
+        `<time datetime="2026-12-07">${escapeRegExp(policy.date)}</time>`,
       ),
     );
     assert.match(html, /"@type":"WebPage"/);
@@ -728,7 +728,7 @@ test("Chinese pages are complete, script-consistent, and free of retired terms",
       new RegExp(`href="${escapeRegExp(expectedCloudUrl)}" rel="external"`),
     );
     const privacy = await read(`dist${localizedPath(prefix, "privacy")}index.html`);
-    assert.match(privacy, /<time datetime="2026-12-03">2026年12月3日<\/time>/);
+    assert.match(privacy, /<time datetime="2026-12-07">2026年12月7日<\/time>/);
     assert.match(privacy, /kokage-language/);
     assert.match(privacy, /kokage-theme/);
     assert.match(privacy, /user_support@orcalogy\.com/);

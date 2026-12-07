@@ -111,8 +111,8 @@ export const en = {
     title: "What Kokage keeps on your device and what its cloud features send",
     lede: "This page explains what the Kokage app saves on your device, what it sends to Kokage Cloud and external services, when that happens, and how you can manage or delete your data.",
     updatedLabel: "Last updated",
-    updatedDate: "2026-12-03",
-    updatedDateDisplay: "December 3, 2026",
+    updatedDate: "2026-12-07",
+    updatedDateDisplay: "December 7, 2026",
     highlightsLabel: "Policy summary",
     highlights: [
       "When replies are made on your device, your conversation stays on your device",
@@ -166,7 +166,7 @@ export const en = {
         items: [
           {
             title: "Voice design",
-            body: "Voice design sends your text description and chosen language to Kokage Cloud in Singapore and creates three previewable candidates. The price shown on screen indicates when your account's first design is free. A designed voice may happen to sound like a real person, but describing someone's voice does not count as their consent, and impersonation is prohibited. You can report voice misuse from the voice creation screen; a report sends only a fixed subject line, your chosen reason, and an optional short note, with no voice, audio, or account ID.",
+            body: "Voice design sends your text description and chosen language to Kokage Cloud in Singapore and creates three previewable candidates. Your first voice design is free once per Apple or Google account when you are signed in; the price shown on screen indicates when it is free. A designed voice may happen to sound like a real person, but describing someone's voice does not count as their consent, and impersonation is prohibited. You can report voice misuse from the voice creation screen; a report sends only a fixed subject line, your chosen reason, and an optional short note, with no voice, audio, or account ID.",
           },
           {
             title: "Voice cloning",
@@ -331,6 +331,7 @@ export const en = {
           "After account deletion, Kokage Cloud retains only administrative records that contain no conversation, voice, or image content: the closed account ID, Leaf balance and usage history, store purchase records, voice consent records, safety-check records for refused or failed avatar requests, and audit logs. These are kept for accounting, fraud prevention, and legal obligations and have no fixed deletion date.",
           "If you signed in with Apple or Google, Kokage Cloud also keeps a one-way code made from your ID at Apple or Google, recording that this Apple or Google account has had the Welcome Leaf given at first sign-in. It contains neither the ID itself nor your email address. Because it is kept after deletion, signing in again with the same Apple or Google account starts a new account without Welcome Leaf.",
           "If you signed in with Apple or Google, Kokage Cloud also keeps a record of each day your account received daily free Leaf and the time of that day's first request. So that daily free Leaf is given only once a day, it also keeps a one-way code made from your Apple or Google ID until that day ends.",
+          "If you signed in with Apple or Google and used your free first voice design, Kokage Cloud also keeps a one-way code made from your Apple or Google ID and when it was used (plus the active request ID while the design is running, with no account ID, sign-in ID, or email address), with no fixed deletion date. It stays after unlinking, combining accounts, or deleting your account so the same Apple or Google account cannot claim a second free design; if a free design fails or is cancelled, the record is removed so you can try again.",
           "Data held by AI model providers, the App Store, Google Play, RevenueCat, and submitted reports follows each service's own retention rules.",
         ],
       },
