@@ -126,7 +126,7 @@ export const en = {
         id: "scope",
         title: "Scope",
         paragraphs: [
-          "This policy describes how data is handled by the Kokage app, Kokage Cloud, and this website as of December 3, 2026.",
+          "This policy describes how data is handled by the Kokage app, Kokage Cloud, and this website as of December 7, 2026.",
           "The sections about Kokage Cloud apply to versions of the app that include Kokage Cloud: the App Store version for iPhone and iPad and the Google Play version for Android.",
           "External websites and download hosts that you connect to from the app handle requests under their own privacy policies.",
         ],
@@ -331,7 +331,7 @@ export const en = {
           "After account deletion, Kokage Cloud retains only administrative records that contain no conversation, voice, or image content: the closed account ID, Leaf balance and usage history, store purchase records, voice consent records, safety-check records for refused or failed avatar requests, and audit logs. These are kept for accounting, fraud prevention, and legal obligations and have no fixed deletion date.",
           "If you signed in with Apple or Google, Kokage Cloud also keeps a one-way code made from your ID at Apple or Google, recording that this Apple or Google account has had the Welcome Leaf given at first sign-in. It contains neither the ID itself nor your email address. Because it is kept after deletion, signing in again with the same Apple or Google account starts a new account without Welcome Leaf.",
           "If you signed in with Apple or Google, Kokage Cloud also keeps a record of each day your account received daily free Leaf and the time of that day's first request. So that daily free Leaf is given only once a day, it also keeps a one-way code made from your Apple or Google ID until that day ends.",
-          "If you signed in with Apple or Google and used your free first voice design, Kokage Cloud also keeps a one-way code made from your Apple or Google ID and when it was used (plus the active request ID while the design is running, with no account ID, sign-in ID, or email address), with no fixed deletion date. It stays after unlinking, combining accounts, or deleting your account so the same Apple or Google account cannot claim a second free design; if a free design fails or is cancelled, the record is removed so you can try again.",
+          "If you signed in with Apple or Google and used your free first voice design, Kokage Cloud also keeps a one-way code made from your Apple or Google ID and when it was used (plus the active request ID while the design is running, with no account ID, sign-in ID, or email address), with no fixed deletion date. It stays after unlinking, combining accounts, or deleting your account so the same Apple or Google account cannot claim a second free design; if a free design fails or is canceled, the record is removed so you can try again.",
           "Data held by AI model providers, the App Store, Google Play, RevenueCat, and submitted reports follows each service's own retention rules.",
         ],
       },

@@ -442,6 +442,9 @@ test("privacy policy pages are localized, indexable, and linked across languages
   assert.match(english, /Signing in with Apple \(on iPhone and iPad\) or Google/);
   assert.match(english, /Google Play on Android, together with RevenueCat/);
   assert.match(english, /Removing a character from your library/);
+  assert.match(english, /as of December 7, 2026/);
+  assert.match(english, /Your first voice design is free once per Apple or Google account when you are signed in/);
+  assert.match(english, /used your free first voice design, Kokage Cloud also keeps a one-way code/);
   assert.match(english, /have no fixed deletion date/);
   assert.match(english, /there is no fixed retention period/);
   assert.match(japanese, /対応バージョンでのクラウド会話を選べます/);
@@ -459,6 +462,9 @@ test("privacy policy pages are localized, indexable, and linked across languages
   assert.doesNotMatch(japanese, /引き継ぎコード/);
   assert.match(japanese, /Apple（iPhoneとiPad）またはGoogleでサインインすると/);
   assert.match(japanese, /「ライブラリから取り除く」と一覧からは外れますが/);
+  assert.match(japanese, /2026年12月7日時点/);
+  assert.match(japanese, /最初の声のデザインはAppleまたはGoogleのアカウントごとに1回限り無料です/);
+  assert.match(japanese, /初回無料の声のデザインを使った場合は、AppleまたはGoogleでのIDから一方向に変換した値/);
   assert.match(japanese, /一定の削除期日は設けていません/);
   assert.match(japanese, /保管期間は定めておらず/);
 
@@ -729,6 +735,9 @@ test("Chinese pages are complete, script-consistent, and free of retired terms",
     );
     const privacy = await read(`dist${localizedPath(prefix, "privacy")}index.html`);
     assert.match(privacy, /<time datetime="2026-12-07">2026年12月7日<\/time>/);
+    assert.match(privacy, /截至 2026年12月7日/);
+    assert.match(privacy, /首次声音设计免费|首次聲音設計免費/);
+    assert.match(privacy, /首次免费声音设计|首次免費聲音設計/);
     assert.match(privacy, /kokage-language/);
     assert.match(privacy, /kokage-theme/);
     assert.match(privacy, /user_support@orcalogy\.com/);
