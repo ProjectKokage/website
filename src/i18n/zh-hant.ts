@@ -106,8 +106,8 @@ export const zhHant = {
     title: "Kokage 在你的裝置上儲存什麼，以及雲端功能傳送什麼",
     lede: "本頁說明 Kokage App 會在你的裝置上儲存哪些內容、會向 Kokage Cloud 和外部服務傳送哪些內容、何時傳送，以及你如何管理或刪除自己的資料。",
     updatedLabel: "最後更新",
-    updatedDate: "2026-12-03",
-    updatedDateDisplay: "2026年12月3日",
+    updatedDate: "2026-12-07",
+    updatedDateDisplay: "2026年12月7日",
     highlightsLabel: "政策摘要",
     highlights: [
       "使用本機模型產生回覆時，你的對話會留在裝置上",
@@ -121,7 +121,7 @@ export const zhHant = {
         id: "scope",
         title: "適用範圍",
         paragraphs: [
-          "本政策說明截至 2026年12月3日，Kokage App、Kokage Cloud 及本網站如何處理資料。",
+          "本政策說明截至 2026年12月7日，Kokage App、Kokage Cloud 及本網站如何處理資料。",
           "與 Kokage Cloud 相關的段落適用於包含 Kokage Cloud 的 App 版本：iPhone 和 iPad 的 App Store 版本，以及 Android 的 Google Play 版本。",
           "你從 App 連線的外部網站和下載伺服器，會依據其各自的隱私權政策處理請求。",
         ],
@@ -161,7 +161,7 @@ export const zhHant = {
         items: [
           {
             title: "聲音設計",
-            body: "聲音設計會將你的文字描述和所選語言傳送到位於新加坡的 Kokage Cloud，並產生三個可試聽的候選聲音。畫面上顯示的價格會標明你帳戶的首次設計何時免費。設計出的聲音可能偶然與某位真實人物相似，但描述某人的聲音並不等於取得其同意，且禁止冒充他人。你可以在聲音建立畫面檢舉聲音濫用；檢舉只會傳送固定標題、你選擇的原因以及選填的簡短備註，不包含任何聲音、音訊或帳戶 ID。",
+            body: "聲音設計會將你的文字描述和所選語言傳送到位於新加坡的 Kokage Cloud，並產生三個可試聽的候選聲音。使用 Apple 或 Google 登入時，首次聲音設計免費，每個 Apple 或 Google 帳號限一次；畫面上顯示的價格會標明何時免費。設計出的聲音可能偶然與某位真實人物相似，但描述某人的聲音並不等於取得其同意，且禁止冒充他人。你可以在聲音建立畫面檢舉聲音濫用；檢舉只會傳送固定標題、你選擇的原因以及選填的簡短備註，不包含任何聲音、音訊或帳戶 ID。",
           },
           {
             title: "複製聲音",
@@ -326,6 +326,7 @@ export const zhHant = {
           "帳戶刪除後，Kokage Cloud 只會保留不含任何對話、聲音或圖片內容的管理紀錄：已關閉的帳戶 ID、言の葉餘額和使用紀錄、商店購買紀錄、聲音同意紀錄、遭拒絕或失敗的虛擬形象請求的安全檢查紀錄，以及稽核紀錄。這些紀錄基於會計、防範詐欺和法律義務的需要而保留，沒有固定的刪除日期。",
           "如果你曾透過 Apple 或 Google 登入，Kokage Cloud 還會保留一個由你在 Apple 或 Google 的 ID 單向轉換而成的值，用來記錄該 Apple 或 Google 帳號已經領取過首次登入贈送的言の葉。這個值既不包含 ID 本身，也不包含你的電子郵件地址。由於它在帳戶刪除後仍會保留，用同一個 Apple 或 Google 帳號再次登入時，新帳戶不會再獲得首次登入贈送的言の葉。",
           "如果你曾透過 Apple 或 Google 登入，Kokage Cloud 還會保留你的帳戶領取每日免費額度的日期，以及當天第一次請求的時間。為了讓每日免費額度每天只發放一次，由你在 Apple 或 Google 的 ID 單向轉換而成的值會保留到當天結束。",
+          "如果你曾透過 Apple 或 Google 登入並使用了首次免費聲音設計，Kokage Cloud 還會保留一個由你在 Apple 或 Google 的 ID 單向轉換而成的值以及使用時間（僅在產生進行中包含該請求的 ID，不包含帳戶 ID、登入 ID 或電子郵件地址），沒有固定的刪除日期。該紀錄在解除登入關聯、合併帳戶或刪除帳戶後仍會保留，因此同一個 Apple 或 Google 帳號無法再次領取免費設計；如果免費設計失敗或被取消，該紀錄會被刪除，以便你重新嘗試。",
           "AI 模型供應商、App Store、Google Play、RevenueCat 所持有的資料以及已送出的檢舉，依循各服務本身的保留規則。",
         ],
       },
