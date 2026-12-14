@@ -9,11 +9,22 @@
 >
   <title id="title">Kokage app icon</title>
   <desc id="description">
-    A mint speech bubble shaped like a fruit, topped by two leaves, on a dark
-    green background.
+    A mint speech bubble shaped like a fruit, topped by two leaves, on a forest
+    green gradient.
   </desc>
 
   <defs>
+    <linearGradient
+      id="forest"
+      x1="210"
+      y1="0"
+      x2="1044"
+      y2="1254"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop offset="0" stop-color="#47795a"/>
+      <stop offset="1" stop-color="#122f2b"/>
+    </linearGradient>
     <linearGradient
       id="mint"
       x1="430"
@@ -29,12 +40,12 @@
   </defs>
 
   <g id="background">
-    <rect width="1254" height="1254" fill="#0d1411"/>
+    <rect width="1254" height="1254" fill="url(#forest)"/>
   </g>
 
   <g
     id="ground-shadow"
-    fill="#2d4d42"
+    fill="#0d2724"
     style="transform: translate(627px, 627px) scale(1.25) translate(-627px, -627px)"
   >
     <path d="
