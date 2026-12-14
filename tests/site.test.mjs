@@ -999,11 +999,19 @@ test("published branding stays byte-identical to Kokage source assets", async ()
   const expected = new Map([
     [
       "public/brand/kokage-app-icon.svg",
-      "27c812d40608e79746f142924cdf98fc5a7d9c8c311d93e2f605293c64b0c1dc",
+      "6f86b2bb7492080560a4e7396317c0f8faf9941c284731f496c2979589ba6a4c",
     ],
     [
       "public/brand/kokage-app-icon.png",
-      "3aa093afc19c43be5154b55c13cd3ab4394942629f07d34bce3eb72db9103189",
+      "b99103e40c3dc9bf38ec198228867d271833ba78e0a194f36aff58807614d436",
+    ],
+    [
+      "public/brand/kokage-app-icon-192.png",
+      "841678cfe08afff716df24b1da9250ca1503eaa28f36005fd46712d102f87040",
+    ],
+    [
+      "public/favicon.png",
+      "361d7e03cc1f3763c40f52a72d223f45f296878293c817518ab0d0ea8641e086",
     ],
     [
       "public/brand/kokage-leaves.svg",
