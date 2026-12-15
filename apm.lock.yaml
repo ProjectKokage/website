@@ -1,5 +1,5 @@
 lockfile_version: '4'
-apm_version: 0.39.1
+apm_version: 0.39.4
 manifest_targets:
 - antigravity
 - claude
@@ -6551,7 +6551,195 @@ dependencies:
   - path: skills/taste-skill/LICENSE
     source: LICENSE
     hash: sha256:4575a543ab88dad12ccea7d97e563d0bce5b448b06072e65d3264497dad326df
+- repo_url: projectkokage/agent-workflow
+  materialization_repo_url: ProjectKokage/agent-workflow
+  name: agent-workflow
+  host: github.com
+  resolved_commit: 60f17e19d02217f8c3fe755fe88516a8bae67330
+  resolved_ref: 60f17e19d02217f8c3fe755fe88516a8bae67330
+  version: 0.2.0
+  package_type: skill_bundle
+  deployed_files:
+  - .agents/skills/cross-repo-impact
+  - .agents/skills/cross-repo-impact/LICENSE
+  - .agents/skills/cross-repo-impact/SKILL.md
+  - .agents/skills/pr-review-adversarial
+  - .agents/skills/pr-review-adversarial/LICENSE
+  - .agents/skills/pr-review-adversarial/SKILL.md
+  - .agents/skills/pr-review-contract
+  - .agents/skills/pr-review-contract/LICENSE
+  - .agents/skills/pr-review-contract/SKILL.md
+  - .agents/skills/store-listing-writing
+  - .agents/skills/store-listing-writing/LICENSE
+  - .agents/skills/store-listing-writing/SKILL.md
+  - .agents/skills/worktree-flow
+  - .agents/skills/worktree-flow/LICENSE
+  - .agents/skills/worktree-flow/SKILL.md
+  - .claude/skills/cross-repo-impact
+  - .claude/skills/cross-repo-impact/LICENSE
+  - .claude/skills/cross-repo-impact/SKILL.md
+  - .claude/skills/pr-review-adversarial
+  - .claude/skills/pr-review-adversarial/LICENSE
+  - .claude/skills/pr-review-adversarial/SKILL.md
+  - .claude/skills/pr-review-contract
+  - .claude/skills/pr-review-contract/LICENSE
+  - .claude/skills/pr-review-contract/SKILL.md
+  - .claude/skills/store-listing-writing
+  - .claude/skills/store-listing-writing/LICENSE
+  - .claude/skills/store-listing-writing/SKILL.md
+  - .claude/skills/worktree-flow
+  - .claude/skills/worktree-flow/LICENSE
+  - .claude/skills/worktree-flow/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/cross-repo-impact/LICENSE: sha256:b882b1c5802f8c4bb632663c08de35ef3fc41e52507d030fc8714a58b5d01ada
+    .agents/skills/cross-repo-impact/SKILL.md: sha256:a1809a010f9c47de36cfa28f187363d9647ab1094bcdafa261cc5650e064f8c1
+    .agents/skills/pr-review-adversarial/LICENSE: sha256:b882b1c5802f8c4bb632663c08de35ef3fc41e52507d030fc8714a58b5d01ada
+    .agents/skills/pr-review-adversarial/SKILL.md: sha256:95e08105e6e088af5acf52a19f3fd39ea163021a6e24130659be0a363e23103b
+    .agents/skills/pr-review-contract/LICENSE: sha256:b882b1c5802f8c4bb632663c08de35ef3fc41e52507d030fc8714a58b5d01ada
+    .agents/skills/pr-review-contract/SKILL.md: sha256:bd02a94ec90f489300a7da83e5240dde7952fa60f3488fe41f8b9ac8ae4dfa3e
+    .agents/skills/store-listing-writing/LICENSE: sha256:b882b1c5802f8c4bb632663c08de35ef3fc41e52507d030fc8714a58b5d01ada
+    .agents/skills/store-listing-writing/SKILL.md: sha256:96a8cc3f41c3e68d53441eef0f130bf14ec9b2f397ef593d31f88f6d762ceb94
+    .agents/skills/worktree-flow/LICENSE: sha256:b882b1c5802f8c4bb632663c08de35ef3fc41e52507d030fc8714a58b5d01ada
+    .agents/skills/worktree-flow/SKILL.md: sha256:160d9a7cf2dd48413503f8799ad8e564d2d125c8792daa5c75394458b7db7ceb
+    .claude/skills/cross-repo-impact/LICENSE: sha256:b882b1c5802f8c4bb632663c08de35ef3fc41e52507d030fc8714a58b5d01ada
+    .claude/skills/cross-repo-impact/SKILL.md: sha256:a1809a010f9c47de36cfa28f187363d9647ab1094bcdafa261cc5650e064f8c1
+    .claude/skills/pr-review-adversarial/LICENSE: sha256:b882b1c5802f8c4bb632663c08de35ef3fc41e52507d030fc8714a58b5d01ada
+    .claude/skills/pr-review-adversarial/SKILL.md: sha256:95e08105e6e088af5acf52a19f3fd39ea163021a6e24130659be0a363e23103b
+    .claude/skills/pr-review-contract/LICENSE: sha256:b882b1c5802f8c4bb632663c08de35ef3fc41e52507d030fc8714a58b5d01ada
+    .claude/skills/pr-review-contract/SKILL.md: sha256:bd02a94ec90f489300a7da83e5240dde7952fa60f3488fe41f8b9ac8ae4dfa3e
+    .claude/skills/store-listing-writing/LICENSE: sha256:b882b1c5802f8c4bb632663c08de35ef3fc41e52507d030fc8714a58b5d01ada
+    .claude/skills/store-listing-writing/SKILL.md: sha256:96a8cc3f41c3e68d53441eef0f130bf14ec9b2f397ef593d31f88f6d762ceb94
+    .claude/skills/worktree-flow/LICENSE: sha256:b882b1c5802f8c4bb632663c08de35ef3fc41e52507d030fc8714a58b5d01ada
+    .claude/skills/worktree-flow/SKILL.md: sha256:160d9a7cf2dd48413503f8799ad8e564d2d125c8792daa5c75394458b7db7ceb
+  content_hash: sha256:056f5176e73f7c4fa7801df3e4ce7318d3e8c16f1c4bac8d9815e728017d660d
+  package_targets:
+  - antigravity
+  - claude
+  carried_licenses:
+  - path: skills/cross-repo-impact/LICENSE
+    source: LICENSE
+    hash: sha256:b882b1c5802f8c4bb632663c08de35ef3fc41e52507d030fc8714a58b5d01ada
+  - path: skills/pr-review-adversarial/LICENSE
+    source: LICENSE
+    hash: sha256:b882b1c5802f8c4bb632663c08de35ef3fc41e52507d030fc8714a58b5d01ada
+  - path: skills/pr-review-contract/LICENSE
+    source: LICENSE
+    hash: sha256:b882b1c5802f8c4bb632663c08de35ef3fc41e52507d030fc8714a58b5d01ada
+  - path: skills/store-listing-writing/LICENSE
+    source: LICENSE
+    hash: sha256:b882b1c5802f8c4bb632663c08de35ef3fc41e52507d030fc8714a58b5d01ada
+  - path: skills/worktree-flow/LICENSE
+    source: LICENSE
+    hash: sha256:b882b1c5802f8c4bb632663c08de35ef3fc41e52507d030fc8714a58b5d01ada
 deployments:
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/cross-repo-impact
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: null
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/cross-repo-impact/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: sha256:b882b1c5802f8c4bb632663c08de35ef3fc41e52507d030fc8714a58b5d01ada
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/cross-repo-impact/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: sha256:a1809a010f9c47de36cfa28f187363d9647ab1094bcdafa261cc5650e064f8c1
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/pr-review-adversarial
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: null
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/pr-review-adversarial/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: sha256:b882b1c5802f8c4bb632663c08de35ef3fc41e52507d030fc8714a58b5d01ada
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/pr-review-adversarial/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: sha256:95e08105e6e088af5acf52a19f3fd39ea163021a6e24130659be0a363e23103b
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/pr-review-contract
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: null
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/pr-review-contract/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: sha256:b882b1c5802f8c4bb632663c08de35ef3fc41e52507d030fc8714a58b5d01ada
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/pr-review-contract/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: sha256:bd02a94ec90f489300a7da83e5240dde7952fa60f3488fe41f8b9ac8ae4dfa3e
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/store-listing-writing
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: null
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/store-listing-writing/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: sha256:b882b1c5802f8c4bb632663c08de35ef3fc41e52507d030fc8714a58b5d01ada
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/store-listing-writing/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: sha256:96a8cc3f41c3e68d53441eef0f130bf14ec9b2f397ef593d31f88f6d762ceb94
 - kind: project-relative
   target: antigravity
   value: .agents/skills/taste-skill
@@ -21250,6 +21438,141 @@ deployments:
   active_owner: leonxlnx/taste-skill
   content_hash: sha256:0aae0d87b7b43bf5543d456bed4029c6986e835143a32c6b05c51d89035029ee
 - kind: project-relative
+  target: antigravity
+  value: .agents/skills/worktree-flow
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: null
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/worktree-flow/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: sha256:b882b1c5802f8c4bb632663c08de35ef3fc41e52507d030fc8714a58b5d01ada
+- kind: project-relative
+  target: antigravity
+  value: .agents/skills/worktree-flow/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: sha256:160d9a7cf2dd48413503f8799ad8e564d2d125c8792daa5c75394458b7db7ceb
+- kind: project-relative
+  target: claude
+  value: .claude/skills/cross-repo-impact
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/cross-repo-impact/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: sha256:b882b1c5802f8c4bb632663c08de35ef3fc41e52507d030fc8714a58b5d01ada
+- kind: project-relative
+  target: claude
+  value: .claude/skills/cross-repo-impact/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: sha256:a1809a010f9c47de36cfa28f187363d9647ab1094bcdafa261cc5650e064f8c1
+- kind: project-relative
+  target: claude
+  value: .claude/skills/pr-review-adversarial
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/pr-review-adversarial/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: sha256:b882b1c5802f8c4bb632663c08de35ef3fc41e52507d030fc8714a58b5d01ada
+- kind: project-relative
+  target: claude
+  value: .claude/skills/pr-review-adversarial/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: sha256:95e08105e6e088af5acf52a19f3fd39ea163021a6e24130659be0a363e23103b
+- kind: project-relative
+  target: claude
+  value: .claude/skills/pr-review-contract
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/pr-review-contract/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: sha256:b882b1c5802f8c4bb632663c08de35ef3fc41e52507d030fc8714a58b5d01ada
+- kind: project-relative
+  target: claude
+  value: .claude/skills/pr-review-contract/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: sha256:bd02a94ec90f489300a7da83e5240dde7952fa60f3488fe41f8b9ac8ae4dfa3e
+- kind: project-relative
+  target: claude
+  value: .claude/skills/store-listing-writing
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/store-listing-writing/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: sha256:b882b1c5802f8c4bb632663c08de35ef3fc41e52507d030fc8714a58b5d01ada
+- kind: project-relative
+  target: claude
+  value: .claude/skills/store-listing-writing/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: sha256:96a8cc3f41c3e68d53441eef0f130bf14ec9b2f397ef593d31f88f6d762ceb94
+- kind: project-relative
   target: claude
   value: .claude/skills/taste-skill
   runtime: null
@@ -35946,3 +36269,30 @@ deployments:
   - leonxlnx/taste-skill
   active_owner: leonxlnx/taste-skill
   content_hash: sha256:0aae0d87b7b43bf5543d456bed4029c6986e835143a32c6b05c51d89035029ee
+- kind: project-relative
+  target: claude
+  value: .claude/skills/worktree-flow
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/worktree-flow/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: sha256:b882b1c5802f8c4bb632663c08de35ef3fc41e52507d030fc8714a58b5d01ada
+- kind: project-relative
+  target: claude
+  value: .claude/skills/worktree-flow/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - projectkokage/agent-workflow
+  active_owner: projectkokage/agent-workflow
+  content_hash: sha256:160d9a7cf2dd48413503f8799ad8e564d2d125c8792daa5c75394458b7db7ceb

@@ -128,8 +128,10 @@ evidence.
 
 With [APM](https://github.com/microsoft/apm) installed, `apm install` (or
 `apm install --frozen`) deploys `design-taste-frontend` (`Leonxlnx/taste-skill`)
-from [`apm.yml`](apm.yml) and [`apm.lock.yaml`](apm.lock.yaml) into git-ignored
-`.agents/skills/` and `.claude/skills/`.
+and the shared review, worktree, store-listing and cross-repo-impact skills
+(`ProjectKokage/agent-workflow`, pinned to one commit) from [`apm.yml`](apm.yml)
+and [`apm.lock.yaml`](apm.lock.yaml) into git-ignored `.agents/skills/` and
+`.claude/skills/`.
 
 When `design-taste-frontend` is active, this file's rules win over the skill's
 greenfield defaults:

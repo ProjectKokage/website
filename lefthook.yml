@@ -1,7 +1,6 @@
 # Commit and push guards. The shared ones come from ProjectKokage/agent-workflow
 # at the tag below (see its README); this file keeps the ones specific to this
-# repository. Move the tag together with the agent-workflow pins in mise.toml
-# and apm.yml.
+# repository. Move the tag together with the agent-workflow pin in apm.yml.
 #
 # lefthook merges the shared parts over this file and skips a part it cannot
 # fetch with only a warning, so each `agent-workflow-*` command below fails
