@@ -123,6 +123,10 @@ rule or scenario each breaks and a fix, then smaller notes.
 `mise run setup` installs `lefthook` hooks for the clone and all of its worktrees. A commit
 is refused on `main`, on a `codex*` branch, or with staged whitespace errors. A push is
 refused when it targets or deletes `main`, names a `codex*` branch, or its commits carry
-whitespace errors. The hooks run only where lefthook is installed and are skipped by
+whitespace errors or an AI-attribution trailer, which a commit message is refused for too.
+[`lefthook.yml`](../lefthook.yml) loads these checks from
+[agent-workflow](https://github.com/ProjectKokage/agent-workflow) at a pinned tag; a hook
+fails when they could not be fetched, so run `mise run setup` with network access.
+The hooks run only where lefthook is installed and are skipped by
 `--no-verify` or `LEFTHOOK=0`; this repository's GitHub plan offers no branch protection, so
 they guard the local machine only.
