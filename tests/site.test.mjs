@@ -451,6 +451,10 @@ test("privacy policy pages are localized, indexable, and linked across languages
   assert.match(english, /United States, Tokyo, and Hong Kong/);
   assert.match(english, /0\.005 Leaf minimum, committed once accepted even if canceled/);
   assert.match(english, /sends no periodic keep-ready requests/);
+  // Each character owns its voice: no app-wide voice or stand-in voice setting.
+  assert.doesNotMatch(english, /for the whole app|while a cloud voice is warming up|selected cloud voice setting/);
+  assert.match(english, /unless you have already chosen another voice or no voice for her/);
+  assert.match(english, /The speaker button in the chat turns spoken replies off and on for every character/);
   assert.doesNotMatch(english, /Irodori|VoxCPM2|s3-pro|drama-3|voice-design-1|transcribe-2-pro/);
   assert.match(english, /have no fixed deletion date/);
   assert.match(english, /there is no fixed retention period/);
@@ -477,6 +481,9 @@ test("privacy policy pages are localized, indexable, and linked across languages
   assert.match(japanese, /米国・東京・香港/);
   assert.match(japanese, /最小 0\.005/);
   assert.match(japanese, /定期的な待機リクエストは送りません/);
+  assert.doesNotMatch(japanese, /アプリ全体にも|準備中は端末の声で読む|選んでいたクラウドの声の設定/);
+  assert.match(japanese, /ここちゃんにすでに別の声や声なしを選んでいた場合は、その選択のままです/);
+  assert.match(japanese, /会話画面のスピーカーボタンで、すべてのキャラクターの読み上げ/);
   assert.doesNotMatch(japanese, /Irodori|VoxCPM2|s3-pro|drama-3|voice-design-1|transcribe-2-pro/);
   assert.match(japanese, /一定の削除期日は設けていません/);
   assert.match(japanese, /保管期間は定めておらず/);
@@ -755,6 +762,8 @@ test("Chinese pages are complete, script-consistent, and free of retired terms",
     assert.match(privacy, /微风和木灵|微風和木靈/);
     assert.match(privacy, /最低 0\.005/);
     assert.match(privacy, /不会发送定期保活请求|不會傳送定期保活請求/);
+    assert.doesNotMatch(privacy, /整个应用|整個 App|所选的云端声音设置|所選的雲端聲音設定|预热期间改用本地声音|暖機期間改用本機聲音/);
+    assert.match(privacy, /扬声器按钮|喇叭按鈕/);
     assert.match(privacy, /kokage-language/);
     assert.match(privacy, /kokage-theme/);
     assert.match(privacy, /user_support@orcalogy\.com/);
