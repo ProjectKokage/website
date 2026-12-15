@@ -7,6 +7,7 @@ targets:
   - claude
 dependencies:
   apm:
+    - ProjectKokage/agent-workflow#60f17e19d02217f8c3fe755fe88516a8bae67330
     - Leonxlnx/taste-skill
   mcp: []
 includes: auto
