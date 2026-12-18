@@ -1,8 +1,8 @@
 # Pull requests
 
 How a request is carried from a task branch to a PR ready for review and, when the owner
-asks, to a merge. [AGENTS.md](../AGENTS.md) holds the rules and the writing guide the
-reviews check against.
+asks, to a merge. [AGENTS.md](../AGENTS.md) and the [writing guide](writing-guide.md) hold
+the rules the reviews check against.
 
 ## Carry a request to its end point
 
@@ -34,9 +34,9 @@ that fixes it, and "fix it and merge when green" ends at the merge.
   word may come with the request ("merge when green"); it covers that request's PR, not a
   later PR or the next step of a plan. [Publishing](#publishing) gives the conditions.
 - A change to a product, privacy or release-policy claim is named in the PR instead of made
-  ([AGENTS.md](../AGENTS.md#delivery)), also when a reported defect points at it, unless the
+  ([AGENTS.md](../AGENTS.md)), also when a reported defect points at it, unless the
   request is the owner's decision to change it. A new screenshot or recording waits for the
-  owner's approval ([AGENTS.md](../AGENTS.md#essential-rules)).
+  owner's approval ([AGENTS.md](../AGENTS.md)).
 - Work that grows materially beyond the request is described to the owner first and built
   once they agree. For example, a fix that turns out to need a new page.
 
@@ -99,7 +99,7 @@ rule or scenario each breaks and a fix, then smaller notes.
 - All four locales (`src/i18n/en.ts`, `ja.ts`, `zh-hans.ts`, `zh-hant.ts`) say the same
   thing, each written natively, with routes, navigation, canonical URLs and metadata
   consistent.
-- Wording follows the [writing and terminology guide](../AGENTS.md#writing-and-terminology-guide):
+- Wording follows the [writing and terminology guide](writing-guide.md):
   parallel store verbs, the retired terms it lists, and Japanese orthography.
 - Store, X and Discord links come only from `src/i18n/routes.ts`, and the page adds no
   testimonials, usage figures, compatibility badges, availability promises or restricted
