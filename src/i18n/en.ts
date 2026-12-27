@@ -111,8 +111,8 @@ export const en = {
     title: "What Kokage keeps on your device and what its cloud features send",
     lede: "This page explains what the Kokage app saves on your device, what it sends to Kokage Cloud and external services, when that happens, and how you can manage or delete your data.",
     updatedLabel: "Last updated",
-    updatedDate: "2026-12-08",
-    updatedDateDisplay: "December 8, 2026",
+    updatedDate: "2026-12-27",
+    updatedDateDisplay: "December 27, 2026",
     highlightsLabel: "Policy summary",
     highlights: [
       "When replies are made on your device, your conversation stays on your device",
@@ -126,7 +126,7 @@ export const en = {
         id: "scope",
         title: "Scope",
         paragraphs: [
-          "This policy describes how data is handled by the Kokage app, Kokage Cloud, and this website as of December 8, 2026.",
+          "This policy describes how data is handled by the Kokage app, Kokage Cloud, and this website as of December 27, 2026.",
           "The sections about Kokage Cloud apply to versions of the app that include Kokage Cloud: the App Store version for iPhone and iPad and the Google Play version for Android.",
           "External websites and download hosts that you connect to from the app handle requests under their own privacy policies.",
         ],
@@ -136,7 +136,7 @@ export const en = {
         title: "On-device and cloud chat",
         paragraphs: [
           "Kokage lets you chat using a model on your device or, on supported versions, Kokage Cloud. When replies are made on your device, what you type or say stays on your device.",
-          "Before your first cloud reply, the app explains that conversation text, character settings, recent history, conversation summaries, attached photos, and relevant memories or notes are sent to Kokage Cloud and its AI model providers. In-chat hints, character chat invitations, and memory extraction also use the selected cloud service and may spend Leaf from your balance.",
+          "Before your first cloud reply, the app explains that conversation text, character settings, recent history, conversation summaries, attached photos, and saved memories that fit are sent to Kokage Cloud and its AI model providers (saved notes are never sent). In-chat hints, character chat invitations, and memory extraction also use the selected cloud service and may spend Leaf from your balance.",
           "When both Kokage Cloud and an on-device model are set up, 'Chat with the downloaded model when Leaf runs out' (on by default) automatically switches to your on-device model when you have no Leaf to spend. A cloud reply can cost more than the Leaf you have left; the difference is repaid from the next Leaf you receive, and Kokage Cloud features wait until then. Replies made on your device are not sent to the cloud.",
           "Automatic cloud summary updates have a separate switch in Settings (off by default) and their own explanation, because summarizing older messages sends prior conversation turns to the cloud model and can use more Leaf than a single reply.",
         ],
@@ -247,7 +247,7 @@ export const en = {
           },
           {
             title: "Notes (Local Knowledge)",
-            body: "Notes store only the text you add yourself. Chat messages, microphone audio, photos, character card lore, and AI replies are never added to your notes automatically. When using cloud chat, relevant excerpts from your saved memories and notes may be included in requests to help your character reply.",
+            body: "Notes saved in earlier versions stay on your device so you can read, copy, or delete them (hidden in Settings when you have no saved notes, and new notes can no longer be added). Chat messages, microphone audio, photos, character card lore, and AI replies are never added to your notes, and saved notes are never read by characters or sent to Kokage Cloud. When using cloud chat with Memory on, your saved memories that fit the model's window are included in requests so your character can reply.",
           },
         ],
       },
@@ -523,7 +523,7 @@ export const en = {
         id: "local-data",
         title: "Your data and privacy",
         paragraphs: [
-          "Local chats, memories, characters, and VRM files stay on your device, and cloud features send only what the privacy policy describes. You can edit or delete memories and notes in the app (removing a character from your library takes it off your list without deleting its conversations), or uninstall Kokage to remove all local data including conversations.",
+          "Local chats, memories, characters, and VRM files stay on your device, and cloud features send only what the privacy policy describes. You can edit or delete memories and read, copy, or delete any saved notes in the app (removing a character from your library takes it off your list without deleting its conversations), or uninstall Kokage to remove all local data including conversations.",
         ],
       },
       {

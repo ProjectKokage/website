@@ -317,7 +317,7 @@ test("privacy policy pages are localized, indexable, and linked across languages
       heading:
         "What Kokage keeps on your device and what its cloud features send",
       siteName: "Kokage",
-      date: "December 8, 2026",
+      date: "December 27, 2026",
       homePath: "/",
     },
     {
@@ -330,7 +330,7 @@ test("privacy policy pages are localized, indexable, and linked across languages
         "こかげにおけるローカルモデルでの会話とクラウド会話、Kokage Cloud のモーション、声、読み上げ、アバター、会話の保存、記憶、報告、アカウント、ダウンロード、ウェブサイトのデータの扱いを説明します。",
       heading: "こかげが端末に保存するデータと、クラウド機能が送信するデータ",
       siteName: "こかげ",
-      date: "2026年12月8日",
+      date: "2026年12月27日",
       homePath: "/ja/",
     },
   ];
@@ -363,7 +363,7 @@ test("privacy policy pages are localized, indexable, and linked across languages
     assert.match(
       html,
       new RegExp(
-        `<time datetime="2026-12-08">${escapeRegExp(policy.date)}</time>`,
+        `<time datetime="2026-12-27">${escapeRegExp(policy.date)}</time>`,
       ),
     );
     assert.match(html, /"@type":"WebPage"/);
@@ -443,7 +443,13 @@ test("privacy policy pages are localized, indexable, and linked across languages
   assert.match(english, /Signing in with Apple \(on iPhone and iPad\) or Google/);
   assert.match(english, /Google Play on Android, together with RevenueCat/);
   assert.match(english, /Removing a character from your library/);
-  assert.match(english, /as of December 8, 2026/);
+  assert.match(english, /as of December 27, 2026/);
+  assert.match(english, /saved memories that fit are sent to Kokage Cloud/);
+  assert.match(english, /saved notes are never read by characters or sent to Kokage Cloud/);
+  assert.doesNotMatch(
+    english,
+    /relevant memories or notes|relevant excerpts from your saved memories and notes/,
+  );
   assert.match(english, /Your first voice design is free once per Apple or Google account when you are signed in/);
   assert.match(english, /used your free first voice design, Kokage Cloud also keeps a one-way code/);
   assert.match(english, /Fish Audio \(Hanabi AI Inc\.\)—Soyokaze and Kodama/);
@@ -469,7 +475,16 @@ test("privacy policy pages are localized, indexable, and linked across languages
   assert.doesNotMatch(japanese, /引き継ぎコード/);
   assert.match(japanese, /Apple（iPhoneとiPad）またはGoogleでサインインすると/);
   assert.match(japanese, /「ライブラリから取り除く」と一覧からは外れますが/);
-  assert.match(japanese, /2026年12月8日時点/);
+  assert.match(japanese, /2026年12月27日時点/);
+  assert.match(japanese, /枠に収まる保存済みの記憶が、Kokage Cloud およびAIモデル提供事業者に送られます/);
+  assert.match(
+    japanese,
+    /保存済みのメモがキャラクターに読まれたり Kokage Cloud へ送られたりすることもありません/,
+  );
+  assert.doesNotMatch(
+    japanese,
+    /参照された記憶やメモ|保存済みの記憶やメモの一部がリクエストに含まれる/,
+  );
   assert.match(japanese, /最初の声のデザインはAppleまたはGoogleのアカウントごとに1回限り無料です/);
   assert.match(japanese, /初回無料の声のデザインを使った場合は、AppleまたはGoogleでのIDから一方向に変換した値/);
   assert.match(japanese, /Fish Audio（Hanabi AI Inc\.）の声（そよかぜ・こだま）/);
@@ -747,8 +762,11 @@ test("Chinese pages are complete, script-consistent, and free of retired terms",
       new RegExp(`href="${escapeRegExp(expectedCloudUrl)}" rel="external"`),
     );
     const privacy = await read(`dist${localizedPath(prefix, "privacy")}index.html`);
-    assert.match(privacy, /<time datetime="2026-12-08">2026年12月8日<\/time>/);
-    assert.match(privacy, /截至 2026年12月8日/);
+    assert.match(privacy, /<time datetime="2026-12-27">2026年12月27日<\/time>/);
+    assert.match(privacy, /截至 2026年12月27日/);
+    assert.match(privacy, /装得下的已保存记忆|放得下的已儲存記憶/);
+    assert.match(privacy, /已保存的笔记绝不会发送|已儲存的筆記絕不會傳送/);
+    assert.doesNotMatch(privacy, /相关的记忆或笔记|相關的記憶或筆記/);
     assert.match(privacy, /首次声音设计免费|首次聲音設計免費/);
     assert.match(privacy, /首次免费声音设计|首次免費聲音設計/);
     assert.match(privacy, /href="https:\/\/fish\.audio\/privacy\/"/);
