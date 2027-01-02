@@ -449,7 +449,10 @@ test("privacy policy pages are localized, indexable, and linked across languages
   assert.match(english, /up to 50 MB encrypted/);
   assert.match(english, /52-character Recovery Key/);
   assert.match(english, /chat history and summaries are never synced/);
-  assert.match(english, /24-hour grace period and permanently deleted within 7 days afterward/);
+  assert.match(
+    english,
+    /stops cloud access and deletes synced records immediately, while encrypted media files in cloud storage are held for a 24-hour grace period and permanently deleted within 7 days afterward/,
+  );
   assert.doesNotMatch(english, /It is never sent to Kokage Cloud and is not included when you export/);
   assert.match(english, /Your first voice design is free once per Apple or Google account when you are signed in/);
   assert.match(english, /used your free first voice design, Kokage Cloud also keeps a one-way code/);
@@ -482,7 +485,10 @@ test("privacy policy pages are localized, indexable, and linked across languages
   assert.match(japanese, /暗号化後50 MBまでのカスタムVRMアバター/);
   assert.match(japanese, /52文字のリカバリーキー/);
   assert.match(japanese, /会話の履歴や要約は同期されません/);
-  assert.match(japanese, /24時間の猶予期間のあと7日以内に完全消去/);
+  assert.match(
+    japanese,
+    /クラウドへのアクセスと同期レコードはただちに削除され、クラウド上の暗号化メディアファイルは24時間の猶予期間のあと7日以内に完全消去/,
+  );
   assert.doesNotMatch(japanese, /Kokage Cloud へ送られることはなく、キャラクターカードを書き出す/);
   assert.match(japanese, /最初の声のデザインはAppleまたはGoogleのアカウントごとに1回限り無料です/);
   assert.match(japanese, /初回無料の声のデザインを使った場合は、AppleまたはGoogleでのIDから一方向に変換した値/);
@@ -767,7 +773,10 @@ test("Chinese pages are complete, script-consistent, and free of retired terms",
     assert.match(privacy, /跨设备同步|跨裝置同步/);
     assert.match(privacy, /52 位恢复密钥|52 字元復原金鑰/);
     assert.match(privacy, /对话记录和摘要不会同步|對話紀錄和摘要不會同步/);
-    assert.match(privacy, /24 小时宽限期|24 小時寬限期/);
+    assert.match(
+      privacy,
+      /立即停止云端访问并删除同步记录，云端存储的加密媒体文件会在 24 小时宽限期结束后 7 天内永久清除|立即停止雲端存取並刪除同步紀錄，雲端儲存的加密媒體檔案會在 24 小時寬限期結束後 7 天內永久清除/,
+    );
     assert.match(privacy, /首次声音设计免费|首次聲音設計免費/);
     assert.match(privacy, /首次免费声音设计|首次免費聲音設計/);
     assert.match(privacy, /href="https:\/\/fish\.audio\/privacy\/"/);
