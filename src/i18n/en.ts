@@ -111,8 +111,8 @@ export const en = {
     title: "What Kokage keeps on your device and what its cloud features send",
     lede: "This page explains what the Kokage app saves on your device, what it sends to Kokage Cloud and external services, when that happens, and how you can manage or delete your data.",
     updatedLabel: "Last updated",
-    updatedDate: "2026-12-08",
-    updatedDateDisplay: "December 8, 2026",
+    updatedDate: "2027-01-02",
+    updatedDateDisplay: "January 2, 2027",
     highlightsLabel: "Policy summary",
     highlights: [
       "When replies are made on your device, your conversation stays on your device",
@@ -126,7 +126,7 @@ export const en = {
         id: "scope",
         title: "Scope",
         paragraphs: [
-          "This policy describes how data is handled by the Kokage app, Kokage Cloud, and this website as of December 8, 2026.",
+          "This policy describes how data is handled by the Kokage app, Kokage Cloud, and this website as of January 2, 2027.",
           "The sections about Kokage Cloud apply to versions of the app that include Kokage Cloud: the App Store version for iPhone and iPad and the Google Play version for Android.",
           "External websites and download hosts that you connect to from the app handle requests under their own privacy policies.",
         ],
@@ -222,7 +222,7 @@ export const en = {
           },
           {
             title: "Place pictures",
-            body: "A picture you choose for your character's place is re-encoded on your device without camera, location, or text metadata and saved in app-private storage. It is never sent to Kokage Cloud and is not included when you export a character card. Following the time of day reads only your device's clock.",
+            body: "A picture you choose for your character's place is re-encoded on your device without camera, location, or text metadata and saved in app-private storage. It stays on your device unless you sign in and turn on Cloud sync, and it is not included when you export a character card. Following the time of day reads only your device's clock.",
           },
           {
             title: "Microphone",
@@ -234,7 +234,7 @@ export const en = {
         id: "memory",
         title: "Memory and notes (Local Knowledge)",
         paragraphs: [
-          "Memory is on by default and saves helpful details from your conversations on your device.",
+          "Memory is on by default and saves helpful details from your conversations on your device. If you sign in and turn on Cloud sync, saved memories also sync across your devices; chat history and summaries are never synced.",
         ],
         items: [
           {
@@ -272,7 +272,7 @@ export const en = {
         id: "characters",
         title: "Importing and sharing character cards",
         paragraphs: [
-          "Character cards you create or import, along with their avatars and portraits, are saved on your device. Previewing a card before importing does not activate the character or grant any permissions. Each character's data is kept separate, and character card lore is never copied into your notes automatically.",
+          "Character cards you create or import, along with their avatars and portraits, are saved on your device (and sync across your devices if you sign in and turn on Cloud sync). Previewing a card before importing does not activate the character or grant any permissions. Each character's data is kept separate, and character card lore is never copied into your notes automatically.",
         ],
         items: [
           {
@@ -281,7 +281,7 @@ export const en = {
           },
           {
             title: "Cards set to on-device only",
-            body: "A character card set to on-device only always uses an on-device model. Even if Kokage Cloud is enabled, cloud chat, cloud summaries, cloud voices, and Cloud Motion are disabled for that character.",
+            body: "A character card set to on-device only always uses an on-device model. Even if Kokage Cloud is enabled, cloud chat, cloud summaries, cloud voices, and Cloud Motion are disabled for that character. If you turn on Cloud sync, the card and its local settings still sync across your signed-in devices while keeping its replies, speech, and motion on-device.",
           },
           {
             title: "Exporting and sharing cards",
@@ -299,11 +299,15 @@ export const en = {
         items: [
           {
             title: "How Kokage Cloud is operated",
-            body: "Kokage Cloud is operated by Orcalogy LLC on Google Cloud. Its gateway and database run in Tokyo, while voice, motion, and avatar processing—as well as private storage for saved voices and avatars—run in Singapore.",
+            body: "Kokage Cloud is operated by Orcalogy LLC on Google Cloud. Its gateway and database run in Tokyo, while voice, motion, and avatar processing—as well as private storage for saved voices, avatars, and synced media—run in Singapore.",
             link: {
               href: "https://kokage.cloud/privacy/",
               label: "Kokage Cloud account privacy policy",
             },
+          },
+          {
+            title: "Optional Cloud sync",
+            body: "When signed in with Apple or Google, you can turn on optional Cloud sync (off by default) in Settings → Kokage Cloud ('Sync across devices', or from a one-time offer after signing in) after reviewing what it syncs. When enabled, Kokage syncs your app appearance and portable cloud settings (including cloud presets and saved cloud avatar references), character cards (including cards set to on-device only), personality and style settings, voice selections, places, character portraits, place pictures, custom VRM avatars up to 50 MB encrypted (larger avatar files stay on your device while the card and settings still sync), and saved character memories across your signed-in devices. Synced data is stored encrypted in your Kokage Cloud account and is never sent by sync to outside AI model or voice providers. Your chat messages, summaries, chat photos, saved notes (Local Knowledge), downloaded AI models, and Smart home settings are never synced and stay on each device. By default (standard encryption), Kokage Cloud encrypts synced data in transit and at rest with keys it manages so new devices can sync right after sign-in, which means Kokage Cloud can decrypt synced data to operate the service. If you set a sync passphrase on kokage.cloud, synced data is encrypted before it leaves your device with keys protected by your passphrase (and optional 52-character Recovery Key), which Kokage Cloud does not hold; protection then depends on the strength of your passphrase and keeping your passphrase or Recovery Key safe. Sync keys on your device are kept in operating-system-protected storage excluded from backups. You can turn Cloud sync off on any device, or remove Kokage's saved cloud copy on kokage.cloud without deleting your local characters, conversations, or memories (removed cloud copies are held for a 24-hour grace period and permanently deleted within 7 days afterward, and sync deletion markers expire after 90 days).",
           },
           {
             title: "AI model providers",
@@ -335,8 +339,8 @@ export const en = {
         id: "retention",
         title: "Account deletion and data retention",
         paragraphs: [
-          "You can delete your cloud account at any time from 'Delete Kokage Cloud account' in Settings. Confirming deletion immediately signs the account out on all devices and erases your saved cloud voices, created avatars, and uploaded voice clips and pictures from the server. If you used the same account on minori.study, your answers, reports, reasoning checks, and practice sets there are deleted too.",
-          "When you delete your account, any remaining Leaf is forfeited without refund, and past store purchases are not refunded. Your device removes the cloud account info, selected cloud voice setting, and cached balance, while keeping your characters, conversations, memories, notes, and avatars already applied to your characters on your device. If you use Kokage Cloud again later, a new empty account is created.",
+          "You can delete your cloud account at any time from 'Delete Kokage Cloud account' in Settings. Confirming deletion immediately signs the account out on all devices and erases your saved cloud voices, created avatars, uploaded voice clips and pictures, and synced cloud data from the server. If you used the same account on minori.study, your answers, reports, reasoning checks, and practice sets there are deleted too.",
+          "When you delete your account, any remaining Leaf is forfeited without refund, and past store purchases are not refunded. Your device removes the cloud account info, selected cloud voice setting, cached balance, and cached sync keys and sync state, while keeping your characters, conversations, memories, notes, and avatars already applied to your characters on your device. If you use Kokage Cloud again later, a new empty account is created.",
           "After account deletion, Kokage Cloud retains only administrative records that contain no conversation, voice, or image content: the closed account ID, Leaf balance and usage history, store purchase records, voice consent records, safety-check records for refused or failed avatar requests, and audit logs. These are kept for accounting, fraud prevention, and legal obligations and have no fixed deletion date.",
           "If you signed in with Apple or Google, Kokage Cloud also keeps a one-way code made from your ID at Apple or Google, recording that this Apple or Google account has had the Welcome Leaf given at first sign-in. It contains neither the ID itself nor your email address. Because it is kept after deletion, signing in again with the same Apple or Google account starts a new account without Welcome Leaf.",
           "If you signed in with Apple or Google, Kokage Cloud also keeps a record of each day your account received daily free Leaf and the time of that day's first request. So that daily free Leaf is given only once a day, it also keeps a one-way code made from your Apple or Google ID until that day ends.",
@@ -370,7 +374,7 @@ export const en = {
           },
           {
             title: "VRM files",
-            body: "The included character and VRM files imported from your device require no network connection. Importing a VRM from an HTTPS link connects only to the host you specify. Kokage saves a verified copy in private app storage without recording the original file path or URL.",
+            body: "The included character and VRM files imported from your device require no network connection. Importing a VRM from an HTTPS link connects only to the host you specify. Kokage saves a verified copy in private app storage without recording the original file path or URL. Custom VRM files stay on your device unless you sign in and turn on Cloud sync (up to 50 MB encrypted per avatar).",
           },
         ],
       },
@@ -508,7 +512,7 @@ export const en = {
         id: "kokage-cloud",
         title: "Kokage Cloud account and Leaf",
         paragraphs: [
-          "Sign in with Apple (on iPhone and iPad) or Google in Settings → Kokage Cloud to sync your Leaf, voices, and avatars across devices.",
+          "Sign in with Apple (on iPhone and iPad) or Google in Settings → Kokage Cloud to use your Leaf, cloud voices, and created avatars across devices, or turn on optional Cloud sync for your settings, characters, places, and saved memories.",
           "To remove your cloud account, use 'Delete Kokage Cloud account' in Settings. Unused Leaf is forfeited, while local characters and chats stay on your device.",
         ],
       },

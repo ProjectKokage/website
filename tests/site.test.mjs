@@ -317,7 +317,7 @@ test("privacy policy pages are localized, indexable, and linked across languages
       heading:
         "What Kokage keeps on your device and what its cloud features send",
       siteName: "Kokage",
-      date: "December 8, 2026",
+      date: "January 2, 2027",
       homePath: "/",
     },
     {
@@ -330,7 +330,7 @@ test("privacy policy pages are localized, indexable, and linked across languages
         "こかげにおけるローカルモデルでの会話とクラウド会話、Kokage Cloud のモーション、声、読み上げ、アバター、会話の保存、記憶、報告、アカウント、ダウンロード、ウェブサイトのデータの扱いを説明します。",
       heading: "こかげが端末に保存するデータと、クラウド機能が送信するデータ",
       siteName: "こかげ",
-      date: "2026年12月8日",
+      date: "2027年1月2日",
       homePath: "/ja/",
     },
   ];
@@ -363,7 +363,7 @@ test("privacy policy pages are localized, indexable, and linked across languages
     assert.match(
       html,
       new RegExp(
-        `<time datetime="2026-12-08">${escapeRegExp(policy.date)}</time>`,
+        `<time datetime="2027-01-02">${escapeRegExp(policy.date)}</time>`,
       ),
     );
     assert.match(html, /"@type":"WebPage"/);
@@ -443,7 +443,14 @@ test("privacy policy pages are localized, indexable, and linked across languages
   assert.match(english, /Signing in with Apple \(on iPhone and iPad\) or Google/);
   assert.match(english, /Google Play on Android, together with RevenueCat/);
   assert.match(english, /Removing a character from your library/);
-  assert.match(english, /as of December 8, 2026/);
+  assert.match(english, /as of January 2, 2027/);
+  assert.match(english, /Optional Cloud sync/);
+  assert.match(english, /Sync across devices/);
+  assert.match(english, /up to 50 MB encrypted/);
+  assert.match(english, /52-character Recovery Key/);
+  assert.match(english, /chat history and summaries are never synced/);
+  assert.match(english, /24-hour grace period and permanently deleted within 7 days afterward/);
+  assert.doesNotMatch(english, /It is never sent to Kokage Cloud and is not included when you export/);
   assert.match(english, /Your first voice design is free once per Apple or Google account when you are signed in/);
   assert.match(english, /used your free first voice design, Kokage Cloud also keeps a one-way code/);
   assert.match(english, /Fish Audio \(Hanabi AI Inc\.\)—Soyokaze and Kodama/);
@@ -469,7 +476,14 @@ test("privacy policy pages are localized, indexable, and linked across languages
   assert.doesNotMatch(japanese, /引き継ぎコード/);
   assert.match(japanese, /Apple（iPhoneとiPad）またはGoogleでサインインすると/);
   assert.match(japanese, /「ライブラリから取り除く」と一覧からは外れますが/);
-  assert.match(japanese, /2026年12月8日時点/);
+  assert.match(japanese, /2027年1月2日時点/);
+  assert.match(japanese, /クラウド同期（任意）/);
+  assert.match(japanese, /端末間で同期する/);
+  assert.match(japanese, /暗号化後50 MBまでのカスタムVRMアバター/);
+  assert.match(japanese, /52文字のリカバリーキー/);
+  assert.match(japanese, /会話の履歴や要約は同期されません/);
+  assert.match(japanese, /24時間の猶予期間のあと7日以内に完全消去/);
+  assert.doesNotMatch(japanese, /Kokage Cloud へ送られることはなく、キャラクターカードを書き出す/);
   assert.match(japanese, /最初の声のデザインはAppleまたはGoogleのアカウントごとに1回限り無料です/);
   assert.match(japanese, /初回無料の声のデザインを使った場合は、AppleまたはGoogleでのIDから一方向に変換した値/);
   assert.match(japanese, /Fish Audio（Hanabi AI Inc\.）の声（そよかぜ・こだま）/);
@@ -747,8 +761,13 @@ test("Chinese pages are complete, script-consistent, and free of retired terms",
       new RegExp(`href="${escapeRegExp(expectedCloudUrl)}" rel="external"`),
     );
     const privacy = await read(`dist${localizedPath(prefix, "privacy")}index.html`);
-    assert.match(privacy, /<time datetime="2026-12-08">2026年12月8日<\/time>/);
-    assert.match(privacy, /截至 2026年12月8日/);
+    assert.match(privacy, /<time datetime="2027-01-02">2027年1月2日<\/time>/);
+    assert.match(privacy, /截至 2027年1月2日/);
+    assert.match(privacy, /可选的云端同步|選用的雲端同步/);
+    assert.match(privacy, /跨设备同步|跨裝置同步/);
+    assert.match(privacy, /52 位恢复密钥|52 字元復原金鑰/);
+    assert.match(privacy, /对话记录和摘要不会同步|對話紀錄和摘要不會同步/);
+    assert.match(privacy, /24 小时宽限期|24 小時寬限期/);
     assert.match(privacy, /首次声音设计免费|首次聲音設計免費/);
     assert.match(privacy, /首次免费声音设计|首次免費聲音設計/);
     assert.match(privacy, /href="https:\/\/fish\.audio\/privacy\/"/);
